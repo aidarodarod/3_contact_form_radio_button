@@ -746,7 +746,7 @@ body .left--modal .left--modal__wrap--front-callback-object .row.submit .wpcf7-s
 .fpa-info.is-open{background:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHZpZXdCb3g9IjAgMCAxNCAxNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzE4MDlfMzE0NDcpIj4KPHJlY3Qgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iIzVENUQ1RCIvPgo8cGF0aCBkPSJNNyA3TDUgNU03IDdMOSA5TTcgN0w5IDVNNyA3TDUgOSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xODA5XzMxNDQ3Ij4KPHJlY3Qgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPg==") center/14px no-repeat}
 .fpa-info:focus-visible{outline:2px solid #295AD9;outline-offset:2px;border-radius:50%}
 .fpa-info__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.left--modal__wrap--front-callback-object .form-cnt .field-text-cnt.mobile .csumma2-label p .fpa-info--m{margin-left:26px}
+.left--modal__wrap--front-callback-object .form-cnt .field-text-cnt.mobile .csumma2-label p .fpa-info--m{margin:0 2px 0 6px}
 .fpa-ipop{position:fixed;inset:0;z-index:2147483647;pointer-events:none;visibility:hidden}
 .fpa-ipop.is-open{visibility:visible}
 .fpa-ipop__card{position:fixed;background:#fff;overflow:hidden;pointer-events:auto}
@@ -13261,7 +13261,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         if (sumLine && !sumLine.querySelector('.fpa-info')) {
             var mi = document.createElement('button'); mi.type = 'button'; mi.className = 'fpa-info fpa-info--m';
             mi.setAttribute('aria-haspopup', 'dialog'); mi.setAttribute('aria-expanded', 'false'); mi.setAttribute('aria-label', 'Как считается стоимость');
-            sumLine.appendChild(mi);
+            var num = sumLine.querySelector('.number'); sumLine.insertBefore(mi, num || null); // сразу после «Выбранная сумма:»
         }
         if (desk.matches) form.querySelectorAll('input[name="cname"],input[name="cphone"]').forEach(function (i) { if (i.getAttribute('placeholder') !== PH[i.name]) i.setAttribute('placeholder', PH[i.name]); });
         sync(scope);
