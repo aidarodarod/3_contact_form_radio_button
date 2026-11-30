@@ -679,9 +679,9 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
   .left--modal__wrap--front-callback-object .fpa-pick__btn[aria-checked="true"] .fpa-pick__name{color:#2B2D33}
 }
 </style>
-<style id="fpa-desktop-switch-v2">
+<style id="fpa-calc-form-v3">
 /* Десктоп ≥783: «Расчёт стоимости» по макету «Переключатель мессенджера», переключатель канала и состояния кнопок как на Самолёте. Мобильная версия не меняется. */
-.fpa-seg,.fpa-chips,.fpa-d-sum-title,.fpa-consent-more{display:none}
+.fpa-seg,.fpa-chips,.fpa-d-sum-title{display:none}
 @media (min-width:783px){
 .left--modal__wrap--front-callback-object .text-content{padding-top:30px;margin-bottom:25px}
 .left--modal__wrap--front-callback-object .text-content .title{margin:0}
@@ -704,10 +704,6 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
 .left--modal__wrap--front-callback-object .form-cnt form .field-title.margin-bottom-20{margin:0 0 20px}
 .left--modal__wrap--front-callback-object .form-cnt form .field-title p{margin:0;font-family:"Roboto Flex",Arial,sans-serif;font-size:15.5px;font-weight:500;line-height:16px;letter-spacing:.01em;color:#202020}
 .left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title{display:flex;align-items:center;gap:6px}
-.fpa-d-sum-title .fpa-info{position:relative;display:inline-flex;width:13px;height:13px;padding:0;border:0;background:none;cursor:help;color:#757575}
-.fpa-d-sum-title .fpa-info svg{display:block}
-.fpa-d-sum-title .fpa-info__tip{position:absolute;left:50%;bottom:calc(100% + 10px);width:300px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(36,36,36,.14);font-family:"Roboto Flex",Arial,sans-serif;font-size:13.75px;font-weight:375;line-height:150%;letter-spacing:.01em;color:#242424;text-align:left;cursor:default;opacity:0;visibility:hidden;transform:translate(-50%,4px);transition:opacity .2s,transform .2s,visibility .2s;z-index:5}
-.fpa-d-sum-title .fpa-info:hover .fpa-info__tip,.fpa-d-sum-title .fpa-info:focus-visible .fpa-info__tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
 /* суммы: кнопки по ширине текста, 48 px, отступы 34, интервал 10 */
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio{display:flex;flex-wrap:wrap;gap:10px}
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item{flex:0 0 auto;width:auto}
@@ -735,13 +731,45 @@ body .left--modal .left--modal__wrap--front-callback-object .row.submit .wpcf7-s
 .fpa-seg__btn:hover,.fpa-seg__btn[aria-checked="true"]{color:#295AD9}
 .fpa-seg__btn:focus-visible{outline:2px solid #295AD9;outline-offset:-2px}
 /* одно согласие, как в макете: текст про рассылку дописан к первому, вторая галочка повторяет первую */
-.left--modal__wrap--front-callback-object .form-cnt form .fpa-consent-2{display:none}
-.left--modal__wrap--front-callback-object .fpa-consent-more{display:inline}
 /* контент с 63 px слева, как в макете */
 .left--modal__wrap--front-callback-object .internal-cnt{position:relative;left:3px}
 .left--modal__wrap--front-callback-object .fpa-pick__toast{margin-top:12px}
 }
 @media (min-width:783px) and (prefers-reduced-motion:reduce){.fpa-seg.is-ready .fpa-seg__thumb,.fpa-seg__btn,.left--modal__wrap--front-callback-object .fpa-chip,.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label,.fpa-d-sum-title .fpa-info__tip{transition:none}}
+
+/* одно согласие, как в макете (и на мобильной): текст про рассылку дописан к первому, вторая галочка повторяет первую */
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-consent-2{display:none}
+.left--modal__wrap--front-callback-object .fpa-consent-more{display:inline}
+
+/* значок «i» и попап — как у «№1 в России» в подвале new.fpa.ru */
+.fpa-info{display:inline-block;flex:none;width:16px;height:16px;margin:0;padding:0;border:0;cursor:pointer;vertical-align:-3px;background:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTcuMyAxMkg4LjdWNy44SDcuM1YxMlpNOCA2LjRDOC4xOTgzMyA2LjQgOC4zNjQ3IDYuMzMyOCA4LjQ5OTEgNi4xOTg0QzguNjMzNSA2LjA2NCA4LjcwMDQ3IDUuODk3ODcgOC43IDUuN0M4LjcgNS41MDE2NyA4LjYzMjggNS4zMzUzIDguNDk4NCA1LjIwMDlDOC4zNjQgNS4wNjY1IDguMTk3ODcgNC45OTk1MyA4IDVDNy44MDE2NyA1IDcuNjM1MyA1LjA2NzIgNy41MDA5IDUuMjAxNkM3LjM2NjUgNS4zMzYgNy4yOTk1MyA1LjUwMjEzIDcuMyA1LjdDNy4zIDUuODk4MzMgNy4zNjcyIDYuMDY0NyA3LjUwMTYgNi4xOTkxQzcuNjM2IDYuMzMzNSA3LjgwMjEzIDYuNDAwNDcgOCA2LjRaTTggMTUuNUM3LjAzMTY3IDE1LjUgNi4xMjE2NyAxNS4zMTYxIDUuMjcgMTQuOTQ4NEM0LjQxODMzIDE0LjU4MDcgMy42Nzc1IDE0LjA4MiAzLjA0NzUgMTMuNDUyNUMyLjQxNzUgMTIuODIyNSAxLjkxODg3IDEyLjA4MTcgMS41NTE2IDExLjIzQzEuMTg0MzMgMTAuMzc4MyAxLjAwMDQ3IDkuNDY4MzMgMSA4LjVDMSA3LjUzMTY3IDEuMTgzODcgNi42MjE2NyAxLjU1MTYgNS43N0MxLjkxOTMzIDQuOTE4MzMgMi40MTc5NyA0LjE3NzUgMy4wNDc1IDMuNTQ3NUMzLjY3NzUgMi45MTc1IDQuNDE4MzMgMi40MTg4NyA1LjI3IDIuMDUxNkM2LjEyMTY3IDEuNjg0MzMgNy4wMzE2NyAxLjUwMDQ3IDggMS41QzguOTY4MzMgMS41IDkuODc4MzMgMS42ODM4NyAxMC43MyAyLjA1MTZDMTEuNTgxNyAyLjQxOTMzIDEyLjMyMjUgMi45MTc5NyAxMi45NTI1IDMuNTQ3NUMxMy41ODI1IDQuMTc3NSAxNC4wODE0IDQuOTE4MzMgMTQuNDQ5MSA1Ljc3QzE0LjgxNjggNi42MjE2NyAxNS4wMDA1IDcuNTMxNjcgMTUgOC41QzE1IDkuNDY4MzMgMTQuODE2MSAxMC4zNzgzIDE0LjQ0ODQgMTEuMjNDMTQuMDgwNyAxMi4wODE3IDEzLjU4MiAxMi44MjI1IDEyLjk1MjUgMTMuNDUyNUMxMi4zMjI1IDE0LjA4MjUgMTEuNTgxNyAxNC41ODE0IDEwLjczIDE0Ljk0OTFDOS44NzgzMyAxNS4zMTY4IDguOTY4MzMgMTUuNTAwNSA4IDE1LjVaTTggMTQuMUM5LjU2MzMzIDE0LjEgMTAuODg3NSAxMy41NTc1IDExLjk3MjUgMTIuNDcyNUMxMy4wNTc1IDExLjM4NzUgMTMuNiAxMC4wNjMzIDEzLjYgOC41QzEzLjYgNi45MzY2NyAxMy4wNTc1IDUuNjEyNSAxMS45NzI1IDQuNTI3NUMxMC44ODc1IDMuNDQyNSA5LjU2MzMzIDIuOSA4IDIuOUM2LjQzNjY3IDIuOSA1LjExMjUgMy40NDI1IDQuMDI3NSA0LjUyNzVDMi45NDI1IDUuNjEyNSAyLjQgNi45MzY2NyAyLjQgOC41QzIuNCAxMC4wNjMzIDIuOTQyNSAxMS4zODc1IDQuMDI3NSAxMi40NzI1QzUuMTEyNSAxMy41NTc1IDYuNDM2NjcgMTQuMSA4IDE0LjFaIiBmaWxsPSIjNDA0MDQwIi8+Cjwvc3ZnPg==") center/contain no-repeat;-webkit-tap-highlight-color:transparent}
+.fpa-info.is-open{background:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHZpZXdCb3g9IjAgMCAxNCAxNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzE4MDlfMzE0NDcpIj4KPHJlY3Qgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iIzVENUQ1RCIvPgo8cGF0aCBkPSJNNyA3TDUgNU03IDdMOSA5TTcgN0w5IDVNNyA3TDUgOSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xODA5XzMxNDQ3Ij4KPHJlY3Qgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPg==") center/14px no-repeat}
+.fpa-info:focus-visible{outline:2px solid #295AD9;outline-offset:2px;border-radius:50%}
+.fpa-info__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.left--modal__wrap--front-callback-object .form-cnt .field-text-cnt.mobile .csumma2-label p .fpa-info--m{margin-left:26px}
+.fpa-ipop{position:fixed;inset:0;z-index:2147483647;pointer-events:none;visibility:hidden}
+.fpa-ipop.is-open{visibility:visible}
+.fpa-ipop__card{position:fixed;background:#fff;overflow:hidden;pointer-events:auto}
+.fpa-ipop__text{margin:0;padding:20px;background:#fff}
+.fpa-ipop__text p{margin:0;font-family:"Roboto Flex",Arial,sans-serif;font-weight:425;font-size:16px;line-height:170%;letter-spacing:.01em;color:#242424}
+.fpa-ipop__head{display:none}
+@media (min-width:783px){
+  /* десктоп: карточка 368 px над значком, появляется сразу, как на сайте */
+  .fpa-ipop__bg{display:none}
+  .fpa-ipop__card{width:368px;border-radius:16px;box-shadow:-1px 1px 16px 0 #EBEFF8;display:none}
+  .fpa-ipop.is-open .fpa-ipop__card{display:block}
+}
+@media (max-width:782px){
+  /* мобильная: шторка снизу с затемнением, «Назад» в шапке; выезд .36s, уход .32s — как на сайте */
+  .fpa-ipop__bg{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .3s cubic-bezier(.25,.46,.45,.94);pointer-events:auto}
+  .fpa-ipop.is-shown .fpa-ipop__bg{opacity:1}
+  .fpa-ipop__card{left:0;right:0;bottom:0;width:100%;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom);transform:translate3d(0,110%,0);transition:transform .32s cubic-bezier(.4,0,1,1);will-change:transform}
+  .fpa-ipop.is-shown .fpa-ipop__card{transform:none;transition:transform .36s cubic-bezier(.22,1,.36,1)}
+  .fpa-ipop__head{display:block;position:relative;height:73px;box-sizing:border-box;padding:26px 12px 24px;background:#fff}
+  .fpa-ipop__back{position:absolute;left:12px;top:26px;display:flex;align-items:center;gap:6px;height:22px;margin:0;padding:0;border:0;background:none;cursor:pointer;font-family:"Roboto Flex",Arial,sans-serif;font-weight:475;font-size:14.25px;line-height:135%;letter-spacing:.01em;color:#295AD9}
+  .fpa-ipop__title{text-align:center;font-family:"Roboto Flex",Arial,sans-serif;font-weight:525;font-size:16.5px;line-height:135%;letter-spacing:.01em;color:#202020}
+}
+@media (prefers-reduced-motion:reduce){.fpa-ipop__bg,.fpa-ipop__card,.fpa-ipop.is-shown .fpa-ipop__card{transition:none}}
 </style>
 </head>
     <body class="home wp-singular page-template page-template-page-frontpage-v2 page-template-page-frontpage-v2-php page page-id-333385 wp-theme-fpa2026 fpa-frontpage-v2 page-template-page-frontpage page-template-page-frontpage-php">
@@ -13161,7 +13189,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
   mobile.addEventListener('change',sync);
 }());
 </script>
-<script data-src="fpa-desktop-switch-v2">
+<script data-src="fpa-calc-form-v3">
 /* Десктоп: переключатель канала как на Самолёте, одно согласие, заголовки по макету. Мобильная версия не меняется. */
 (function () {
     'use strict';
@@ -13175,7 +13203,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         max: '<svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="#295AD9" d="M6.412 12.4643C5.18 12.4643 4.6074 12.2845 3.6122 11.565C2.9827 12.3744 0.9892 13.0069 0.9023 11.9247C0.9023 11.1124 0.7224 10.4259 0.5186 9.6765C0.2758 8.7532 0 7.725 0 6.2352C0 2.6769 2.9197 0 6.3791 0C9.8414 0 12.5543 2.8088 12.5543 6.2681C12.5659 9.674 9.8178 12.4462 6.412 12.4643ZM6.463 3.0756C4.7783 2.9887 3.4653 4.1548 3.1745 5.9834C2.9347 7.4972 3.3604 9.3408 3.7231 9.4367C3.897 9.4787 4.3346 9.1249 4.6074 8.8521C5.0585 9.1638 5.5838 9.3509 6.1303 9.3947C7.8759 9.4787 9.3675 8.1497 9.4846 6.4061C9.5529 4.6586 8.2089 3.1786 6.463 3.0786V3.0756Z"/></svg>',
         sms: '<svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path fill="#295AD9" d="M0 1.7361C0 0.7778 0.7778 0 1.7361 0H10.7639C11.7222 0 12.5 0.7778 12.5 1.7361V7.9861C12.5 8.9444 11.7222 9.7222 10.7639 9.7222H4.8611L1.3889 12.5V9.7222H1.7361C0.7778 9.7222 0 8.9444 0 7.9861V1.7361Z"/></svg>'
     };
-    var INFO = '<svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path fill="currentColor" d="M5.85 9.75H7.15V5.85H5.85V9.75ZM6.5 4.55C6.68 4.55 6.84 4.49 6.96 4.36C7.09 4.24 7.15 4.08 7.15 3.9C7.15 3.72 7.09 3.56 6.96 3.44C6.84 3.31 6.68 3.25 6.5 3.25C6.32 3.25 6.16 3.31 6.04 3.44C5.91 3.56 5.85 3.72 5.85 3.9C5.85 4.08 5.91 4.24 6.04 4.36C6.16 4.49 6.32 4.55 6.5 4.55ZM6.5 13C5.6 13 4.76 12.83 3.97 12.49C3.17 12.15 2.49 11.68 1.9 11.1C1.32 10.51 0.85 9.83 0.51 9.04C0.17 8.24 0 7.4 0 6.5C0 5.6 0.17 4.76 0.51 3.97C0.85 3.17 1.32 2.49 1.9 1.9C2.49 1.32 3.17 0.85 3.97 0.51C4.76 0.17 5.6 0 6.5 0C7.4 0 8.24 0.17 9.04 0.51C9.83 0.85 10.51 1.32 11.1 1.9C11.68 2.49 12.15 3.17 12.49 3.97C12.83 4.76 13 5.6 13 6.5C13 7.4 12.83 8.24 12.49 9.04C12.15 9.83 11.68 10.51 11.1 11.1C10.51 11.68 9.83 12.15 9.04 12.49C8.24 12.83 7.4 13 6.5 13ZM6.5 11.7C7.95 11.7 9.18 11.2 10.19 10.19C11.2 9.18 11.7 7.95 11.7 6.5C11.7 5.05 11.2 3.82 10.19 2.81C9.18 1.8 7.95 1.3 6.5 1.3C5.05 1.3 3.82 1.8 2.81 2.81C1.8 3.82 1.3 5.05 1.3 6.5C1.3 7.95 1.8 9.18 2.81 10.19C3.82 11.2 5.05 11.7 6.5 11.7Z"/></svg>';
+    var INFO_UNUSED = '<svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path fill="currentColor" d="M5.85 9.75H7.15V5.85H5.85V9.75ZM6.5 4.55C6.68 4.55 6.84 4.49 6.96 4.36C7.09 4.24 7.15 4.08 7.15 3.9C7.15 3.72 7.09 3.56 6.96 3.44C6.84 3.31 6.68 3.25 6.5 3.25C6.32 3.25 6.16 3.31 6.04 3.44C5.91 3.56 5.85 3.72 5.85 3.9C5.85 4.08 5.91 4.24 6.04 4.36C6.16 4.49 6.32 4.55 6.5 4.55ZM6.5 13C5.6 13 4.76 12.83 3.97 12.49C3.17 12.15 2.49 11.68 1.9 11.1C1.32 10.51 0.85 9.83 0.51 9.04C0.17 8.24 0 7.4 0 6.5C0 5.6 0.17 4.76 0.51 3.97C0.85 3.17 1.32 2.49 1.9 1.9C2.49 1.32 3.17 0.85 3.97 0.51C4.76 0.17 5.6 0 6.5 0C7.4 0 8.24 0.17 9.04 0.51C9.83 0.85 10.51 1.32 11.1 1.9C11.68 2.49 12.15 3.17 12.49 3.97C12.83 4.76 13 5.6 13 6.5C13 7.4 12.83 8.24 12.49 9.04C12.15 9.83 11.68 10.51 11.1 11.1C10.51 11.68 9.83 12.15 9.04 12.49C8.24 12.83 7.4 13 6.5 13ZM6.5 11.7C7.95 11.7 9.18 11.2 10.19 10.19C11.2 9.18 11.7 7.95 11.7 6.5C11.7 5.05 11.2 3.82 10.19 2.81C9.18 1.8 7.95 1.3 6.5 1.3C5.05 1.3 3.82 1.8 2.81 2.81C1.8 3.82 1.3 5.05 1.3 6.5C1.3 7.95 1.8 9.18 2.81 10.19C3.82 11.2 5.05 11.7 6.5 11.7Z"/></svg>';
     var SEGS = [['tg', 'Телеграм'], ['max', 'МАКС'], ['sms', 'СМС']];
 
     function picked(scope) { var b = scope.querySelector('.fpa-pick__btn[aria-checked="true"]'); return b ? b.dataset.msg : ''; }
@@ -13209,7 +13237,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         var radio = form.querySelector('.field-radio-cnt.desktop');
         if (radio && !form.querySelector('.fpa-d-sum-title')) {
             var h = document.createElement('div'); h.className = 'field-title fpa-d-sum-title';
-            h.innerHTML = '<p>Укажите сумму долга</p><button type="button" class="fpa-info" aria-label="Как считается стоимость">' + INFO + '<span class="fpa-info__tip" role="tooltip">' + NOTE + '</span></button>';
+            h.innerHTML = '<p>Укажите сумму долга</p><button type="button" class="fpa-info" aria-haspopup="dialog" aria-expanded="false" aria-label="Как считается стоимость"></button>';
             radio.parentNode.insertBefore(h, radio);
         }
         if (!form.querySelector('.fpa-seg')) {
@@ -13227,7 +13255,13 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
             var lbl = acc[0].querySelector('.wpcf7-list-item-label');
             if (lbl) { var sp = document.createElement('span'); sp.className = 'fpa-consent-more'; sp.textContent = ' Даю согласие получать новости и рекламные предложения'; lbl.appendChild(sp); }
             var c1 = acc[0].querySelector('input[type="checkbox"]'), c2 = acc[1].querySelector('input[type="checkbox"]');
-            if (c1 && c2) c1.addEventListener('change', function () { if (desk.matches) c2.checked = c1.checked; });
+            if (c1 && c2) { c2.checked = c1.checked; c1.addEventListener('change', function () { c2.checked = c1.checked; }); }
+        }
+        var sumLine = form.querySelector('.csumma2-label p');
+        if (sumLine && !sumLine.querySelector('.fpa-info')) {
+            var mi = document.createElement('button'); mi.type = 'button'; mi.className = 'fpa-info fpa-info--m';
+            mi.setAttribute('aria-haspopup', 'dialog'); mi.setAttribute('aria-expanded', 'false'); mi.setAttribute('aria-label', 'Как считается стоимость');
+            sumLine.appendChild(mi);
         }
         if (desk.matches) form.querySelectorAll('input[name="cname"],input[name="cphone"]').forEach(function (i) { if (i.getAttribute('placeholder') !== PH[i.name]) i.setAttribute('placeholder', PH[i.name]); });
         sync(scope);
@@ -13251,6 +13285,57 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         if (need) all();
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-checked'] });
     desk.addEventListener('change', all);
+
+
+    /* попап у «i» — как у «№1 в России» в подвале new.fpa.ru:
+       десктоп — карточка над значком по клику, закрывается кликом мимо; мобильная — шторка снизу с «Назад» */
+    var pop = null, opener = null, hideT = 0;
+    function ensure() {
+        if (pop) return pop;
+        pop = document.createElement('div'); pop.className = 'fpa-ipop';
+        pop.innerHTML = '<div class="fpa-ipop__bg"></div><div class="fpa-ipop__card" role="dialog" aria-modal="false" aria-labelledby="fpa-ipop-title">' +
+            '<div class="fpa-ipop__head"><button type="button" class="fpa-ipop__back"><svg xmlns="http://www.w3.org/2000/svg" width="7" height="12" viewBox="0 0 7 12" fill="none" aria-hidden="true"><path d="M5.87598 11.197L0.896197 6.21724C0.700935 6.02198 0.700935 5.7054 0.896197 5.51013L5.87598 0.530355" stroke="#295AD9" stroke-width="1.5"/></svg><span>Назад</span></button><div class="fpa-ipop__title" id="fpa-ipop-title">Расчёт стоимости</div></div>' +
+            '<div class="fpa-ipop__text"><p>' + NOTE + '</p></div></div>';
+        document.body.appendChild(pop);
+        pop.querySelector('.fpa-ipop__bg').addEventListener('click', close);
+        pop.querySelector('.fpa-ipop__back').addEventListener('click', close);
+        return pop;
+    }
+    function place(btn) {
+        var card = pop.querySelector('.fpa-ipop__card');
+        if (!desk.matches) { card.style.left = card.style.top = ''; return; }
+        var r = btn.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
+        var x = Math.min(Math.max(12, r.left - 20), window.innerWidth - w - 12);
+        var y = r.top - h - 10; if (y < 12) y = r.bottom + 10;
+        card.style.left = Math.round(x) + 'px'; card.style.top = Math.round(y) + 'px';
+    }
+    function open(btn) {
+        ensure(); clearTimeout(hideT);
+        if (opener && opener !== btn) setBtn(opener, false);
+        opener = btn; setBtn(btn, true);
+        pop.classList.add('is-open'); place(btn);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add('is-shown'); }); });
+        if (!desk.matches) setTimeout(function () { var b = pop.querySelector('.fpa-ipop__back'); if (b) b.focus({ preventScroll: true }); }, 60);
+    }
+    function close() {
+        if (!pop || !opener) return;
+        var btn = opener; opener = null; setBtn(btn, false);
+        pop.classList.remove('is-shown');
+        if (desk.matches) pop.classList.remove('is-open');
+        else hideT = setTimeout(function () { pop.classList.remove('is-open'); }, 340);
+        if (!desk.matches && btn.isConnected) btn.focus({ preventScroll: true });
+    }
+    function setBtn(b, on) { b.classList.toggle('is-open', on); b.setAttribute('aria-expanded', String(on)); }
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.fpa-info');
+        if (b) { e.preventDefault(); e.stopPropagation(); if (opener === b) close(); else open(b); return; }
+        if (opener && desk.matches && pop && !pop.querySelector('.fpa-ipop__card').contains(e.target)) close();
+    }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && opener) { var b = opener; close(); if (desk.matches) b.focus(); } });
+    window.addEventListener('resize', function () { if (opener) place(opener); });
+    document.addEventListener('scroll', function () { if (opener && desk.matches) place(opener); }, true);
+    // окно расчёта закрыли — закрываем и попап
+    new MutationObserver(function () { if (opener && !opener.closest('.left--modal__wrap.active')) close(); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 }());
 </script>
 </body></html>
