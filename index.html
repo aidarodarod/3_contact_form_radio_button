@@ -679,7 +679,7 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
   .left--modal__wrap--front-callback-object .fpa-pick__btn[aria-checked="true"] .fpa-pick__name{color:#2B2D33}
 }
 </style>
-<style id="fpa-calc-form-v3">
+<style id="fpa-calc-form-v5">
 /* Десктоп ≥783: «Расчёт стоимости» по макету «Переключатель мессенджера», переключатель канала и состояния кнопок как на Самолёте. Мобильная версия не меняется. */
 .fpa-seg,.fpa-chips,.fpa-d-sum-title{display:none}
 @media (min-width:783px){
@@ -708,15 +708,20 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio{display:flex;flex-wrap:wrap;gap:10px}
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item{flex:0 0 auto;width:auto}
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{width:auto;height:48px;padding:0 34px}
-/* состояния как на Самолёте, цвета ФПА: наведение — синий текст, светло-синий фон, скругление 12; выбрано — белый фон и синяя обводка */
-.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label,
-.left--modal__wrap--front-callback-object .fpa-chip{background:#F4F6FB;color:#303030;border-radius:100px;box-shadow:inset 0 0 0 1px transparent;transition:background-color .2s ease,color .2s ease,border-radius .2s ease,box-shadow .2s ease}
-.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label:hover,
-.left--modal__wrap--front-callback-object .fpa-chip:hover{background:#EBEFF8;color:#295AD9;border-radius:12px}
+/* кнопки сумм — как фильтры Самолёта (UiV2Button _pill), цвета ФПА:
+   наведение — скругление 8 (.2s) и синий текст; выбрана — синяя заливка #295AD9, белый текст;
+   наведение на выбранную — из центра раскрывается светлый круг (scale 0→13, .3s); нажатие — круг ещё светлее */
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{position:relative;overflow:hidden;isolation:isolate;-webkit-mask-image:radial-gradient(#fff,#000);mask-image:radial-gradient(#fff,#000);background:#F4F6FB;color:#303030;border-radius:100px;transition:.2s}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label::after{content:"";position:absolute;z-index:-1;top:50%;left:50%;width:100px;height:100px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:.3s}
+@media (hover:hover){
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label:hover{border-radius:8px;color:#295AD9;background:#F4F6FB}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label:hover::after{transform:translate(-50%,-50%) scale(13)}
+}
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label,
-.left--modal__wrap--front-callback-object .fpa-chip[aria-checked="true"]{background:#fff;color:#303030;box-shadow:inset 0 0 0 1px #295AD9}
-.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label:hover,
-.left--modal__wrap--front-callback-object .fpa-chip[aria-checked="true"]:hover{background:#fff;color:#295AD9}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label:hover{background:#295AD9;color:#fff}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label::after{background:#547BE1}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label:active::after{background:#7F9CE8}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:focus-visible+.wpcf7-list-item-label{outline:2px solid #295AD9;outline-offset:2px}
 /* поля как в утверждённой форме (реферальные страницы / мобильная): подпись в вырезе рамки, синяя рамка при наведении, нажатии и вводе */
 body .left--modal .left--modal__wrap .wpcf7 input:is([name="cname"],[name="cphone"]):not(.fpa-flow-invalid):not(.wpcf7-not-valid):not(:disabled):not([readonly]):is(:hover,:active,:focus){border-color:#295AD9!important;outline-color:#295AD9!important}
 /* кнопка отправки 54 · R16 */
@@ -724,15 +729,13 @@ body .left--modal .left--modal__wrap--front-callback-object .row.submit .wpcf7-s
 /* переключатель канала: подложка #F4F6FB 48 px, белый сегмент 44 px с отступом 2, сегменты 0 34, иконка → текст 10 */
 .left--modal__wrap--front-callback-object .fpa-pick,.left--modal__wrap--front-callback-object .fpa-pick__sms,.left--modal__wrap--front-callback-object .fpa-pick__sms[hidden]{display:none}
 .left--modal__wrap--front-callback-object .fpa-seg{position:relative;display:inline-flex;align-self:flex-start;height:48px;margin:0;padding:0;border-radius:100px;background:#F4F6FB;isolation:isolate}
-.fpa-seg__thumb{position:absolute;top:2px;left:0;width:0;height:44px;border-radius:100px;background:#fff;z-index:0;pointer-events:none;opacity:0}
-.fpa-seg.is-ready .fpa-seg__thumb{opacity:1;transition:transform .15s ease,width .15s ease}
-.fpa-seg__btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;height:48px;margin:0;padding:0 34px;border:0;border-radius:100px;background:none;cursor:pointer;font-family:"Roboto Flex",Arial,sans-serif;font-size:14.5px;font-weight:475;line-height:20px;letter-spacing:0;color:#303030;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .15s ease}
+.fpa-seg__thumb{display:none}
+.left--modal__wrap--front-callback-object .fpa-seg{padding:2px;box-sizing:border-box}
+.fpa-seg__btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:44px;margin:0;padding:0 32px;border:0;border-radius:100px;background-color:transparent;cursor:pointer;font-family:"Roboto Flex",Arial,sans-serif;font-size:14.5px;font-weight:475;line-height:20px;letter-spacing:0;color:#303030;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background-color .3s,box-shadow .3s,color .3s}
 .fpa-seg__btn svg{display:block;flex:none}
-.fpa-seg__btn:hover,.fpa-seg__btn[aria-checked="true"]{color:#295AD9}
+@media (hover:hover){.fpa-seg__btn:hover{background-color:#fff}}
+.fpa-seg__btn[aria-checked="true"]{background-color:#fff;color:#295AD9}
 .fpa-seg__btn:focus-visible{outline:2px solid #295AD9;outline-offset:-2px}
-/* одно согласие, как в макете: текст про рассылку дописан к первому, вторая галочка повторяет первую */
-/* контент с 63 px слева, как в макете */
-.left--modal__wrap--front-callback-object .internal-cnt{position:relative;left:3px}
 .left--modal__wrap--front-callback-object .fpa-pick__toast{margin-top:12px}
 }
 @media (min-width:783px) and (prefers-reduced-motion:reduce){.fpa-seg.is-ready .fpa-seg__thumb,.fpa-seg__btn,.left--modal__wrap--front-callback-object .fpa-chip,.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label,.fpa-d-sum-title .fpa-info__tip{transition:none}}
@@ -754,11 +757,13 @@ body .left--modal .left--modal__wrap--front-callback-object .row.submit .wpcf7-s
 .fpa-ipop__text p{margin:0;font-family:"Roboto Flex",Arial,sans-serif;font-weight:425;font-size:16px;line-height:170%;letter-spacing:.01em;color:#242424}
 .fpa-ipop__head{display:none}
 @media (min-width:783px){
-  /* десктоп: карточка 368 px над значком, появляется сразу, как на сайте */
-  .fpa-ipop__bg{display:none}
-  .fpa-ipop__card{width:368px;border-radius:16px;box-shadow:-1px 1px 16px 0 #EBEFF8;display:none}
-  .fpa-ipop.is-open .fpa-ipop__card{display:block}
+  /* десктоп: подсказка как на Самолёте (UiV2Tooltip) — тёмная плашка над значком при наведении, появление .3s */
+  .fpa-ipop__bg,.fpa-ipop__card{display:none}
 }
+.fpa-tip{position:fixed;left:0;top:0;z-index:2147483647;box-sizing:border-box;max-width:260px;padding:16px 20px;border-radius:8px;background:rgba(40,45,60,.88);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);color:#fff;font-family:"Roboto Flex",Arial,sans-serif;font-size:12px;font-weight:400;line-height:16px;letter-spacing:-.005em;text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
+.fpa-tip.is-on{opacity:1}
+@media (max-width:782px){.fpa-tip{display:none}}
+@media (prefers-reduced-motion:reduce){.fpa-tip{transition:none}}
 @media (max-width:782px){
   /* мобильная: шторка снизу с затемнением, «Назад» в шапке; выезд .36s, уход .32s — как на сайте */
   .fpa-ipop__bg{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .3s cubic-bezier(.25,.46,.45,.94);pointer-events:auto}
@@ -13189,7 +13194,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
   mobile.addEventListener('change',sync);
 }());
 </script>
-<script data-src="fpa-calc-form-v3">
+<script data-src="fpa-calc-form-v5">
 /* Десктоп: переключатель канала как на Самолёте, одно согласие, заголовки по макету. Мобильная версия не меняется. */
 (function () {
     'use strict';
@@ -13212,19 +13217,11 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         var b = scope.querySelector('.fpa-pick__btn[data-msg="' + key + '"]');
         if (b) b.click(); // общая логика выбора (submit, смс, скрытое поле) остаётся в одном месте
     }
-    function moveThumb(seg) {
-        var on = seg.querySelector('.fpa-seg__btn[aria-checked="true"]'), th = seg.querySelector('.fpa-seg__thumb');
-        if (!on || !on.offsetWidth) return;
-        th.style.width = (on.offsetWidth - 4) + 'px';
-        th.style.transform = 'translateX(' + (on.offsetLeft + 2) + 'px)';
-        if (!seg.classList.contains('is-ready')) requestAnimationFrame(function () { seg.classList.add('is-ready'); });
-    }
     function sync(scope) {
         var seg = scope.querySelector('.fpa-seg'); if (!seg) return;
         if (desk.matches && SEGS.every(function (s) { return s[0] !== picked(scope); })) choose(scope, 'tg');
         var m = picked(scope);
         seg.querySelectorAll('.fpa-seg__btn').forEach(function (b) { var on = b.dataset.seg === m; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
-        moveThumb(seg);
         var sub = scope.querySelector('.wpcf7-submit'), pb = scope.querySelector('.fpa-pick__btn[aria-checked="true"]');
         if (sub) {
             var want = desk.matches ? DEFAULT_LABEL : (pb ? 'Прислать расчёт ' + pb.dataset.label : DEFAULT_LABEL);
@@ -13242,11 +13239,10 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         }
         if (!form.querySelector('.fpa-seg')) {
             var seg = document.createElement('div'); seg.className = 'fpa-seg'; seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Куда прислать расчёт');
-            seg.innerHTML = '<span class="fpa-seg__thumb" aria-hidden="true"></span>' + SEGS.map(function (s) {
+            seg.innerHTML = SEGS.map(function (s) {
                 return '<button type="button" class="fpa-seg__btn" role="radio" aria-checked="false" data-seg="' + s[0] + '">' + ICO[s[0]] + '<span>' + s[1] + '</span></button>';
             }).join('');
             var title = form.querySelector('.fpa-pick__title'); title.parentNode.insertBefore(seg, title.nextSibling);
-            if (window.ResizeObserver) new ResizeObserver(function () { moveThumb(seg); }).observe(seg);
         }
         // согласия: одно на десктопе, вторая галочка следует за первой
         var acc = form.querySelectorAll('.row.checkbox .field-acceptance-cnt');
@@ -13309,7 +13305,20 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         var y = r.top - h - 10; if (y < 12) y = r.bottom + 10;
         card.style.left = Math.round(x) + 'px'; card.style.top = Math.round(y) + 'px';
     }
+    /* десктоп: подсказка как на Самолёте */
+    var tip = null;
+    function showTip(btn) {
+        if (!tip) { tip = document.createElement('div'); tip.className = 'fpa-tip'; tip.id = 'fpa-tip'; tip.setAttribute('role', 'tooltip'); tip.textContent = NOTE; document.body.appendChild(tip); }
+        btn.setAttribute('aria-describedby', 'fpa-tip');
+        var r = btn.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+        var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+        var y = r.top - h - 8; if (y < 8) y = r.bottom + 8;
+        tip.style.left = Math.round(x) + 'px'; tip.style.top = Math.round(y) + 'px';
+        requestAnimationFrame(function () { tip.classList.add('is-on'); });
+    }
+    function hideTip() { if (tip) tip.classList.remove('is-on'); }
     function open(btn) {
+        if (desk.matches) { opener = btn; showTip(btn); return; }
         ensure(); clearTimeout(hideT);
         if (opener && opener !== btn) setBtn(opener, false);
         opener = btn; setBtn(btn, true);
@@ -13318,6 +13327,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         if (!desk.matches) setTimeout(function () { var b = pop.querySelector('.fpa-ipop__back'); if (b) b.focus({ preventScroll: true }); }, 60);
     }
     function close() {
+        if (desk.matches) { hideTip(); if (opener) opener.removeAttribute('aria-describedby'); opener = null; return; }
         if (!pop || !opener) return;
         var btn = opener; opener = null; setBtn(btn, false);
         pop.classList.remove('is-shown');
@@ -13329,11 +13339,19 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     document.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('.fpa-info');
         if (b) { e.preventDefault(); e.stopPropagation(); if (opener === b) close(); else open(b); return; }
-        if (opener && desk.matches && pop && !pop.querySelector('.fpa-ipop__card').contains(e.target)) close();
+        if (opener && desk.matches) close();
     }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && opener) { var b = opener; close(); if (desk.matches) b.focus(); } });
-    window.addEventListener('resize', function () { if (opener) place(opener); });
-    document.addEventListener('scroll', function () { if (opener && desk.matches) place(opener); }, true);
+    window.addEventListener('resize', function () { if (opener && !desk.matches) place(opener); else if (opener) close(); });
+    document.addEventListener('scroll', function () { if (opener && desk.matches) close(); }, true);
+    document.addEventListener('mouseover', function (e) {
+        if (!desk.matches) return;
+        var b = e.target.closest && e.target.closest('.fpa-info');
+        if (b && b !== opener) open(b); else if (!b && opener) close();
+    });
+    document.addEventListener('focusin', function (e) { if (!desk.matches) return; var b = e.target.closest && e.target.closest('.fpa-info'); if (b) open(b); else if (opener) close(); });
+
+
     // окно расчёта закрыли — закрываем и попап
     new MutationObserver(function () { if (opener && !opener.closest('.left--modal__wrap.active')) close(); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 }());
