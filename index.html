@@ -679,9 +679,9 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
   .left--modal__wrap--front-callback-object .fpa-pick__btn[aria-checked="true"] .fpa-pick__name{color:#2B2D33}
 }
 </style>
-<style id="fpa-desktop-switch">
-/* Десктоп ≥783: «Расчёт стоимости» по макету «Переключатель мессенджера · по примеру Самолёта». Мобильная версия не меняется. */
-.fpa-seg,.fpa-d-sum-title{display:none}
+<style id="fpa-desktop-chips">
+/* Десктоп ≥783: «Расчёт стоимости» по макету «Переключатель мессенджера», отдельные кнопки с состояниями как на Самолёте. Мобильная версия не меняется. */
+.fpa-chips,.fpa-d-sum-title,.fpa-consent-more{display:none}
 @media (min-width:783px){
 .left--modal__wrap--front-callback-object .text-content{padding-top:30px;margin-bottom:25px}
 .left--modal__wrap--front-callback-object .text-content .title{margin:0}
@@ -712,6 +712,15 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio{display:flex;flex-wrap:wrap;gap:10px}
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item{flex:0 0 auto;width:auto}
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{width:auto;height:48px;padding:0 34px}
+/* состояния как на Самолёте, цвета ФПА: наведение — синий текст, светло-синий фон, скругление 12; выбрано — белый фон и синяя обводка */
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label,
+.left--modal__wrap--front-callback-object .fpa-chip{background:#F4F6FB;color:#303030;border-radius:100px;box-shadow:inset 0 0 0 1px transparent;transition:background-color .2s ease,color .2s ease,border-radius .2s ease,box-shadow .2s ease}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label:hover,
+.left--modal__wrap--front-callback-object .fpa-chip:hover{background:#EBEFF8;color:#295AD9;border-radius:12px}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label,
+.left--modal__wrap--front-callback-object .fpa-chip[aria-checked="true"]{background:#fff;color:#303030;box-shadow:inset 0 0 0 1px #295AD9}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label:hover,
+.left--modal__wrap--front-callback-object .fpa-chip[aria-checked="true"]:hover{background:#fff;color:#295AD9}
 /* поля: подсказка в поле, как на сайте */
 .left--modal__wrap--front-callback-object .fpa-fl__label{display:none}
 body .left--modal .left--modal__wrap--front-callback-object .fpa-fl.fpa-fl input:hover{border-color:#EBEFF8}
@@ -720,18 +729,20 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl.fpa-fl input
 .left--modal__wrap--front-callback-object .fpa-fl.is-focus input::placeholder{color:#757575}
 /* кнопка отправки 54 · R16 */
 body .left--modal .left--modal__wrap--front-callback-object .row.submit .wpcf7-submit{height:54px;border-radius:16px}
-/* переключатель канала: подложка #F4F6FB 48 px, белый сегмент 44 px с отступом 2, сегменты 0 34, иконка → текст 10 */
+/* куда прислать: отдельные кнопки 48 px · отступы 34 · иконка → текст 10 · интервал 8 */
 .left--modal__wrap--front-callback-object .fpa-pick,.left--modal__wrap--front-callback-object .fpa-pick__sms,.left--modal__wrap--front-callback-object .fpa-pick__sms[hidden]{display:none}
-.left--modal__wrap--front-callback-object .fpa-seg{position:relative;display:inline-flex;align-self:flex-start;height:48px;margin:0;padding:0;border-radius:100px;background:#F4F6FB;isolation:isolate}
-.fpa-seg__thumb{position:absolute;top:2px;left:0;width:0;height:44px;border-radius:100px;background:#fff;z-index:0;pointer-events:none;opacity:0}
-.fpa-seg.is-ready .fpa-seg__thumb{opacity:1;transition:transform .15s ease,width .15s ease}
-.fpa-seg__btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;height:48px;margin:0;padding:0 34px;border:0;border-radius:100px;background:none;cursor:pointer;font-family:"Roboto Flex",Arial,sans-serif;font-size:14.5px;font-weight:475;line-height:20px;letter-spacing:0;color:#303030;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .15s ease}
-.fpa-seg__btn svg{display:block;flex:none}
-.fpa-seg__btn:hover,.fpa-seg__btn[aria-checked="true"]{color:#295AD9}
-.fpa-seg__btn:focus-visible{outline:2px solid #295AD9;outline-offset:-2px}
+.left--modal__wrap--front-callback-object .fpa-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fpa-chip{display:inline-flex;align-items:center;gap:10px;height:48px;margin:0;padding:0 34px;border:0;cursor:pointer;font-family:"Roboto Flex",Arial,sans-serif;font-size:14.5px;font-weight:475;line-height:20px;letter-spacing:0;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.fpa-chip svg{display:block;flex:none}
+.fpa-chip:focus-visible{outline:2px solid #295AD9;outline-offset:2px}
+/* одно согласие, как в макете: текст про рассылку дописан к первому, вторая галочка повторяет первую */
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-consent-2{display:none}
+.left--modal__wrap--front-callback-object .fpa-consent-more{display:inline}
+/* контент с 63 px слева, как в макете */
+.left--modal__wrap--front-callback-object .internal-cnt{position:relative;left:3px}
 .left--modal__wrap--front-callback-object .fpa-pick__toast{margin-top:12px}
 }
-@media (min-width:783px) and (prefers-reduced-motion:reduce){.fpa-seg.is-ready .fpa-seg__thumb,.fpa-seg__btn,.fpa-d-sum-title .fpa-info__tip{transition:none}}
+@media (min-width:783px) and (prefers-reduced-motion:reduce){.left--modal__wrap--front-callback-object .fpa-chip,.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label,.fpa-d-sum-title .fpa-info__tip{transition:none}}
 </style>
 </head>
     <body class="home wp-singular page-template page-template-page-frontpage-v2 page-template-page-frontpage-v2-php page page-id-333385 wp-theme-fpa2026 fpa-frontpage-v2 page-template-page-frontpage page-template-page-frontpage-php">
@@ -13151,8 +13162,8 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
   mobile.addEventListener('change',sync);
 }());
 </script>
-<script data-src="fpa-desktop-switch">
-/* Десктоп: переключатель канала «как на Самолёте», заголовки и подсказки по макету. Мобильная версия не меняется. */
+<script data-src="fpa-desktop-chips">
+/* Десктоп: кнопки канала с состояниями как на Самолёте, одно согласие, заголовки и подсказки по макету. Мобильная версия не меняется. */
 (function () {
     'use strict';
     var desk = window.matchMedia('(min-width:783px)');
@@ -13170,23 +13181,14 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
 
     function picked(scope) { var b = scope.querySelector('.fpa-pick__btn[aria-checked="true"]'); return b ? b.dataset.msg : ''; }
     function choose(scope, key) {
-        if (picked(scope) === key) return;
         var b = scope.querySelector('.fpa-pick__btn[data-msg="' + key + '"]');
         if (b) b.click(); // общая логика выбора (submit, смс, скрытое поле) остаётся в одном месте
     }
-    function moveThumb(seg) {
-        var on = seg.querySelector('.fpa-seg__btn[aria-checked="true"]'), th = seg.querySelector('.fpa-seg__thumb');
-        if (!on || !on.offsetWidth) return;
-        th.style.width = (on.offsetWidth - 4) + 'px';
-        th.style.transform = 'translateX(' + (on.offsetLeft + 2) + 'px)';
-        if (!seg.classList.contains('is-ready')) requestAnimationFrame(function () { seg.classList.add('is-ready'); });
-    }
     function sync(scope) {
-        var seg = scope.querySelector('.fpa-seg'); if (!seg) return;
-        if (desk.matches && SEGS.every(function (s) { return s[0] !== picked(scope); })) choose(scope, 'tg');
+        var seg = scope.querySelector('.fpa-chips'); if (!seg) return;
+        if (desk.matches && picked(scope) === 'vk') choose(scope, 'vk'); // ВКонтакте на десктопе нет — снимаем выбор
         var m = picked(scope);
-        seg.querySelectorAll('.fpa-seg__btn').forEach(function (b) { var on = b.dataset.seg === m; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
-        moveThumb(seg);
+        seg.querySelectorAll('.fpa-chip').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.seg === m)); });
         var sub = scope.querySelector('.wpcf7-submit'), pb = scope.querySelector('.fpa-pick__btn[aria-checked="true"]');
         if (sub) {
             var want = desk.matches ? DEFAULT_LABEL : (pb ? 'Прислать расчёт ' + pb.dataset.label : DEFAULT_LABEL);
@@ -13202,13 +13204,21 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
             h.innerHTML = '<p>Укажите сумму долга</p><button type="button" class="fpa-info" aria-label="Как считается стоимость">' + INFO + '<span class="fpa-info__tip" role="tooltip">' + NOTE + '</span></button>';
             radio.parentNode.insertBefore(h, radio);
         }
-        if (!form.querySelector('.fpa-seg')) {
-            var seg = document.createElement('div'); seg.className = 'fpa-seg'; seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Куда прислать расчёт');
-            seg.innerHTML = '<span class="fpa-seg__thumb" aria-hidden="true"></span>' + SEGS.map(function (s) {
-                return '<button type="button" class="fpa-seg__btn" role="radio" aria-checked="false" data-seg="' + s[0] + '">' + ICO[s[0]] + '<span>' + s[1] + '</span></button>';
+        if (!form.querySelector('.fpa-chips')) {
+            var seg = document.createElement('div'); seg.className = 'fpa-chips'; seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Куда прислать расчёт');
+            seg.innerHTML = SEGS.map(function (s) {
+                return '<button type="button" class="fpa-chip" role="radio" aria-checked="false" data-seg="' + s[0] + '">' + ICO[s[0]] + '<span>' + s[1] + '</span></button>';
             }).join('');
             var title = form.querySelector('.fpa-pick__title'); title.parentNode.insertBefore(seg, title.nextSibling);
-            if (window.ResizeObserver) new ResizeObserver(function () { moveThumb(seg); }).observe(seg);
+        }
+        // согласия: одно на десктопе, вторая галочка следует за первой
+        var acc = form.querySelectorAll('.row.checkbox .field-acceptance-cnt');
+        if (acc.length > 1 && !acc[1].classList.contains('fpa-consent-2')) {
+            acc[1].classList.add('fpa-consent-2');
+            var lbl = acc[0].querySelector('.wpcf7-list-item-label');
+            if (lbl) { var sp = document.createElement('span'); sp.className = 'fpa-consent-more'; sp.textContent = ' Даю согласие получать новости и рекламные предложения'; lbl.appendChild(sp); }
+            var c1 = acc[0].querySelector('input[type="checkbox"]'), c2 = acc[1].querySelector('input[type="checkbox"]');
+            if (c1 && c2) c1.addEventListener('change', function () { if (desk.matches) c2.checked = c1.checked; });
         }
         if (desk.matches) form.querySelectorAll('input[name="cname"],input[name="cphone"]').forEach(function (i) { if (i.getAttribute('placeholder') !== PH[i.name]) i.setAttribute('placeholder', PH[i.name]); });
         sync(scope);
@@ -13216,15 +13226,15 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     function all() { document.querySelectorAll(W).forEach(build); }
 
     document.addEventListener('click', function (e) {
-        var b = e.target.closest && e.target.closest('.fpa-seg__btn'); if (!b) return;
+        var b = e.target.closest && e.target.closest('.fpa-chip'); if (!b) return;
         var scope = b.closest(W); choose(scope, b.dataset.seg); sync(scope);
     });
     document.addEventListener('keydown', function (e) {
-        var b = e.target.closest && e.target.closest('.fpa-seg__btn'); if (!b) return;
+        var b = e.target.closest && e.target.closest('.fpa-chip'); if (!b) return;
         var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
         e.preventDefault();
-        var list = Array.prototype.slice.call(b.parentNode.querySelectorAll('.fpa-seg__btn')), n = list[(list.indexOf(b) + d + list.length) % list.length];
-        n.focus(); n.click();
+        var list = Array.prototype.slice.call(b.parentNode.querySelectorAll('.fpa-chip')), n = list[(list.indexOf(b) + d + list.length) % list.length];
+        n.focus();
     });
     all();
     new MutationObserver(function (recs) {
