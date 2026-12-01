@@ -679,7 +679,7 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
   .left--modal__wrap--front-callback-object .fpa-pick__btn[aria-checked="true"] .fpa-pick__name{color:#2B2D33}
 }
 </style>
-<style id="fpa-calc-form-v6-slider">
+<style id="fpa-calc-form-v7">
 /* Десктоп ≥783: «Расчёт стоимости» по макету «Переключатель мессенджера», переключатель канала и состояния кнопок как на Самолёте. Мобильная версия не меняется. */
 .fpa-seg,.fpa-chips,.fpa-d-sum-title{display:none}
 @media (min-width:783px){
@@ -821,38 +821,40 @@ body .left--modal .left--modal__wrap--front-callback-object .form-cnt form .fiel
 
 /* десктоп: контент с 63 px слева, как в макете */
 @media (min-width:783px){.left--modal__wrap--front-callback-object .internal-cnt{position:relative;left:3px}}
-
-/* ВАРИАНТ «сумма ползунком» (макет 9612:11623): на десктопе вместо кнопок сумм — то же поле с ползунком, что на мобильной,
-   ширина 680, «i» в поле (подсказка как у Самолёта), остальное как в десктопной форме */
-@media (min-width:783px){
-.left--modal__wrap--front-callback-object .form-cnt form .field-radio-cnt.desktop,
-.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title{display:none!important}
-.left--modal__wrap--front-callback-object .form-cnt .fpa-msum{display:block}
-.left--modal__wrap--front-callback-object .form-cnt .fpa-msum .field-title{margin:0 0 16px}
-.left--modal__wrap--front-callback-object .form-cnt .fpa-msum .field-title p{margin:0}
-.fpa-msum__field{position:relative;display:flex;align-items:center;height:56px;margin:0;padding:0 4px 0 20px;box-sizing:border-box;border-radius:12px;background:#F4F6FB}
-.fpa-msum__value{flex:1 1 auto;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font-family:"Roboto Flex",Arial,sans-serif;font-size:15px;font-weight:475;line-height:20px;letter-spacing:.01em;color:#393939;-webkit-appearance:none;appearance:none}
-html body .left--modal .left--modal__wrap .fpa-msum input.fpa-msum__value,html body .left--modal .left--modal__wrap .fpa-msum input.fpa-msum__value:is(:hover,:focus,:active){height:100%!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:none!important;box-shadow:none!important}
-.fpa-msum__field .fpa-info{flex:none;width:48px;height:48px;background-size:16px 16px;background-position:center}
-.fpa-msum__field .fpa-info.is-open{background-size:14px 14px}
-.fpa-msum__line{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.fpa-msum__line::before,.fpa-msum__line::after{content:"";position:absolute;left:0;bottom:0;height:2px}
-.fpa-msum__line::before{right:0;background:rgba(41,90,217,.16)}
-.fpa-msum__line::after{width:calc(14px + (100% - 28px) * var(--f,0));background:#295AD9}
-.fpa-msum__range{z-index:1;position:absolute;left:0;right:0;bottom:-14px;width:100%;height:28px;margin:0;padding:0;background:none;-webkit-appearance:none;appearance:none;touch-action:none;cursor:pointer;--p:0%}
-.fpa-msum__range:focus{outline:0}
-.fpa-msum__range::-webkit-slider-runnable-track{height:2px;background:transparent}
-.fpa-msum__range::-moz-range-track{height:2px;background:transparent}
-.fpa-msum__range::-moz-range-progress{background:transparent}
-.fpa-msum__range::-webkit-slider-thumb{box-sizing:border-box;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:#C3C8D2;border:9px solid #fff;box-shadow:0 0 0 1px #DFE6F6,0 2px 6px rgba(32,32,32,.12);-webkit-appearance:none;appearance:none;transition:border-width .15s ease,background-color .15s ease}
-.fpa-msum__range::-moz-range-thumb{box-sizing:border-box;width:28px;height:28px;border-radius:50%;background:#C3C8D2;border:9px solid #fff;box-shadow:0 0 0 1px #DFE6F6,0 2px 6px rgba(32,32,32,.12);transition:border-width .15s ease,background-color .15s ease}
-.fpa-msum__range:active::-webkit-slider-thumb,.fpa-msum__range.is-drag::-webkit-slider-thumb{background:#295AD9}
-.fpa-msum__range:active::-moz-range-thumb,.fpa-msum__range.is-drag::-moz-range-thumb{background:#295AD9}
-.fpa-msum__range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px #295AD9,0 2px 6px rgba(32,32,32,.12)}
-@media (prefers-reduced-motion:reduce){.fpa-msum__range::-webkit-slider-thumb{transition:none}}
-.fpa-msum__scale{display:flex;justify-content:space-between;margin:20px 0 0;font-family:"Roboto Flex",Arial,sans-serif;font-size:13px;font-weight:500;line-height:20px;letter-spacing:.01em;color:#757575}
-.left--modal__wrap--front-callback-object .form-cnt .fpa-msum .field-title{margin:0 0 20px}
+/* Мобильная ≤782: сумма долга кнопками и канал переключателем — как на десктопе, под ширину телефона */
+@media (max-width:782px){
+.left--modal__wrap--front-callback-object .fpa-msum,.left--modal__wrap--front-callback-object .form-cnt .field-text-cnt.mobile{display:none!important}
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title{display:flex;align-items:center;gap:6px;margin:0 0 16px}
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title p{margin:0}
+.left--modal__wrap--front-callback-object .form-cnt form .field-radio-cnt.desktop{display:block!important;margin:0}
+.left--modal__wrap--front-callback-object .form-cnt form .field-radio-cnt.desktop p{margin:0}
+/* кнопки сумм: по ширине текста, 44 px, интервал 8 */
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio{display:flex!important;flex-wrap:wrap;gap:8px}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item{flex:0 0 auto;width:auto;margin:0}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item label{display:block;margin:0}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{position:relative;overflow:hidden;isolation:isolate;-webkit-mask-image:radial-gradient(#fff,#000);mask-image:radial-gradient(#fff,#000);display:flex;align-items:center;justify-content:center;width:auto;height:44px;padding:0 18px;box-sizing:border-box;border-radius:100px;background:#F4F6FB;color:#303030;font-family:"Roboto Flex",Arial,sans-serif;font-size:14.5px;font-weight:475;line-height:20px;letter-spacing:.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:.2s}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label::after{content:"";position:absolute;z-index:-1;top:50%;left:50%;width:100px;height:100px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:.3s}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label:active{border-radius:8px;color:#295AD9}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label{background:#295AD9;color:#fff;border-radius:100px}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label::after{background:#547BE1}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label:active::after{transform:translate(-50%,-50%) scale(13);background:#7F9CE8}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:focus-visible+.wpcf7-list-item-label{outline:2px solid #295AD9;outline-offset:2px}
+/* канал: переключатель во всю ширину, три равных сегмента */
+.left--modal__wrap--front-callback-object .fpa-pick,.left--modal__wrap--front-callback-object .fpa-pick__sms,.left--modal__wrap--front-callback-object .fpa-pick__sms[hidden]{display:none!important}
+.left--modal__wrap--front-callback-object .fpa-pick__title{margin:0 0 16px}
+.left--modal__wrap--front-callback-object .fpa-seg{position:relative;display:flex;width:100%;height:48px;margin:0;padding:2px;box-sizing:border-box;border-radius:100px;background:#F4F6FB}
+.left--modal__wrap--front-callback-object .fpa-seg__btn{flex:1 1 0;min-width:0;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;margin:0;padding:0 6px;border:0;border-radius:100px;background-color:transparent;cursor:pointer;font-family:"Roboto Flex",Arial,sans-serif;font-size:14.5px;font-weight:475;line-height:20px;color:#303030;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background-color .3s,box-shadow .3s,color .3s}
+.left--modal__wrap--front-callback-object .fpa-seg__btn svg{display:block;flex:none}
+.left--modal__wrap--front-callback-object .fpa-seg__btn[aria-checked="true"]{background-color:#fff;color:#295AD9;box-shadow:0 1px 3px rgba(32,32,32,.06)}
+.left--modal__wrap--front-callback-object .fpa-seg__btn:focus-visible{outline:2px solid #295AD9;outline-offset:-2px}
+.left--modal__wrap--front-callback-object .fpa-pick__toast{margin-top:12px}
 }
+@media (max-width:360px){
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{padding:0 14px;font-size:14px}
+.left--modal__wrap--front-callback-object .fpa-seg__btn{gap:6px;font-size:14px}
+}
+@media (max-width:782px) and (prefers-reduced-motion:reduce){.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label,.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label::after,.left--modal__wrap--front-callback-object .fpa-seg__btn{transition:none}}
 </style>
 </head>
     <body class="home wp-singular page-template page-template-page-frontpage-v2 page-template-page-frontpage-v2-php page page-id-333385 wp-theme-fpa2026 fpa-frontpage-v2 page-template-page-frontpage page-template-page-frontpage-php">
@@ -13272,7 +13274,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
   mobile.addEventListener('change',sync);
 }());
 </script>
-<script data-src="fpa-calc-form-v6-slider">
+<script data-src="fpa-calc-form-v7">
 /* Десктоп: переключатель канала как на Самолёте, одно согласие, заголовки по макету. Мобильная версия не меняется. */
 (function () {
     'use strict';
@@ -13297,7 +13299,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     }
     function sync(scope) {
         var seg = scope.querySelector('.fpa-seg'); if (!seg) return;
-        if (desk.matches && SEGS.every(function (s) { return s[0] !== picked(scope); })) choose(scope, 'tg');
+        if (SEGS.every(function (s) { return s[0] !== picked(scope); })) choose(scope, 'tg');
         var m = picked(scope);
         seg.querySelectorAll('.fpa-seg__btn').forEach(function (b) { var on = b.dataset.seg === m; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
         var sub = scope.querySelector('.wpcf7-submit'), pb = scope.querySelector('.fpa-pick__btn[aria-checked="true"]');
@@ -13360,15 +13362,6 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         var src = mob.querySelector('.csumma2-input input'), num = mob.querySelector('.csumma2-label .number');
         if (src) src.value = fmt(v) + ' ₽';          // как пишет сам сайт в поле csumma2
         if (num) num.textContent = fmt(v);
-        syncRadio(ms, v);
-    }
-    // десктопный вариант с ползунком: отмечаем подходящий диапазон в штатных кнопках сумм сайта
-    var RANGES = [[300000, '< 300'], [500000, '300 - 500'], [1000000, '500 тыс. - 1'], [2000000, '1 - 2'], [3000000, '2 - 3'], [5000000, '3 - 5'], [9999999, '5 - 10'], [Infinity, '>10']];
-    function syncRadio(ms, v) {
-        var form = ms.closest('form'); if (!form) return;
-        var key = RANGES.filter(function (r) { return v <= r[0]; })[0][1];
-        var radios = form.querySelectorAll('.field-radio-cnt.desktop input[type="radio"]');
-        radios.forEach(function (r) { if ((r.value || '').replace(/\s+/g, ' ').indexOf(key) === 0 && !r.checked) r.checked = true; });
     }
     document.addEventListener('input', function (e) {
         var ms = e.target.closest && e.target.closest('.fpa-msum'); if (!ms) return;
@@ -13480,5 +13473,20 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     // окно расчёта закрыли — закрываем и попап
     new MutationObserver(function () { if (opener && !opener.closest('.left--modal__wrap.active')) close(); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
 }());
+
+/* Мобильная: выбранная кнопка суммы пишется и в мобильное поле csumma2, которое сайт отправляет с телефона */
+(function () {
+    'use strict';
+    var MAP = { '< 300 тыс.': 300000, '300 - 500 тыс.': 400000, '500 тыс. - 1 млн.': 750000, '1 - 2 млн.': 1500000, '2 - 3 млн.': 2500000, '3 - 5 млн.': 4000000, '5 - 10 млн.': 7500000, '>10 млн.': 10000000 };
+    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    document.addEventListener('change', function (e) {
+        var r = e.target; if (!(r && r.name === 'csumma' && r.closest && r.closest('.left--modal__wrap--front-callback-object'))) return;
+        var v = MAP[r.value]; if (!v) return;
+        var form = r.closest('form'), mob = form && form.querySelector('.field-text-cnt.mobile'); if (!mob) return;
+        var src = mob.querySelector('.csumma2-input input') || form.querySelector('input[name="csumma2"]'), num = mob.querySelector('.csumma2-label .number');
+        if (src) src.value = fmt(v); // как сайт пишет сумму из калькулятора на главной
+        if (num) num.textContent = fmt(v);
+    });
+})();
 </script>
 </body></html>
