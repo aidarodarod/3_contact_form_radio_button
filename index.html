@@ -802,6 +802,12 @@ html body .left--modal .left--modal__wrap .fpa-msum input.fpa-msum__value,html b
 @media (prefers-reduced-motion:reduce){.fpa-msum__range::-webkit-slider-thumb{transition:none}}
 .fpa-msum__scale{display:flex;justify-content:space-between;margin:20px 0 0;font-family:"Roboto Flex",Arial,sans-serif;font-size:13px;font-weight:500;line-height:20px;letter-spacing:.01em;color:#757575}
 }
+
+/* мобильная шторка: полоса прокрутки не съедает ширину и не перекрывает поля (на телефонах её и так не видно) */
+@media (max-width:782px){
+.left--modal__wrap--front-callback-object .internal-cnt{scrollbar-width:none;-ms-overflow-style:none;overflow-x:hidden}
+.left--modal__wrap--front-callback-object .internal-cnt::-webkit-scrollbar{display:none;width:0;height:0}
+}
 </style>
 </head>
     <body class="home wp-singular page-template page-template-page-frontpage-v2 page-template-page-frontpage-v2-php page page-id-333385 wp-theme-fpa2026 fpa-frontpage-v2 page-template-page-frontpage page-template-page-frontpage-php">
