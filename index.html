@@ -679,7 +679,7 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
   .left--modal__wrap--front-callback-object .fpa-pick__btn[aria-checked="true"] .fpa-pick__name{color:#2B2D33}
 }
 </style>
-<style id="fpa-calc-form-v6">
+<style id="fpa-calc-form-v6-slider">
 /* Десктоп ≥783: «Расчёт стоимости» по макету «Переключатель мессенджера», переключатель канала и состояния кнопок как на Самолёте. Мобильная версия не меняется. */
 .fpa-seg,.fpa-chips,.fpa-d-sum-title{display:none}
 @media (min-width:783px){
@@ -784,7 +784,7 @@ body .left--modal .left--modal__wrap--front-callback-object .row.submit .wpcf7-s
 .left--modal__wrap--front-callback-object .form-cnt .fpa-msum .field-title{margin:0 0 16px}
 .left--modal__wrap--front-callback-object .form-cnt .fpa-msum .field-title p{margin:0}
 .fpa-msum__field{position:relative;display:flex;align-items:center;height:56px;margin:0;padding:0 4px 0 20px;box-sizing:border-box;border-radius:12px;background:#F4F6FB}
-.fpa-msum__value{flex:1 1 auto;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font-family:"Roboto Flex",Arial,sans-serif;font-size:15px;font-weight:500;line-height:20px;letter-spacing:.01em;color:#393939;-webkit-appearance:none;appearance:none}
+.fpa-msum__value{flex:1 1 auto;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font-family:"Roboto Flex",Arial,sans-serif;font-size:15px;font-weight:475;line-height:20px;letter-spacing:.01em;color:#393939;-webkit-appearance:none;appearance:none}
 html body .left--modal .left--modal__wrap .fpa-msum input.fpa-msum__value,html body .left--modal .left--modal__wrap .fpa-msum input.fpa-msum__value:is(:hover,:focus,:active){height:100%!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:none!important;box-shadow:none!important}
 .fpa-msum__field .fpa-info{flex:none;width:48px;height:48px;background-size:16px 16px;background-position:center}
 .fpa-msum__field .fpa-info.is-open{background-size:14px 14px}
@@ -812,6 +812,46 @@ html body .left--modal .left--modal__wrap .fpa-msum input.fpa-msum__value,html b
 @media (max-width:782px){
 .left--modal__wrap--front-callback-object .internal-cnt{scrollbar-width:none;-ms-overflow-style:none;overflow-x:hidden}
 .left--modal__wrap--front-callback-object .internal-cnt::-webkit-scrollbar{display:none;width:0;height:0}
+}
+
+/* мобильная: подзаголовки (сумма, имя и телефон, куда прислать) — на 1 px меньше и 500, по макету */
+@media (max-width:782px){
+body .left--modal .left--modal__wrap--front-callback-object .form-cnt form .field-title p{font-size:14.25px;font-weight:500}
+}
+
+/* десктоп: контент с 63 px слева, как в макете */
+@media (min-width:783px){.left--modal__wrap--front-callback-object .internal-cnt{position:relative;left:3px}}
+
+/* ВАРИАНТ «сумма ползунком» (макет 9612:11623): на десктопе вместо кнопок сумм — то же поле с ползунком, что на мобильной,
+   ширина 680, «i» в поле (подсказка как у Самолёта), остальное как в десктопной форме */
+@media (min-width:783px){
+.left--modal__wrap--front-callback-object .form-cnt form .field-radio-cnt.desktop,
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title{display:none!important}
+.left--modal__wrap--front-callback-object .form-cnt .fpa-msum{display:block}
+.left--modal__wrap--front-callback-object .form-cnt .fpa-msum .field-title{margin:0 0 16px}
+.left--modal__wrap--front-callback-object .form-cnt .fpa-msum .field-title p{margin:0}
+.fpa-msum__field{position:relative;display:flex;align-items:center;height:56px;margin:0;padding:0 4px 0 20px;box-sizing:border-box;border-radius:12px;background:#F4F6FB}
+.fpa-msum__value{flex:1 1 auto;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font-family:"Roboto Flex",Arial,sans-serif;font-size:15px;font-weight:475;line-height:20px;letter-spacing:.01em;color:#393939;-webkit-appearance:none;appearance:none}
+html body .left--modal .left--modal__wrap .fpa-msum input.fpa-msum__value,html body .left--modal .left--modal__wrap .fpa-msum input.fpa-msum__value:is(:hover,:focus,:active){height:100%!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:none!important;box-shadow:none!important}
+.fpa-msum__field .fpa-info{flex:none;width:48px;height:48px;background-size:16px 16px;background-position:center}
+.fpa-msum__field .fpa-info.is-open{background-size:14px 14px}
+.fpa-msum__line{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.fpa-msum__line::before,.fpa-msum__line::after{content:"";position:absolute;left:0;bottom:0;height:2px}
+.fpa-msum__line::before{right:0;background:rgba(41,90,217,.16)}
+.fpa-msum__line::after{width:calc(14px + (100% - 28px) * var(--f,0));background:#295AD9}
+.fpa-msum__range{z-index:1;position:absolute;left:0;right:0;bottom:-14px;width:100%;height:28px;margin:0;padding:0;background:none;-webkit-appearance:none;appearance:none;touch-action:none;cursor:pointer;--p:0%}
+.fpa-msum__range:focus{outline:0}
+.fpa-msum__range::-webkit-slider-runnable-track{height:2px;background:transparent}
+.fpa-msum__range::-moz-range-track{height:2px;background:transparent}
+.fpa-msum__range::-moz-range-progress{background:transparent}
+.fpa-msum__range::-webkit-slider-thumb{box-sizing:border-box;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:#C3C8D2;border:9px solid #fff;box-shadow:0 0 0 1px #DFE6F6,0 2px 6px rgba(32,32,32,.12);-webkit-appearance:none;appearance:none;transition:border-width .15s ease,background-color .15s ease}
+.fpa-msum__range::-moz-range-thumb{box-sizing:border-box;width:28px;height:28px;border-radius:50%;background:#C3C8D2;border:9px solid #fff;box-shadow:0 0 0 1px #DFE6F6,0 2px 6px rgba(32,32,32,.12);transition:border-width .15s ease,background-color .15s ease}
+.fpa-msum__range:active::-webkit-slider-thumb,.fpa-msum__range.is-drag::-webkit-slider-thumb{background:#295AD9}
+.fpa-msum__range:active::-moz-range-thumb,.fpa-msum__range.is-drag::-moz-range-thumb{background:#295AD9}
+.fpa-msum__range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px #295AD9,0 2px 6px rgba(32,32,32,.12)}
+@media (prefers-reduced-motion:reduce){.fpa-msum__range::-webkit-slider-thumb{transition:none}}
+.fpa-msum__scale{display:flex;justify-content:space-between;margin:20px 0 0;font-family:"Roboto Flex",Arial,sans-serif;font-size:13px;font-weight:500;line-height:20px;letter-spacing:.01em;color:#757575}
+.left--modal__wrap--front-callback-object .form-cnt .fpa-msum .field-title{margin:0 0 20px}
 }
 </style>
 </head>
@@ -13232,7 +13272,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
   mobile.addEventListener('change',sync);
 }());
 </script>
-<script data-src="fpa-calc-form-v6">
+<script data-src="fpa-calc-form-v6-slider">
 /* Десктоп: переключатель канала как на Самолёте, одно согласие, заголовки по макету. Мобильная версия не меняется. */
 (function () {
     'use strict';
@@ -13320,6 +13360,15 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         var src = mob.querySelector('.csumma2-input input'), num = mob.querySelector('.csumma2-label .number');
         if (src) src.value = fmt(v) + ' ₽';          // как пишет сам сайт в поле csumma2
         if (num) num.textContent = fmt(v);
+        syncRadio(ms, v);
+    }
+    // десктопный вариант с ползунком: отмечаем подходящий диапазон в штатных кнопках сумм сайта
+    var RANGES = [[300000, '< 300'], [500000, '300 - 500'], [1000000, '500 тыс. - 1'], [2000000, '1 - 2'], [3000000, '2 - 3'], [5000000, '3 - 5'], [9999999, '5 - 10'], [Infinity, '>10']];
+    function syncRadio(ms, v) {
+        var form = ms.closest('form'); if (!form) return;
+        var key = RANGES.filter(function (r) { return v <= r[0]; })[0][1];
+        var radios = form.querySelectorAll('.field-radio-cnt.desktop input[type="radio"]');
+        radios.forEach(function (r) { if ((r.value || '').replace(/\s+/g, ' ').indexOf(key) === 0 && !r.checked) r.checked = true; });
     }
     document.addEventListener('input', function (e) {
         var ms = e.target.closest && e.target.closest('.fpa-msum'); if (!ms) return;
