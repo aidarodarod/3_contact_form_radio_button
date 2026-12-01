@@ -679,7 +679,7 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
   .left--modal__wrap--front-callback-object .fpa-pick__btn[aria-checked="true"] .fpa-pick__name{color:#2B2D33}
 }
 </style>
-<style id="fpa-calc-form-v5">
+<style id="fpa-calc-form-v6">
 /* Десктоп ≥783: «Расчёт стоимости» по макету «Переключатель мессенджера», переключатель канала и состояния кнопок как на Самолёте. Мобильная версия не меняется. */
 .fpa-seg,.fpa-chips,.fpa-d-sum-title{display:none}
 @media (min-width:783px){
@@ -749,7 +749,6 @@ body .left--modal .left--modal__wrap--front-callback-object .row.submit .wpcf7-s
 .fpa-info.is-open{background:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTQiIGhlaWdodD0iMTQiIHZpZXdCb3g9IjAgMCAxNCAxNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzE4MDlfMzE0NDcpIj4KPHJlY3Qgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iIzVENUQ1RCIvPgo8cGF0aCBkPSJNNyA3TDUgNU03IDdMOSA5TTcgN0w5IDVNNyA3TDUgOSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xODA5XzMxNDQ3Ij4KPHJlY3Qgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPg==") center/14px no-repeat}
 .fpa-info:focus-visible{outline:2px solid #295AD9;outline-offset:2px;border-radius:50%}
 .fpa-info__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.left--modal__wrap--front-callback-object .form-cnt .field-text-cnt.mobile .csumma2-label p .fpa-info--m{margin:0 2px 0 6px}
 .fpa-ipop{position:fixed;inset:0;z-index:2147483647;pointer-events:none;visibility:hidden}
 .fpa-ipop.is-open{visibility:visible}
 .fpa-ipop__card{position:fixed;background:#fff;overflow:hidden;pointer-events:auto}
@@ -775,6 +774,34 @@ body .left--modal .left--modal__wrap--front-callback-object .row.submit .wpcf7-s
   .fpa-ipop__title{text-align:center;font-family:"Roboto Flex",Arial,sans-serif;font-weight:525;font-size:16.5px;line-height:135%;letter-spacing:.01em;color:#202020}
 }
 @media (prefers-reduced-motion:reduce){.fpa-ipop__bg,.fpa-ipop__card,.fpa-ipop.is-shown .fpa-ipop__card{transition:none}}
+
+/* мобильная: выбор суммы долга — поле и ползунок как в калькуляторе на главной ФПА (56 px, скругление 12, ручка 28),
+   оформление в духе Самолёта: серое поле, синяя линия по нижнему краю, белая ручка с тонкой обводкой */
+.fpa-msum{display:none}
+@media (max-width:782px){
+.left--modal__wrap--front-callback-object .form-cnt .row:has(> .fpa-msum) > .field-text-cnt.mobile{display:none!important}
+.fpa-msum{display:block}
+.left--modal__wrap--front-callback-object .form-cnt .fpa-msum .field-title{margin:0 0 16px}
+.left--modal__wrap--front-callback-object .form-cnt .fpa-msum .field-title p{margin:0}
+.fpa-msum__field{position:relative;display:flex;align-items:center;height:56px;margin:0;padding:0 4px 0 20px;box-sizing:border-box;border-radius:12px;background:#F4F6FB}
+.fpa-msum__value{flex:1 1 auto;min-width:0;height:100%;margin:0;padding:0;border:0;outline:0;background:none;box-shadow:none;font-family:"Roboto Flex",Arial,sans-serif;font-size:15px;font-weight:500;line-height:20px;letter-spacing:.01em;color:#393939;-webkit-appearance:none;appearance:none}
+html body .left--modal .left--modal__wrap .fpa-msum input.fpa-msum__value,html body .left--modal .left--modal__wrap .fpa-msum input.fpa-msum__value:is(:hover,:focus,:active){height:100%!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;background:none!important;box-shadow:none!important}
+.fpa-msum__field .fpa-info{flex:none;width:48px;height:48px;background-size:16px 16px;background-position:center}
+.fpa-msum__field .fpa-info.is-open{background-size:14px 14px}
+.fpa-msum__range{position:absolute;left:0;right:0;bottom:-14px;width:100%;height:28px;margin:0;padding:0;background:none;-webkit-appearance:none;appearance:none;touch-action:none;cursor:pointer;--p:0%}
+.fpa-msum__range:focus{outline:0}
+.fpa-msum__range::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(90deg,#295AD9 var(--p),rgba(41,90,217,.16) var(--p))}
+.fpa-msum__range::-moz-range-track{height:2px;border-radius:2px;background:rgba(41,90,217,.16)}
+.fpa-msum__range::-moz-range-progress{height:2px;border-radius:2px;background:#295AD9}
+.fpa-msum__range::-webkit-slider-thumb{box-sizing:border-box;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:#C3C8D2;border:9px solid #fff;box-shadow:0 0 0 1px #DFE6F6,0 2px 6px rgba(32,32,32,.12);-webkit-appearance:none;appearance:none;transition:border-width .15s ease,background-color .15s ease}
+.fpa-msum__range::-moz-range-thumb{box-sizing:border-box;width:28px;height:28px;border-radius:50%;background:#C3C8D2;border:9px solid #fff;box-shadow:0 0 0 1px #DFE6F6,0 2px 6px rgba(32,32,32,.12);transition:border-width .15s ease,background-color .15s ease}
+/* как у Самолёта: в покое серая точка в центре, при нажатии и перетаскивании — синяя того же размера */
+.fpa-msum__range:active::-webkit-slider-thumb,.fpa-msum__range.is-drag::-webkit-slider-thumb{background:#295AD9}
+.fpa-msum__range:active::-moz-range-thumb,.fpa-msum__range.is-drag::-moz-range-thumb{background:#295AD9}
+.fpa-msum__range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px #295AD9,0 2px 6px rgba(32,32,32,.12)}
+@media (prefers-reduced-motion:reduce){.fpa-msum__range::-webkit-slider-thumb{transition:none}}
+.fpa-msum__scale{display:flex;justify-content:space-between;margin:20px 0 0;font-family:"Roboto Flex",Arial,sans-serif;font-size:13px;font-weight:500;line-height:20px;letter-spacing:.01em;color:#757575}
+}
 </style>
 </head>
     <body class="home wp-singular page-template page-template-page-frontpage-v2 page-template-page-frontpage-v2-php page page-id-333385 wp-theme-fpa2026 fpa-frontpage-v2 page-template-page-frontpage page-template-page-frontpage-php">
@@ -810,9 +837,9 @@ body .left--modal .left--modal__wrap--front-callback-object .row.submit .wpcf7-s
                 <figure class="top__figure">
                     <!--
                     <picture class="skip-lazy" data-no-lazy="1" data-skip-lazy="">
-                        <source fetchpriority="high" data-no-lazy="1" data-skip-lazy="" srcset="/wp-content/themes/fpa2026/images/frontpage/new-top-image-mobile-412.webp" width="412" height="456" media="(max-width: 782px)" type="image/webp">
-                        <source fetchpriority="high" data-no-lazy="1" data-skip-lazy="" srcset="/wp-content/themes/fpa2026/images/frontpage/top-image.webp" width="1130" height="620" media="(min-width: 783px)" type="image/webp">
-                        <img loading="eager" decoding="async" fetchpriority="high" src="/wp-content/themes/fpa2026/images/frontpage/top-image.webp" width="1130" height="620" class="top__image skip-lazy" alt="Владимир Вдовиченков - Народный артист России" data-no-lazy="1" data-skip-lazy="">
+                        <source fetchpriority="high" data-no-lazy="1" data-skip-lazy="" srcset="https://new.fpa.ru/wp-content/themes/fpa2026/images/frontpage/new-top-image-mobile-412.webp" width="412" height="456" media="(max-width: 782px)" type="image/webp">
+                        <source fetchpriority="high" data-no-lazy="1" data-skip-lazy="" srcset="https://new.fpa.ru/wp-content/themes/fpa2026/images/frontpage/top-image.webp" width="1130" height="620" media="(min-width: 783px)" type="image/webp">
+                        <img loading="eager" decoding="async" fetchpriority="high" src="https://new.fpa.ru/wp-content/themes/fpa2026/images/frontpage/top-image.webp" width="1130" height="620" class="top__image skip-lazy" alt="Владимир Вдовиченков - Народный артист России" data-no-lazy="1" data-skip-lazy="">
                     </picture>
                     -->
                     <picture class="skip-lazy" data-no-lazy="1" data-skip-lazy="">
@@ -821,11 +848,11 @@ body .left--modal .left--modal__wrap--front-callback-object .row.submit .wpcf7-s
                         <img loading="eager" decoding="async" fetchpriority="high" src="https://new.fpa.ru/wp-content/themes/fpa2026/images/frontpage/home-v2/1x.webp" width="1130" height="620" class="top__image skip-lazy" alt="Владимир Вдовиченков - Народный артист России" data-no-lazy="1" data-skip-lazy="">
                     </source></source></picture>
                     <!--
-                    <img src="/wp-content/themes/fpa2026/images/frontpage/top-image.webp" srcset="/wp-content/themes/fpa2026/images/frontpage/new-top-image-mobile-412.webp 782w, /wp-content/themes/fpa2026/images/frontpage/top-image.webp 1900w" sizes="(max-width: 412px) 100vw, 1900px" fetchpriority="high" loading="eager" decoding="async" width="786" height="870" alt="Владимир Вдовиченков - Народный артист России" data-no-lazy="1" data-skip-lazy="">
+                    <img src="https://new.fpa.ru/wp-content/themes/fpa2026/images/frontpage/top-image.webp" srcset="https://new.fpa.ru/wp-content/themes/fpa2026/images/frontpage/new-top-image-mobile-412.webp 782w, https://new.fpa.ru/wp-content/themes/fpa2026/images/frontpage/top-image.webp 1900w" sizes="(max-width: 412px) 100vw, 1900px" fetchpriority="high" loading="eager" decoding="async" width="786" height="870" alt="Владимир Вдовиченков - Народный артист России" data-no-lazy="1" data-skip-lazy="">
                     -->
                     <!--
-                    <img class="top__image skip-lazy" src="/wp-content/themes/fpa2026/images/frontpage/top-image.webp" srcset="
-                    /wp-content/themes/fpa2026/images/frontpage/new-top-image-mobile-412.webp 782w, /wp-content/themes/fpa2026/images/frontpage/top-image.webp" fetchpriority="high" loading="eager" decoding="async" width="786" height="870" alt="Владимир Вдовиченков - Народный артист России" data-no-lazy="1" data-skip-lazy="">
+                    <img class="top__image skip-lazy" src="https://new.fpa.ru/wp-content/themes/fpa2026/images/frontpage/top-image.webp" srcset="
+                    /wp-content/themes/fpa2026/images/frontpage/new-top-image-mobile-412.webp 782w, https://new.fpa.ru/wp-content/themes/fpa2026/images/frontpage/top-image.webp" fetchpriority="high" loading="eager" decoding="async" width="786" height="870" alt="Владимир Вдовиченков - Народный артист России" data-no-lazy="1" data-skip-lazy="">
                     -->
                     
                     <figcaption class="top__figcaption">
@@ -9714,10 +9741,10 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         var bankPostId = escapeHtml(bank.bank_post_id || '');
         var creditorValue = escapeHtml(bank.creditor_value || '');
         return '<div class="bank-item" data-popular="' + popular + '" data-id="' + bankPostId + '" data-creditor-value="' + creditorValue + '" data-bank-name="' + name + '">' +
-            '<span class="icon"><picture><img src="/wp-content/themes/fpa2026/images/banki/logo/' + escapeHtml(bank.logo_name) + '.png" alt="' + name + '" width="176" height="176" loading="lazy" decoding="async"></picture></span>' +
+            '<span class="icon"><picture><img src="https://new.fpa.ru/wp-content/themes/fpa2026/images/banki/logo/' + escapeHtml(bank.logo_name) + '.png" alt="' + name + '" width="176" height="176" loading="lazy" decoding="async"></picture></span>' +
             '<div class="popup"><div class="popup-cnt">' +
             bankMobileHeadMarkup('Кредитор') +
-            '<div class="image"><picture><img src="/wp-content/themes/fpa2026/images/banki/image/' + escapeHtml(bank.image_name) + '.png" alt="' + name + '"></picture></div>' +
+            '<div class="image"><picture><img src="https://new.fpa.ru/wp-content/themes/fpa2026/images/banki/image/' + escapeHtml(bank.image_name) + '.png" alt="' + name + '"></picture></div>' +
             '<div class="properties"><div class="name">' + name + '</div>' +
             '<div class="clients"><div class="title">Клиентов с данным кредитором:</div><div class="subtitle">' + escapeHtml(bank.clients) + '</div></div>' +
             '<div class="summa"><div class="title">Сумма списанных долгов:</div><div class="subtitle">' + escapeHtml(bank.summa) + ' ₽</div></div>' +
@@ -9891,7 +9918,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         }
 
         if (!cases.length && !shouldAppend) {
-            var emptyHtml = '<div class="result_not_found"><div class="image"><img src="/wp-content/themes/fpa2026/images/filter/case_not_found.png" alt="По вашему запросу нет подходящих дел"></div><div class="content"><div class="title">По вашему запросу нет подходящих дел</div><div class="subtitle">Попробуйте изменить запрос</div><button class="clear-filter"><span>Очистить фильтры</span></button></div></div>';
+            var emptyHtml = '<div class="result_not_found"><div class="image"><img src="https://new.fpa.ru/wp-content/themes/fpa2026/images/filter/case_not_found.png" alt="По вашему запросу нет подходящих дел"></div><div class="content"><div class="title">По вашему запросу нет подходящих дел</div><div class="subtitle">Попробуйте изменить запрос</div><button class="clear-filter"><span>Очистить фильтры</span></button></div></div>';
             if (insertionPoint) {
                 insertionPoint.insertAdjacentHTML('beforebegin', emptyHtml);
             } else if (list) {
@@ -13194,7 +13221,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
   mobile.addEventListener('change',sync);
 }());
 </script>
-<script data-src="fpa-calc-form-v5">
+<script data-src="fpa-calc-form-v6">
 /* Десктоп: переключатель канала как на Самолёте, одно согласие, заголовки по макету. Мобильная версия не меняется. */
 (function () {
     'use strict';
@@ -13253,15 +13280,53 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
             var c1 = acc[0].querySelector('input[type="checkbox"]'), c2 = acc[1].querySelector('input[type="checkbox"]');
             if (c1 && c2) { c2.checked = c1.checked; c1.addEventListener('change', function () { c2.checked = c1.checked; }); }
         }
-        var sumLine = form.querySelector('.csumma2-label p');
-        if (sumLine && !sumLine.querySelector('.fpa-info')) {
-            var mi = document.createElement('button'); mi.type = 'button'; mi.className = 'fpa-info fpa-info--m';
-            mi.setAttribute('aria-haspopup', 'dialog'); mi.setAttribute('aria-expanded', 'false'); mi.setAttribute('aria-label', 'Как считается стоимость');
-            var num = sumLine.querySelector('.number'); sumLine.insertBefore(mi, num || null); // сразу после «Выбранная сумма:»
+        // мобильная: сумма долга — поле с ползунком, как в калькуляторе на главной
+        var mob = form.querySelector('.field-text-cnt.mobile');
+        if (mob && !mob.parentNode.querySelector('.fpa-msum')) {
+            var ms = document.createElement('div'); ms.className = 'fpa-msum';
+            ms.innerHTML = '<div class="field-title"><p>Укажите сумму долга</p></div>' +
+                '<div class="fpa-msum__field"><input class="fpa-msum__value" type="text" inputmode="numeric" autocomplete="off" aria-label="Сумма долга, ₽">' +
+                '<button type="button" class="fpa-info fpa-info--m" aria-haspopup="dialog" aria-expanded="false" aria-label="Как считается стоимость"></button>' +
+                '<input class="fpa-msum__range" type="range" min="' + SUM_MIN + '" max="' + SUM_MAX + '" step="' + SUM_STEP + '" aria-label="Сумма долга"></div>' +
+                '<div class="fpa-msum__scale" aria-hidden="true"><span>&lt;300 тыс ₽</span><span>5 млн ₽</span><span>&gt;10 млн ₽</span></div>';
+            mob.parentNode.insertBefore(ms, mob); // вне .field-text-cnt — сайт не ставит в него фокус при открытии окна
+            var src = mob.querySelector('.csumma2-input input') || form.querySelector('input[name="csumma2"]');
+            var num = mob.querySelector('.csumma2-label .number');
+            var start = parseInt(((src && src.value) || (num && num.textContent) || '').replace(/\D/g, ''), 10);
+            setSum(ms, isFinite(start) ? start : SUM_MIN, true);
         }
         if (desk.matches) form.querySelectorAll('input[name="cname"],input[name="cphone"]').forEach(function (i) { if (i.getAttribute('placeholder') !== PH[i.name]) i.setAttribute('placeholder', PH[i.name]); });
         sync(scope);
     }
+    var SUM_MIN = 300000, SUM_MAX = 10000000, SUM_STEP = 10000;
+    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function setSum(ms, v, fromCode, keepText) {
+        v = Math.max(SUM_MIN, Math.min(SUM_MAX, Math.round(v)));
+        var r = ms.querySelector('.fpa-msum__range'), t = ms.querySelector('.fpa-msum__value');
+        r.value = v; r.style.setProperty('--p', ((v - SUM_MIN) / (SUM_MAX - SUM_MIN) * 100) + '%');
+        if (!keepText) t.value = fmt(v) + ' ₽';
+        var mob = ms.parentNode && ms.parentNode.querySelector('.field-text-cnt.mobile'); if (!mob) return;
+        var src = mob.querySelector('.csumma2-input input'), num = mob.querySelector('.csumma2-label .number');
+        if (src) src.value = fmt(v) + ' ₽';          // как пишет сам сайт в поле csumma2
+        if (num) num.textContent = fmt(v);
+    }
+    document.addEventListener('input', function (e) {
+        var ms = e.target.closest && e.target.closest('.fpa-msum'); if (!ms) return;
+        if (e.target.classList.contains('fpa-msum__range')) setSum(ms, +e.target.value);
+        else if (e.target.classList.contains('fpa-msum__value')) {
+            var d = e.target.value.replace(/\D/g, '').slice(0, 8); e.target.value = d ? fmt(+d) : '';
+            if (d) setSum(ms, +d, false, true);
+        }
+    });
+    // ручка «нажата», пока палец/мышь на ползунке
+    document.addEventListener('pointerdown', function (e) { if (e.target.classList && e.target.classList.contains('fpa-msum__range')) e.target.classList.add('is-drag'); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { document.addEventListener(t, function () { document.querySelectorAll('.fpa-msum__range.is-drag').forEach(function (r) { r.classList.remove('is-drag'); }); }); });
+    document.addEventListener('focusin', function (e) { if (e.target.classList && e.target.classList.contains('fpa-msum__value')) e.target.value = e.target.value.replace(/\s*₽$/, ''); });
+    document.addEventListener('focusout', function (e) {
+        if (!(e.target.classList && e.target.classList.contains('fpa-msum__value'))) return;
+        var ms = e.target.closest('.fpa-msum'), d = e.target.value.replace(/\D/g, '');
+        setSum(ms, d ? +d : +ms.querySelector('.fpa-msum__range').value);
+    });
     function all() { document.querySelectorAll(W).forEach(build); }
 
     document.addEventListener('click', function (e) {

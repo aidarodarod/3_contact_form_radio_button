@@ -12635,10 +12635,10 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         var bankPostId = escapeHtml(bank.bank_post_id || '');
         var creditorValue = escapeHtml(bank.creditor_value || '');
         return '<div class="bank-item" data-popular="' + popular + '" data-id="' + bankPostId + '" data-creditor-value="' + creditorValue + '" data-bank-name="' + name + '">' +
-            '<span class="icon"><picture><img src="/wp-content/themes/fpa2026/images/banki/logo/' + escapeHtml(bank.logo_name) + '.png" alt="' + name + '" width="176" height="176" loading="lazy" decoding="async"></picture></span>' +
+            '<span class="icon"><picture><img src="https://new.fpa.ru/wp-content/themes/fpa2026/images/banki/logo/' + escapeHtml(bank.logo_name) + '.png" alt="' + name + '" width="176" height="176" loading="lazy" decoding="async"></picture></span>' +
             '<div class="popup"><div class="popup-cnt">' +
             bankMobileHeadMarkup('Кредитор') +
-            '<div class="image"><picture><img src="/wp-content/themes/fpa2026/images/banki/image/' + escapeHtml(bank.image_name) + '.png" alt="' + name + '"></picture></div>' +
+            '<div class="image"><picture><img src="https://new.fpa.ru/wp-content/themes/fpa2026/images/banki/image/' + escapeHtml(bank.image_name) + '.png" alt="' + name + '"></picture></div>' +
             '<div class="properties"><div class="name">' + name + '</div>' +
             '<div class="clients"><div class="title">Клиентов с данным кредитором:</div><div class="subtitle">' + escapeHtml(bank.clients) + '</div></div>' +
             '<div class="summa"><div class="title">Сумма списанных долгов:</div><div class="subtitle">' + escapeHtml(bank.summa) + ' ₽</div></div>' +
@@ -12812,7 +12812,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         }
 
         if (!cases.length && !shouldAppend) {
-            var emptyHtml = '<div class="result_not_found"><div class="image"><img src="/wp-content/themes/fpa2026/images/filter/case_not_found.png" alt="По вашему запросу нет подходящих дел"></div><div class="content"><div class="title">По вашему запросу нет подходящих дел</div><div class="subtitle">Попробуйте изменить запрос</div><button class="clear-filter"><span>Очистить фильтры</span></button></div></div>';
+            var emptyHtml = '<div class="result_not_found"><div class="image"><img src="https://new.fpa.ru/wp-content/themes/fpa2026/images/filter/case_not_found.png" alt="По вашему запросу нет подходящих дел"></div><div class="content"><div class="title">По вашему запросу нет подходящих дел</div><div class="subtitle">Попробуйте изменить запрос</div><button class="clear-filter"><span>Очистить фильтры</span></button></div></div>';
             if (insertionPoint) {
                 insertionPoint.insertAdjacentHTML('beforebegin', emptyHtml);
             } else if (list) {
