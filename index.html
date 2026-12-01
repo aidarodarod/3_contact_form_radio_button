@@ -679,7 +679,7 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
   .left--modal__wrap--front-callback-object .fpa-pick__btn[aria-checked="true"] .fpa-pick__name{color:#2B2D33}
 }
 </style>
-<style id="fpa-calc-form-v7">
+<style id="fpa-calc-form-v8">
 /* Десктоп ≥783: «Расчёт стоимости» по макету «Переключатель мессенджера», переключатель канала и состояния кнопок как на Самолёте. Мобильная версия не меняется. */
 .fpa-seg,.fpa-chips,.fpa-d-sum-title{display:none}
 @media (min-width:783px){
@@ -855,6 +855,49 @@ body .left--modal .left--modal__wrap--front-callback-object .form-cnt form .fiel
 .left--modal__wrap--front-callback-object .fpa-seg__btn{gap:6px;font-size:14px}
 }
 @media (max-width:782px) and (prefers-reduced-motion:reduce){.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label,.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label::after,.left--modal__wrap--front-callback-object .fpa-seg__btn{transition:none}}
+/* Мобильная: окно «Расчёт стоимости» на весь экран, без скруглений и ручки; закрывается кнопкой «Назад», прокручивается только содержимое */
+@media (max-width:782px){
+html body .left--modal .left--modal__wrap.left--modal__wrap--front-callback-object.left--modal__wrap--front-callback-object:not(.left--modal__wrap--messenger),
+html body .left--modal .left--modal__wrap.left--modal__wrap--front-callback-object.left--modal__wrap--front-callback-object:not(.left--modal__wrap--messenger):is(.scroll-direction-down,.scroll-direction-up,.fpa-sheet-expanded,.fpa-mobile-overflow-sheet){
+  top:0!important;bottom:0!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding-top:env(safe-area-inset-top);box-sizing:border-box}
+html body .left--modal .left--modal__wrap.left--modal__wrap--front-callback-object.left--modal__wrap--front-callback-object:not(.left--modal__wrap--messenger) .internal-cnt,
+html body .left--modal .left--modal__wrap.left--modal__wrap--front-callback-object.left--modal__wrap--front-callback-object:not(.left--modal__wrap--messenger):is(.scroll-direction-down,.scroll-direction-up) .internal-cnt{
+  height:calc(100dvh - env(safe-area-inset-top) - 74px)!important;max-height:none!important}
+html body .left--modal .left--modal__wrap.left--modal__wrap--front-callback-object:not(.left--modal__wrap--messenger) .fpa-mobile-sheet-drag-zone{display:none!important}
+}
+/* мобильная: убираем «залипающий» серый ховер сайта после касания */
+@media (max-width:782px){
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label:hover{background:#F4F6FB;color:#303030}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label:hover{background:#295AD9;color:#fff}
+}
+/* Мобильная v8: описание сверху, порядок «сумма → куда прислать → имя и телефон», размеры как на new.fpa.ru */
+.fpa-mdesc,.fpa-sum-m{display:none}
+@media (max-width:782px){
+.left--modal__wrap--front-callback-object .form-cnt form{display:flex;flex-direction:column}
+.left--modal__wrap--front-callback-object .form-cnt form>*{order:9}
+.left--modal__wrap--front-callback-object .form-cnt form>.fpa-mdesc{display:block;order:0;margin:0 0 20px;font-family:"Roboto Flex",Arial,sans-serif;font-size:16px;font-weight:425;line-height:170%;letter-spacing:.01em;color:#242424}
+.left--modal__wrap--front-callback-object .form-cnt form>.row:has(.field-radio-cnt){order:1;margin-top:0}
+.left--modal__wrap--front-callback-object .form-cnt form>.row.fpa-pick-row{order:2;margin-top:28px}
+.left--modal__wrap--front-callback-object .form-cnt form>.row:has(.cname){order:3;margin-top:28px}
+.left--modal__wrap--front-callback-object .form-cnt form>.row.submit{order:4;margin-top:26px}
+.left--modal__wrap--front-callback-object .form-cnt form>.row.checkbox{order:5;margin-top:30px}
+.left--modal__wrap--front-callback-object .form-cnt form>.row>p,.left--modal__wrap--front-callback-object .form-cnt form .field-text-cnt>p{margin-top:0;margin-bottom:0}
+/* подзаголовки как на сайте: 15.25 / 525 / 24.4 */
+body .left--modal .left--modal__wrap--front-callback-object .form-cnt form .field-title p{font-family:"Roboto Flex",Arial,sans-serif;font-size:15.25px;font-weight:525;line-height:24.4px;letter-spacing:.01em;color:#202020;margin:0}
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title{margin:0 0 14px}
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title>p:not(.fpa-sum-m),.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title .fpa-info{display:none}
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title>p.fpa-sum-m{display:block}
+.left--modal__wrap--front-callback-object .fpa-pick__title{margin:0 0 16px}
+/* кнопки суммы: 36 px, поля 14, текст 14.5 — как кнопки сумм на сайте */
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio{gap:12px 10px}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{height:36px;padding:0 14px;font-size:14.5px;line-height:150%}
+/* поля имени и телефона: 50 px, R16 — как на сайте */
+body .left--modal .left--modal__wrap--front-callback-object .wpcf7 input:is([name="cname"],[name="cphone"]){height:50px!important;min-height:50px!important}
+.left--modal__wrap--front-callback-object .form-cnt form .field-text-cnt.cphone{margin-top:16px}
+}
+@media (max-width:360px){
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{padding:0 12px;font-size:14px}
+}
 </style>
 </head>
     <body class="home wp-singular page-template page-template-page-frontpage-v2 page-template-page-frontpage-v2-php page page-id-333385 wp-theme-fpa2026 fpa-frontpage-v2 page-template-page-frontpage page-template-page-frontpage-php">
@@ -13274,7 +13317,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
   mobile.addEventListener('change',sync);
 }());
 </script>
-<script data-src="fpa-calc-form-v7">
+<script data-src="fpa-calc-form-v8">
 /* Десктоп: переключатель канала как на Самолёте, одно согласие, заголовки по макету. Мобильная версия не меняется. */
 (function () {
     'use strict';
@@ -13487,6 +13530,22 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         if (src) src.value = fmt(v); // как сайт пишет сумму из калькулятора на главной
         if (num) num.textContent = fmt(v);
     });
+})();
+
+/* Мобильная: описание расчёта над суммой и подпись «Укажите приблизительную сумму долга» */
+(function () {
+    'use strict';
+    var W = '.left--modal__wrap--front-callback-object';
+    var DESC = 'Расчёт производится с учётом ваших индивидуальных особенностей и включает в себя все платежи в суде, арбитражному управляющему, юристу и другие платежи';
+    function add() {
+        document.querySelectorAll(W + ' .form-cnt form').forEach(function (form) {
+            if (!form.querySelector('.fpa-mdesc')) { var p = document.createElement('p'); p.className = 'fpa-mdesc'; p.textContent = DESC; form.insertBefore(p, form.firstChild); }
+            var t = form.querySelector('.fpa-d-sum-title');
+            if (t && !t.querySelector('.fpa-sum-m')) { var s = document.createElement('p'); s.className = 'fpa-sum-m'; s.textContent = 'Укажите приблизительную сумму долга'; t.insertBefore(s, t.firstChild); }
+        });
+    }
+    add();
+    var q = 0; new MutationObserver(function () { if (q) return; q = requestAnimationFrame(function () { q = 0; add(); }); }).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 </body></html>
