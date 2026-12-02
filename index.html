@@ -679,7 +679,7 @@ body .left--modal .left--modal__wrap--front-callback-object .fpa-fl input.fpa-fl
   .left--modal__wrap--front-callback-object .fpa-pick__btn[aria-checked="true"] .fpa-pick__name{color:#2B2D33}
 }
 </style>
-<style id="fpa-calc-form-v8">
+<style id="fpa-calc-form-v10">
 /* Десктоп ≥783: «Расчёт стоимости» по макету «Переключатель мессенджера», переключатель канала и состояния кнопок как на Самолёте. Мобильная версия не меняется. */
 .fpa-seg,.fpa-chips,.fpa-d-sum-title{display:none}
 @media (min-width:783px){
@@ -870,12 +870,10 @@ html body .left--modal .left--modal__wrap.left--modal__wrap--front-callback-obje
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label:hover{background:#F4F6FB;color:#303030}
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item input[type="radio"]:checked+.wpcf7-list-item-label:hover{background:#295AD9;color:#fff}
 }
-/* Мобильная v8: описание сверху, порядок «сумма → куда прислать → имя и телефон», размеры как на new.fpa.ru */
-.fpa-mdesc,.fpa-sum-m{display:none}
+/* Мобильная v9: «Укажите сумму долга» + «i» с попапом-шторкой, порядок «сумма → куда прислать → имя и телефон», размеры как на new.fpa.ru */
 @media (max-width:782px){
 .left--modal__wrap--front-callback-object .form-cnt form{display:flex;flex-direction:column}
 .left--modal__wrap--front-callback-object .form-cnt form>*{order:9}
-.left--modal__wrap--front-callback-object .form-cnt form>.fpa-mdesc{display:block;order:0;margin:0 0 20px;font-family:"Roboto Flex",Arial,sans-serif;font-size:16px;font-weight:425;line-height:170%;letter-spacing:.01em;color:#242424}
 .left--modal__wrap--front-callback-object .form-cnt form>.row:has(.field-radio-cnt){order:1;margin-top:0}
 .left--modal__wrap--front-callback-object .form-cnt form>.row.fpa-pick-row{order:2;margin-top:28px}
 .left--modal__wrap--front-callback-object .form-cnt form>.row:has(.cname){order:3;margin-top:28px}
@@ -885,8 +883,10 @@ html body .left--modal .left--modal__wrap.left--modal__wrap--front-callback-obje
 /* подзаголовки как на сайте: 15.25 / 525 / 24.4 */
 body .left--modal .left--modal__wrap--front-callback-object .form-cnt form .field-title p{font-family:"Roboto Flex",Arial,sans-serif;font-size:15.25px;font-weight:525;line-height:24.4px;letter-spacing:.01em;color:#202020;margin:0}
 .left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title{margin:0 0 14px}
-.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title>p:not(.fpa-sum-m),.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title .fpa-info{display:none}
-.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title>p.fpa-sum-m{display:block}
+/* «i» рядом с подзаголовком: значок 16 px, зона касания 32 px */
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title{gap:2px}
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title .fpa-info{display:inline-block;width:32px;height:32px;margin:-4px 0 -4px -4px;background-size:16px 16px;background-position:center}
+.left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title .fpa-info.is-open{background-size:14px 14px}
 .left--modal__wrap--front-callback-object .fpa-pick__title{margin:0 0 16px}
 /* кнопки суммы: 36 px, поля 14, текст 14.5 — как кнопки сумм на сайте */
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio{gap:12px 10px}
@@ -897,6 +897,18 @@ body .left--modal .left--modal__wrap--front-callback-object .wpcf7 input:is([nam
 }
 @media (max-width:360px){
 .left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{padding:0 12px;font-size:14px}
+}
+
+/* переключатель канала: без тени и обводки у выбранного сегмента */
+@media (max-width:782px){
+.left--modal__wrap--front-callback-object .fpa-seg__btn,.left--modal__wrap--front-callback-object .fpa-seg__btn[aria-checked="true"]{box-shadow:none!important;border:0!important}
+.left--modal__wrap--front-callback-object .fpa-seg__btn:focus:not(:focus-visible){outline:none}
+}
+/* пробный вариант: выбранный канал на мобильной — синяя плашка, белые текст и иконка */
+@media (max-width:782px){
+.left--modal__wrap--front-callback-object .fpa-seg__btn[aria-checked="true"]{background-color:#295AD9!important;color:#fff!important}
+.left--modal__wrap--front-callback-object .fpa-seg__btn[aria-checked="true"] svg [fill]:not([fill="none"]){fill:#fff}
+.left--modal__wrap--front-callback-object .fpa-seg__btn svg [fill]{transition:fill .3s}
 }
 </style>
 </head>
@@ -13317,7 +13329,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
   mobile.addEventListener('change',sync);
 }());
 </script>
-<script data-src="fpa-calc-form-v8">
+<script data-src="fpa-calc-form-v10">
 /* Десктоп: переключатель канала как на Самолёте, одно согласие, заголовки по макету. Мобильная версия не меняется. */
 (function () {
     'use strict';
@@ -13325,6 +13337,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     var W = '.left--modal__wrap--front-callback-object';
     var PH = { cname: 'Ваше имя', cphone: 'Ваш номер' };
     var DEFAULT_LABEL = 'Прислать расчёт стоимости';
+    var NOTE_M = 'Расчёт производится с учётом ваших индивидуальных особенностей и включает в себя все платежи в суде, арбитражному управляющему, юристу и другие платежи';
     var NOTE = 'Расчёт производится с учётом ваших индивидуальных условий и включает в себя все платежи в суде, АУ, юристу и другие платежи';
     var ICO = {
         tg: '<svg width="15" height="13" viewBox="0 0 15 13" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="#295AD9" d="M13.1172 0.0855C13.2972 0.0098 13.4941-0.0163 13.6875 0.0099C13.881 0.0361 14.0638 0.1137 14.2171 0.2345C14.3704 0.3554 14.4885 0.5151 14.559 0.6971C14.6296 0.8791 14.6501 1.0767 14.6184 1.2693L12.9672 11.2846C12.807 12.2506 11.7471 12.8047 10.861 12.3234C10.1199 11.9209 9.019 11.3005 8.0289 10.6534C7.5338 10.3294 6.0173 9.292 6.2036 8.5537C6.3638 7.9226 8.9119 5.5507 10.368 4.1406C10.9396 3.5865 10.6789 3.2669 10.004 3.7765C8.3282 5.0418 5.6372 6.9659 4.7475 7.5076C3.9627 7.9851 3.5535 8.0668 3.0643 7.9851C2.1717 7.8367 1.3439 7.6067 0.6683 7.3264C-0.2447 6.9478-0.2003 5.6926 0.6675 5.3273L13.1172 0.0855Z"/></svg>',
@@ -13452,7 +13465,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         pop = document.createElement('div'); pop.className = 'fpa-ipop';
         pop.innerHTML = '<div class="fpa-ipop__bg"></div><div class="fpa-ipop__card" role="dialog" aria-modal="false" aria-labelledby="fpa-ipop-title">' +
             '<div class="fpa-ipop__head"><button type="button" class="fpa-ipop__back"><svg xmlns="http://www.w3.org/2000/svg" width="7" height="12" viewBox="0 0 7 12" fill="none" aria-hidden="true"><path d="M5.87598 11.197L0.896197 6.21724C0.700935 6.02198 0.700935 5.7054 0.896197 5.51013L5.87598 0.530355" stroke="#295AD9" stroke-width="1.5"/></svg><span>Назад</span></button><div class="fpa-ipop__title" id="fpa-ipop-title">Расчёт стоимости</div></div>' +
-            '<div class="fpa-ipop__text"><p>' + NOTE + '</p></div></div>';
+            '<div class="fpa-ipop__text"><p>' + NOTE_M + '</p></div></div>';
         document.body.appendChild(pop);
         pop.querySelector('.fpa-ipop__bg').addEventListener('click', close);
         pop.querySelector('.fpa-ipop__back').addEventListener('click', close);
@@ -13530,22 +13543,6 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         if (src) src.value = fmt(v); // как сайт пишет сумму из калькулятора на главной
         if (num) num.textContent = fmt(v);
     });
-})();
-
-/* Мобильная: описание расчёта над суммой и подпись «Укажите приблизительную сумму долга» */
-(function () {
-    'use strict';
-    var W = '.left--modal__wrap--front-callback-object';
-    var DESC = 'Расчёт производится с учётом ваших индивидуальных особенностей и включает в себя все платежи в суде, арбитражному управляющему, юристу и другие платежи';
-    function add() {
-        document.querySelectorAll(W + ' .form-cnt form').forEach(function (form) {
-            if (!form.querySelector('.fpa-mdesc')) { var p = document.createElement('p'); p.className = 'fpa-mdesc'; p.textContent = DESC; form.insertBefore(p, form.firstChild); }
-            var t = form.querySelector('.fpa-d-sum-title');
-            if (t && !t.querySelector('.fpa-sum-m')) { var s = document.createElement('p'); s.className = 'fpa-sum-m'; s.textContent = 'Укажите приблизительную сумму долга'; t.insertBefore(s, t.firstChild); }
-        });
-    }
-    add();
-    var q = 0; new MutationObserver(function () { if (q) return; q = requestAnimationFrame(function () { q = 0; add(); }); }).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 </body></html>
