@@ -878,7 +878,7 @@ html body .left--modal .left--modal__wrap.left--modal__wrap--front-callback-obje
 .left--modal__wrap--front-callback-object .form-cnt form>.row.fpa-pick-row{order:2;margin-top:28px}
 .left--modal__wrap--front-callback-object .form-cnt form>.row:has(.cname){order:3;margin-top:28px}
 .left--modal__wrap--front-callback-object .form-cnt form>.row.submit{order:4;margin-top:26px}
-.left--modal__wrap--front-callback-object .form-cnt form>.row.checkbox{order:5;margin-top:30px}
+.left--modal__wrap--front-callback-object .form-cnt form>.row.checkbox{order:5;margin-top:26px}
 .left--modal__wrap--front-callback-object .form-cnt form>.row>p,.left--modal__wrap--front-callback-object .form-cnt form .field-text-cnt>p{margin-top:0;margin-bottom:0}
 /* подзаголовки как на сайте: 15.25 / 525 / 24.4 */
 body .left--modal .left--modal__wrap--front-callback-object .form-cnt form .field-title p{font-family:"Roboto Flex",Arial,sans-serif;font-size:15.25px;font-weight:525;line-height:24.4px;letter-spacing:.01em;color:#202020;margin:0}
@@ -888,27 +888,32 @@ body .left--modal .left--modal__wrap--front-callback-object .form-cnt form .fiel
 .left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title .fpa-info{display:inline-block;width:32px;height:32px;margin:-4px 0 -4px -4px;background-size:16px 16px;background-position:center}
 .left--modal__wrap--front-callback-object .form-cnt form .fpa-d-sum-title .fpa-info.is-open{background-size:14px 14px}
 .left--modal__wrap--front-callback-object .fpa-pick__title{margin:0 0 16px}
-/* кнопки суммы: 36 px, поля 14, текст 14.5 — как кнопки сумм на сайте */
-.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio{gap:12px 10px}
-.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{height:36px;padding:0 14px;font-size:14.5px;line-height:150%}
+/* Кнопки суммы по мобильному макету 393 px */
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio{gap:10px}
+.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{height:44px;padding:11px 16px;font-size:14.5px;line-height:21.75px}
 /* поля имени и телефона: 50 px, R16 — как на сайте */
 body .left--modal .left--modal__wrap--front-callback-object .wpcf7 input:is([name="cname"],[name="cphone"]){height:50px!important;min-height:50px!important}
 .left--modal__wrap--front-callback-object .form-cnt form .field-text-cnt.cphone{margin-top:16px}
 }
-@media (max-width:360px){
-.left--modal__wrap--front-callback-object form .wpcf7-form-control.wpcf7-radio .wpcf7-list-item .wpcf7-list-item-label{padding:0 12px;font-size:14px}
-}
-
-/* переключатель канала: без тени и обводки у выбранного сегмента */
 @media (max-width:782px){
-.left--modal__wrap--front-callback-object .fpa-seg__btn,.left--modal__wrap--front-callback-object .fpa-seg__btn[aria-checked="true"]{box-shadow:none!important;border:0!important}
-.left--modal__wrap--front-callback-object .fpa-seg__btn:focus:not(:focus-visible){outline:none}
-}
-/* пробный вариант: выбранный канал на мобильной — синяя плашка, белые текст и иконка */
-@media (max-width:782px){
-.left--modal__wrap--front-callback-object .fpa-seg__btn[aria-checked="true"]{background-color:#295AD9!important;color:#fff!important}
-.left--modal__wrap--front-callback-object .fpa-seg__btn[aria-checked="true"] svg [fill]:not([fill="none"]){fill:#fff}
-.left--modal__wrap--front-callback-object .fpa-seg__btn svg [fill]{transition:fill .3s}
+  .left--modal__wrap--front-callback-object .fpa-seg__btn {
+    letter-spacing:.01em;
+  }
+  .left--modal__wrap--front-callback-object .fpa-seg__btn[data-seg="tg"] {
+    flex:0 0 122px;
+    padding:0 16px;
+  }
+  .left--modal__wrap--front-callback-object .fpa-seg__btn[aria-checked="true"] {
+    background-color:#fff;
+    color:#303030;
+    box-shadow:none;
+  }
+  .left--modal__wrap--front-callback-object .form-cnt form>.row.checkbox p {
+    margin-block:0;
+  }
+  .left--modal__wrap--front-callback-object .form-cnt form .field-title p {min-height:25px}
+  .fpa-ipop__head {height:75px}
+  .fpa-ipop__back {left:18px}
 }
 </style>
 </head>
