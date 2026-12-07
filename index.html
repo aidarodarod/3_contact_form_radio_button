@@ -1034,15 +1034,15 @@ body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important
 .fpa-mb__card.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s}
 .fpa-mb__card.is-out{opacity:0;visibility:visible;transform:translateX(var(--to,-24px))}
 .fpa-mb__accent{position:absolute;left:calc(100% - 40.76px);top:0;width:81.52px;height:68.98px;border-radius:50%;background:#307CF0;pointer-events:none}
-.fpa-mb__img{position:absolute;left:8.58px;top:4.32px;width:52.35px;height:59.6px;max-width:none;pointer-events:none}
-.fpa-mb__title{position:absolute;left:65px;top:16px;margin:0;white-space:nowrap;font-family:"Roboto Flex",Arial,sans-serif!important;font-size:13.5px!important;font-weight:500!important;line-height:18.225px!important;letter-spacing:.01em!important;color:#fff!important}
+.fpa-mb__img{position:absolute;left:12px;top:4.32px;width:52.35px;height:59.6px;max-width:none;pointer-events:none}
+.fpa-mb__title{position:absolute;left:76px;top:16px;margin:0;white-space:nowrap;font-family:"Roboto Flex",Arial,sans-serif!important;font-size:13.5px!important;font-weight:500!important;line-height:18.225px!important;letter-spacing:.01em!important;color:#fff!important}
 .fpa-mb__card.is-on .fpa-mb__img{animation:fpaMbImg .6s var(--spring) backwards .08s}
 .fpa-mb__card.is-on .fpa-mb__title{animation:fpaFabText .5s var(--ease) backwards .12s}
 @keyframes fpaMbImg{from{opacity:0;transform:translateY(10px) rotate(-8deg) scale(.86)}to{opacity:1;transform:none}}
 
 .fpa-mb__deco{position:absolute;top:0;height:50px;overflow:visible;pointer-events:none}
 .fpa-mb__deco--W{left:0;width:420px}
-.fpa-mb__deco--L{left:0;width:80px}
+.fpa-mb__deco--L{left:3.42px;width:80px}
 .fpa-mb__deco--R{right:0;width:110px}
 .fpa-mb__deco *{transform-box:view-box}
 .fpa-mb__card:not(.is-on) .fpa-mb__deco *{animation-play-state:paused!important}
@@ -14008,8 +14008,8 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         [[132, 6, 2.8, 6], [226, 43, 2.6, 7], [292, 7, 2.4, 6.5]].forEach(function (c) {
             w += faller(c[0], c[1], c[3], 3, '<g class="ny-spin">' + crystal(c[0], c[1], c[2]) + '</g>');
         });
-        var l = '<g class="ny-drift"><path d="M-2 50C8 45 22 43.5 38 44.5C52 45.5 62 44 72 47C76 48 79 49 80 50Z" fill="#DCE8FF"/>' +
-            '<path d="M-2 50C8 47 22 46 38 47C52 48 64 47 80 50Z" fill="#fff"/></g>' +
+        var l = '<g class="ny-drift"><path d="M-8 50C4 45 22 43.5 38 44.5C52 45.5 62 44 72 47C76 48 79 49 80 50Z" fill="#DCE8FF"/>' +
+            '<path d="M-8 50C4 47 22 46 38 47C52 48 64 47 80 50Z" fill="#fff"/></g>' +
             '<g class="ny-cap"><g transform="' + fromDesk(0) + '">' +
             '<path d="M140 22.5C139 16.5 144 14 150 15C155 11.5 163 13 168 13.5C175 11 185 12.5 190 13.5C196 12 203 14.5 204 19.5C205 23 203 26 200.5 25C198 23.5 195.5 24.5 194 27C192 29.5 188.5 28.5 188 25.5C184 24 179 25 175 25.5C170 24.5 165 26.5 161 25.5C157 24.5 152 26.5 148 25C145 26.5 141 26 140 22.5Z" fill="#fff"/>' +
             '<path d="M148 25C152 26.5 157 24.5 161 25.5C165 26.5 170 24.5 175 25.5C179 25 184 24 188 25.5C188.5 28.5 192 29.5 194 27C192 28 190 26.5 189.5 26.8C185 25.8 180 26.5 175 27C170 26 165 28 161 27C157 26.2 152 28 148 25Z" fill="#DCE8FF"/></g></g>';
