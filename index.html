@@ -916,6 +916,68 @@ body .left--modal .left--modal__wrap--front-callback-object .wpcf7 input:is([nam
   .fpa-ipop__back {left:18px}
 }
 </style>
+<style id="fpa-fab-v1">
+/* ===== Плавающий калькулятор (fab) · 5 вариантов, переключение стрелками ===== */
+@media (min-width:783px){
+  /* контейнер сайта: та же точка, тот же верх, что у старого fab (210×224, left 26, bottom 26) */
+  body .calc-modal{width:250px!important;max-width:250px!important;height:224px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;cursor:default;pointer-events:none}
+  body .calc-modal .box{display:none!important}
+  body .calc-modal .desktop{display:block;height:224px}
+  body .calc-modal .desktop>.calc-cnt,body .calc-modal .desktop>.calc-bottom{display:none!important}
+  body .calc-modal.fpa-fab-closed{visibility:hidden;transition:visibility 0s .35s}
+}
+.fpa-fab{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);position:relative;width:250px;pointer-events:auto;font-family:"Roboto Flex",Arial,sans-serif;animation:fpaFabIn .7s var(--ease) both .2s}
+.calc-modal.fpa-fab-closed .fpa-fab{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .3s,transform .35s var(--ease)}
+@keyframes fpaFabIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+
+/* стрелки сверху */
+.fpa-fab__nav{display:inline-flex;align-items:center;gap:4px;height:24px;margin:0 0 8px;padding:0 3px;border-radius:100px;background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(20,32,72,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fpa-fab__arrow{display:grid;place-items:center;width:18px;height:18px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#295AD9;cursor:pointer;transition:background-color .2s,transform .2s var(--spring)}
+.fpa-fab__arrow svg{display:block;width:8px;height:8px}
+.fpa-fab__arrow:hover{background:#EBF0FC}
+.fpa-fab__arrow:active{transform:scale(.86)}
+.fpa-fab__arrow:focus-visible,.fpa-fab__close:focus-visible,.fpa-fab__card:focus-visible{outline:2px solid #295AD9;outline-offset:2px}
+.fpa-fab__dots{display:flex;align-items:center;gap:4px;padding:0 2px}
+.fpa-fab__dot{width:5px;height:5px;border-radius:5px;background:#C9D3EE;transition:width .4s var(--ease),background-color .3s}
+.fpa-fab__dot.is-on{width:14px;background:#295AD9}
+
+/* сцена и карточки */
+.fpa-fab__stage{position:relative;width:250px;height:108px}
+.fpa-fab__card{position:absolute;inset:0;display:block;overflow:hidden;border-radius:16px;cursor:pointer;color:#fff;text-decoration:none;opacity:0;visibility:hidden;transform:translateX(var(--from,28px)) scale(.96);filter:blur(6px);transition:opacity .45s var(--ease),transform .55s var(--ease),filter .45s var(--ease),visibility 0s .55s,box-shadow .3s}
+.fpa-fab__card.is-on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .45s var(--ease),transform .55s var(--ease),filter .45s var(--ease),visibility 0s,box-shadow .3s}
+.fpa-fab__card.is-out{opacity:0;visibility:visible;transform:translateX(var(--to,-22px)) scale(.96);filter:blur(4px)}
+.fpa-fab__card:hover{box-shadow:0 14px 34px rgba(15,25,60,.32)}
+.fpa-fab__title{position:absolute;left:18px;top:50%;margin:0;font-size:14.5px;font-weight:550;line-height:135%;letter-spacing:.01em;transform:translateY(-50%)}
+.fpa-fab__img{position:absolute;right:34px;top:12px;width:74px;height:auto;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22));transition:transform .4s var(--ease)}
+.fpa-fab__card:hover .fpa-fab__img{transform:translateY(-3px) rotate(-3deg)}
+.fpa-fab__card.is-on .fpa-fab__title{animation:fpaFabText .55s var(--ease) backwards .08s}
+.fpa-fab__card.is-on .fpa-fab__img{animation:fpaFabImg .7s var(--spring) backwards .12s}
+@keyframes fpaFabText{from{opacity:0;transform:translate(-6px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+@keyframes fpaFabImg{from{opacity:0;transform:translateY(14px) rotate(-10deg) scale(.86)}to{opacity:1;transform:none}}
+.fpa-fab__spark{position:absolute;right:104px;top:8px;width:10px;height:10px;color:#fff;pointer-events:none;animation:fpaFabSpark 2.6s ease-in-out infinite}
+@keyframes fpaFabSpark{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+.fpa-fab__wave{position:absolute;right:0;bottom:0;width:250px;height:108px;pointer-events:none}
+.fpa-fab__close{position:absolute;right:8px;top:8px;z-index:2;display:grid;place-items:center;width:20px;height:20px;margin:0;padding:0;border:0;border-radius:50%;background:#fff;color:#202020;cursor:pointer;pointer-events:auto;transition:transform .25s var(--spring),background-color .2s}
+.fpa-fab__close svg{display:block;width:8px;height:8px}
+.fpa-fab__close:hover{transform:rotate(90deg)}
+
+/* 01 глубокий синий · 02 холодный графит · 03 графит + синий акцент · 04 кобальт + акцент · 05 белый */
+.fpa-fab__card--1{background:linear-gradient(135deg,#1E3282 0%,#14215C 100%);box-shadow:0 10px 28px rgba(20,33,92,.28)}
+.fpa-fab__card--2{background:linear-gradient(135deg,#384153 0%,#252B38 100%);box-shadow:0 10px 28px rgba(30,36,50,.28)}
+.fpa-fab__card--3{background:#141922;box-shadow:0 10px 28px rgba(10,14,22,.3)}
+.fpa-fab__card--3 .fpa-fab__wave path{fill:#2B58D6}
+.fpa-fab__card--4{background:linear-gradient(135deg,#3463E0 0%,#2550CB 100%);box-shadow:0 10px 28px rgba(37,80,203,.3)}
+.fpa-fab__card--4 .fpa-fab__wave path{fill:#4E7EF3}
+.fpa-fab__card--5{background:#fff;color:#202020;box-shadow:0 8px 26px rgba(20,32,72,.14),inset 0 0 0 1px #EBEFF8}
+.fpa-fab__card--5 .fpa-fab__spark{color:#295AD9}
+.fpa-fab__card--5 .fpa-fab__close{background:#EEF1F8}
+.fpa-fab__card--5:hover{box-shadow:0 14px 34px rgba(20,32,72,.2),inset 0 0 0 1px #EBEFF8}
+
+@media (prefers-reduced-motion:reduce){
+  .fpa-fab,.fpa-fab__card,.fpa-fab__card.is-on .fpa-fab__title,.fpa-fab__card.is-on .fpa-fab__img,.fpa-fab__spark{animation:none!important;transition:opacity .2s,visibility 0s!important;filter:none!important;transform:none!important}
+}
+@media (max-width:782px){.fpa-fab{display:none}}
+</style>
 </head>
     <body class="home wp-singular page-template page-template-page-frontpage-v2 page-template-page-frontpage-v2-php page page-id-333385 wp-theme-fpa2026 fpa-frontpage-v2 page-template-page-frontpage page-template-page-frontpage-php">
                 <!-- Roistat Counter Start -->
@@ -13548,6 +13610,84 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         if (src) src.value = fmt(v); // как сайт пишет сумму из калькулятора на главной
         if (num) num.textContent = fmt(v);
     });
+})();
+</script>
+<script data-src="fpa-fab-v1">
+/* Плавающий калькулятор (fab): 5 вариантов, стрелки сверху переключают, клик по карточке открывает калькулятор сайта, крестик скрывает до конца сессии */
+(function () {
+    'use strict';
+    var host = document.querySelector('.calc-modal');
+    var desk = host && host.querySelector('.desktop');
+    if (!desk || desk.querySelector('.fpa-fab')) return;
+
+    var IMG = 'https://new.fpa.ru/wp-content/themes/fpa2026/images/footer/calc-image.webp';
+    var NAMES = ['Глубокий синий', 'Холодный графит', 'Графит и синий акцент', 'Кобальт и акцент', 'Белый'];
+    var WAVE = '<svg class="fpa-fab__wave" viewBox="0 0 250 108" preserveAspectRatio="none" aria-hidden="true"><path d="M96 108C128 86 150 98 182 80C210 64 226 70 250 52V108Z"/></svg>';
+    var SPARK = '<svg class="fpa-fab__spark" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0C5.4 3.1 6.9 4.6 10 5C6.9 5.4 5.4 6.9 5 10C4.6 6.9 3.1 5.4 0 5C3.1 4.6 4.6 3.1 5 0Z" fill="currentColor"/></svg>';
+    var X = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1L7 7M7 1L1 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    var CHEV_L = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M5.5 1L2.5 4L5.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var CHEV_R = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2.5 1L5.5 4L2.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    function store(get, k, v) { try { return get ? window.localStorage.getItem(k) : window.localStorage.setItem(k, v); } catch (e) { return null; } }
+    function sess(get, k, v) { try { return get ? window.sessionStorage.getItem(k) : window.sessionStorage.setItem(k, v); } catch (e) { return null; } }
+
+    var cur = parseInt(store(true, 'fpaFabVariant'), 10);
+    if (!(cur >= 0 && cur < 5)) cur = 0;
+
+    var fab = document.createElement('div');
+    fab.className = 'fpa-fab';
+    var html = '<div class="fpa-fab__nav" role="group" aria-label="Вариант плашки калькулятора">' +
+        '<button type="button" class="fpa-fab__arrow" data-dir="-1" aria-label="Предыдущий вариант">' + CHEV_L + '</button>' +
+        '<span class="fpa-fab__dots" aria-hidden="true">' + NAMES.map(function () { return '<i class="fpa-fab__dot"></i>'; }).join('') + '</span>' +
+        '<button type="button" class="fpa-fab__arrow" data-dir="1" aria-label="Следующий вариант">' + CHEV_R + '</button></div>' +
+        '<div class="fpa-fab__stage">';
+    NAMES.forEach(function (n, i) {
+        html += '<div class="fpa-fab__card fpa-fab__card--' + (i + 1) + '" role="button" tabindex="-1" aria-label="Онлайн-калькулятор банкротства" data-name="' + n + '">' +
+            (i === 2 || i === 3 ? WAVE : '') +
+            '<p class="fpa-fab__title">Онлайн-<br>калькулятор<br>банкротства</p>' +
+            '<img class="fpa-fab__img" src="' + IMG + '" width="74" height="79" alt="" loading="lazy" decoding="async">' +
+            '<button type="button" class="fpa-fab__close" aria-label="Скрыть калькулятор">' + X + '</button></div>';
+    });
+    html += '</div>';
+    fab.innerHTML = html;
+    desk.appendChild(fab);
+
+    var cards = fab.querySelectorAll('.fpa-fab__card');
+    var dots = fab.querySelectorAll('.fpa-fab__dot');
+
+    function show(next, dir) {
+        if (next === cur && cards[cur].classList.contains('is-on')) return;
+        var prev = cards[cur], el = cards[next];
+        if (prev && prev !== el) {
+            prev.style.setProperty('--to', (dir > 0 ? -22 : 22) + 'px');
+            prev.classList.remove('is-on'); prev.classList.add('is-out'); prev.tabIndex = -1;
+            setTimeout(function () { prev.classList.remove('is-out'); }, 560);
+        }
+        el.classList.remove('is-out');
+        el.style.setProperty('--from', (dir < 0 ? -28 : 28) + 'px');
+        void el.offsetWidth; // старт анимации из стартовой точки
+        el.classList.add('is-on'); el.tabIndex = 0;
+        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === next); });
+        cur = next;
+        store(false, 'fpaFabVariant', String(next));
+    }
+    show(cur, 1);
+
+    fab.addEventListener('click', function (e) {
+        var arrow = e.target.closest('.fpa-fab__arrow');
+        if (arrow) { e.stopPropagation(); var d = +arrow.dataset.dir; show((cur + d + 5) % 5, d); return; }
+        if (e.target.closest('.fpa-fab__close')) {
+            e.stopPropagation(); host.classList.add('fpa-fab-closed'); sess(false, 'fpaFabClosed', '1'); return;
+        }
+        if (e.target.closest('.fpa-fab__card')) {
+            if (window.jQuery) window.jQuery('.calc-modal .box').trigger('click'); // тот же обработчик, что у старого fab
+        }
+    });
+    fab.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { var d = e.key === 'ArrowLeft' ? -1 : 1; e.preventDefault(); show((cur + d + 5) % 5, d); }
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('fpa-fab__card')) { e.preventDefault(); if (window.jQuery) window.jQuery('.calc-modal .box').trigger('click'); }
+    });
+    if (sess(true, 'fpaFabClosed') === '1') host.classList.add('fpa-fab-closed');
 })();
 </script>
 </body></html>
