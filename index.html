@@ -1026,6 +1026,61 @@ body .left--modal .left--modal__wrap--front-callback-object .wpcf7 input:is([nam
   .ny-trail{opacity:0}
 }
 @media (max-width:782px){.fpa-fab{display:none}}
+
+/* ===== Мобильная плашка калькулятора в нижнем меню · по макету «menu»: 343×50, R12, #1A43BF ===== */
+body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important;position:relative;height:50px;margin:11px 16px 0!important;padding:0!important;border-radius:12px;background:#1A43BF;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.fpa-mb{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);position:absolute;inset:0}
+.fpa-mb__card{position:absolute;inset:0;overflow:hidden;border-radius:12px;background:#1A43BF;opacity:0;visibility:hidden;transform:translateX(var(--from,30px));transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+.fpa-mb__card.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s}
+.fpa-mb__card.is-out{opacity:0;visibility:visible;transform:translateX(var(--to,-24px))}
+.fpa-mb__accent{position:absolute;left:calc(100% - 40.76px);top:0;width:81.52px;height:68.98px;border-radius:50%;background:#307CF0;pointer-events:none}
+.fpa-mb__img{position:absolute;left:8.58px;top:4.32px;width:52.35px;height:59.6px;max-width:none;pointer-events:none}
+.fpa-mb__title{position:absolute;left:65px;top:16px;margin:0;white-space:nowrap;font-family:"Roboto Flex",Arial,sans-serif!important;font-size:13.5px!important;font-weight:500!important;line-height:18.225px!important;letter-spacing:.01em!important;color:#fff!important}
+.fpa-mb__card.is-on .fpa-mb__img{animation:fpaMbImg .6s var(--spring) backwards .08s}
+.fpa-mb__card.is-on .fpa-mb__title{animation:fpaFabText .5s var(--ease) backwards .12s}
+@keyframes fpaMbImg{from{opacity:0;transform:translateY(10px) rotate(-8deg) scale(.86)}to{opacity:1;transform:none}}
+
+.fpa-mb__deco{position:absolute;top:0;height:50px;overflow:visible;pointer-events:none}
+.fpa-mb__deco--W{left:0;width:420px}
+.fpa-mb__deco--L{left:0;width:80px}
+.fpa-mb__deco--R{right:0;width:110px}
+.fpa-mb__deco *{transform-box:view-box}
+.fpa-mb__card:not(.is-on) .fpa-mb__deco *{animation-play-state:paused!important}
+
+/* 1 · Снегопад */
+.fpa-mb__card--ny1.is-on .ny-drift{animation:fpaMbDrift .8s var(--ease) backwards .1s}
+.fpa-mb__card--ny1.is-on .ny-cap{animation:fpaCap .7s var(--spring) backwards .5s}
+@keyframes fpaMbDrift{from{transform:translateY(9px)}to{transform:none}}
+.fpa-mb__card--ny1 .ny-cap{transform-origin:36px 10px}
+/* 2 · Гирлянда */
+.fpa-mb__card--ny2 .ny-garland{transform-origin:200px -30px;animation:fpaSway 3.6s ease-in-out infinite alternate}
+.fpa-mb__card--ny2.is-on .fpa-mb__deco--W{animation:fpaMbDropW .8s var(--spring) backwards .1s}
+@keyframes fpaMbDropW{from{transform:translateY(-14px)}to{transform:none}}
+/* 3 · Шапка */
+.fpa-mb__card--ny3 .ny-hat-in{transform-origin:38px 13px}
+.fpa-mb__card--ny3.is-on .ny-hat-in{animation:fpaMbHat .9s var(--spring) backwards .25s}
+.fpa-mb__card--ny3 .ny-tail{transform-box:fill-box!important;transform-origin:100% 0;animation:fpaTail 2.8s ease-in-out infinite}
+@keyframes fpaMbHat{from{opacity:0;transform:translate(10px,-30px) rotate(28deg)}60%{opacity:1}to{opacity:1;transform:none}}
+/* 4 · Ельник */
+.fpa-mb__card--ny4.is-on .ny-tree{animation:fpaGrow .75s var(--spring) backwards calc(.12s + var(--i) * .14s)}
+.fpa-mb__card--ny4 .ny-star,.fpa-mb__card--ny4 .ny-star-in{transform-origin:88px 8.6px}
+.fpa-mb__card--ny4 .ny-star-in{animation:fpaStar 3s ease-in-out infinite 1.4s}
+.fpa-mb__card--ny4.is-on .ny-star{animation:fpaPop .6s var(--spring) backwards .7s}
+
+/* переключатель над меню */
+.fpa-mb__nav{position:absolute;left:10px;bottom:calc(100% + 8px);display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 3px;border-radius:100px;background:rgba(255,255,255,.96);box-shadow:0 2px 10px rgba(20,32,72,.16);transition:opacity .3s,transform .3s}
+.fpa-mb__arrow{display:grid;place-items:center;width:22px;height:22px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#295AD9;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fpa-mb__arrow svg{display:block;width:8px;height:8px}
+.fpa-mb__arrow:active{background:#EBF0FC;transform:scale(.88)}
+.fpa-mb__dots{display:flex;align-items:center;gap:4px;padding:0 2px}
+.fpa-mb__dot{width:5px;height:5px;border-radius:5px;background:#C9D3EE;transition:width .4s cubic-bezier(.22,1,.36,1),background-color .3s}
+.fpa-mb__dot.is-on{width:14px;background:#295AD9}
+.mobile-bottom-menu.scroll-direction-down .fpa-mb__nav{opacity:0;transform:translateY(6px);pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .fpa-mb__card,.fpa-mb__card *{animation:none!important;transition:opacity .2s,visibility 0s!important}
+  .fpa-mb__card .ny-trail{opacity:0}
+}
 </style>
 </head>
     <body class="home wp-singular page-template page-template-page-frontpage-v2 page-template-page-frontpage-v2-php page page-id-333385 wp-theme-fpa2026 fpa-frontpage-v2 page-template-page-frontpage page-template-page-frontpage-php">
@@ -13894,6 +13949,234 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('fpa-fab__card')) { e.preventDefault(); if (window.jQuery) window.jQuery('.calc-modal .box').trigger('click'); }
     });
     if (sess(true, 'fpaFabClosed') === '1') host.classList.add('fpa-fab-closed');
+})();
+
+/* Мобильная плашка калькулятора в нижнем меню: синий вариант по макету «menu» + 5 новогодних.
+   Стрелки над меню и свайп по плашке переключают, нажатие открывает калькулятор (обработчик сайта на .mobile-cnt) */
+(function () {
+    'use strict';
+    var cnt = document.querySelector('.mobile-bottom-menu .mobile .mobile-cnt');
+    var menu = document.querySelector('.mobile-bottom-menu');
+    if (!cnt || cnt.querySelector('.fpa-mb')) return;
+
+    var IMG = 'data:image/webp;base64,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';
+    var CHEV_L = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M5.5 1L2.5 4L5.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var CHEV_R = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2.5 1L5.5 4L2.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var GOLD = '#FFD25E', ICE = '#9AD8FF', MINT = '#7DF0C8', PINK = '#FF9EC4', WHITE = '#FFFFFF';
+    var seed = 3;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function f(n) { return Math.round(n * 100) / 100; }
+    // три слоя: W — во всю ширину от левого края (420×50), L — у калькулятора поверх него (80×50), R — у правого края (110×50)
+    function layer(kind, body) {
+        var w = { W: 420, L: 80, R: 110 }[kind];
+        return '<svg class="fpa-mb__deco fpa-mb__deco--' + kind + '" viewBox="0 0 ' + w + ' 50" width="' + w + '" height="50" aria-hidden="true">' + body + '</svg>';
+    }
+    function sparkle(x, y, s, c) {
+        return '<path d="M' + f(x) + ' ' + f(y - 4 * s) + 'C' + f(x + .5 * s) + ' ' + f(y - s) + ' ' + f(x + s) + ' ' + f(y - .5 * s) + ' ' + f(x + 4 * s) + ' ' + f(y) +
+            'C' + f(x + s) + ' ' + f(y + .5 * s) + ' ' + f(x + .5 * s) + ' ' + f(y + s) + ' ' + f(x) + ' ' + f(y + 4 * s) +
+            'C' + f(x - .5 * s) + ' ' + f(y + s) + ' ' + f(x - s) + ' ' + f(y + .5 * s) + ' ' + f(x - 4 * s) + ' ' + f(y) +
+            'C' + f(x - s) + ' ' + f(y - .5 * s) + ' ' + f(x - .5 * s) + ' ' + f(y - s) + ' ' + f(x) + ' ' + f(y - 4 * s) + 'Z" fill="' + c + '"/>';
+    }
+    function crystal(x, y, s) {
+        var d = '';
+        for (var k = 0; k < 6; k++) {
+            var a = k * Math.PI / 3, ca = Math.cos(a), sa = Math.sin(a);
+            d += 'M' + f(x) + ' ' + f(y) + 'L' + f(x + ca * s) + ' ' + f(y + sa * s);
+            var bx = x + ca * s * .55, by = y + sa * s * .55, b = s * .32;
+            d += 'M' + f(bx) + ' ' + f(by) + 'L' + f(bx + Math.cos(a + .7) * b) + ' ' + f(by + Math.sin(a + .7) * b);
+            d += 'M' + f(bx) + ' ' + f(by) + 'L' + f(bx + Math.cos(a - .7) * b) + ' ' + f(by + Math.sin(a - .7) * b);
+        }
+        return '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round"/>';
+    }
+    function faller(x, y, dur, drift, inner) { // в покое частица стоит в (x,y), анимация ведёт её сверху вниз через эту точку
+        var del = -((y + 6) / 62) * dur;
+        return '<g class="ny-fall" style="--a:' + f(-y - 6) + 'px;--b:' + f(56 - y) + 'px;--x:' + f(drift) + 'px;--d:' + f(dur) + 's;--del:' + f(del) + 's">' + inner + '</g>';
+    }
+    // перевод координат десктопной карточки в мобильную: калькулятор 77.5 → 52.35 px (как в макете)
+    var K = 52.35 / 77.5;
+    function fromDesk(dy) { return 'translate(' + f(8.58 - 130 * K) + ' ' + f(4.32 + dy - 10 * K) + ') scale(' + f(K * 10000) / 10000 + ')'; }
+
+    // 1 · Снегопад
+    function mSnow() {
+        seed = 21;
+        var w = '';
+        for (var i = 0; i < 30; i++) {
+            var x = 66 + rnd() * 350, y = 1 + rnd() * 48, r = .6 + rnd() * .9, o = .4 + rnd() * .55;
+            if (y > 13 && y < 37 && x < 312) y = y < 25 ? y - 12 : y + 12; // не сыпать снег на сам текст
+            w += faller(x, y, 4 + rnd() * 3, -5 + rnd() * 10, '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#fff" fill-opacity="' + f(o) + '"/>');
+        }
+        [[132, 6, 2.8, 6], [226, 43, 2.6, 7], [292, 7, 2.4, 6.5]].forEach(function (c) {
+            w += faller(c[0], c[1], c[3], 3, '<g class="ny-spin">' + crystal(c[0], c[1], c[2]) + '</g>');
+        });
+        var l = '<g class="ny-drift"><path d="M-2 50C8 45 22 43.5 38 44.5C52 45.5 62 44 72 47C76 48 79 49 80 50Z" fill="#DCE8FF"/>' +
+            '<path d="M-2 50C8 47 22 46 38 47C52 48 64 47 80 50Z" fill="#fff"/></g>' +
+            '<g class="ny-cap"><g transform="' + fromDesk(0) + '">' +
+            '<path d="M140 22.5C139 16.5 144 14 150 15C155 11.5 163 13 168 13.5C175 11 185 12.5 190 13.5C196 12 203 14.5 204 19.5C205 23 203 26 200.5 25C198 23.5 195.5 24.5 194 27C192 29.5 188.5 28.5 188 25.5C184 24 179 25 175 25.5C170 24.5 165 26.5 161 25.5C157 24.5 152 26.5 148 25C145 26.5 141 26 140 22.5Z" fill="#fff"/>' +
+            '<path d="M148 25C152 26.5 157 24.5 161 25.5C165 26.5 170 24.5 175 25.5C179 25 184 24 188 25.5C188.5 28.5 192 29.5 194 27C192 28 190 26.5 189.5 26.8C185 25.8 180 26.5 175 27C170 26 165 28 161 27C157 26.2 152 28 148 25Z" fill="#DCE8FF"/></g></g>';
+        var r = '<g class="ny-drift"><path d="M0 50C14 45 30 42.5 48 43.5C66 44.5 80 40 96 40.5C104 40.8 108 42 112 43V50Z" fill="#DCE8FF"/>' +
+            '<path d="M-2 50C14 47 30 45.5 48 46.5C66 47.5 80 43.5 96 44C104 44.3 108 45 112 46V50Z" fill="#fff"/></g>';
+        return { W: w, L: l, R: r };
+    }
+
+    // 2 · Гирлянда: провод волной по верхнему краю, лампы бегут волной
+    function wireY(x) { return 3.2 + 2.4 * Math.sin((x + 6) / 40 * 2 * Math.PI); }
+    function mGarland() {
+        var cols = [GOLD, ICE, MINT, PINK, WHITE], d = 'M-4 ' + f(wireY(-4));
+        for (var x = 0; x <= 424; x += 4) d += 'L' + x + ' ' + f(wireY(x));
+        var w = '<defs>' + cols.map(function (c, i) {
+            return '<radialGradient id="nyMbGlow' + i + '"><stop offset="0" stop-color="' + c + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>';
+        }).join('') + '</defs><g class="ny-garland"><path d="' + d + '" fill="none" stroke="#0C2378" stroke-width="1.1" stroke-linecap="round"/>';
+        for (var k = 0; k < 20; k++) {
+            var bx = 4 + k * 21, by = wireY(bx) + .4, rot = k % 2 ? 9 : -9, c = k % 5;
+            w += '<g class="ny-bulb" style="--i:' + k + '" transform="rotate(' + rot + ' ' + bx + ' ' + f(by) + ')">' +
+                '<circle class="ny-glow" cx="' + bx + '" cy="' + f(by + 4.8) + '" r="5.5" fill="url(#nyMbGlow' + c + ')"/>' +
+                '<rect x="' + f(bx - 1.3) + '" y="' + f(by - .3) + '" width="2.6" height="2.1" rx=".6" fill="#0C2378"/>' +
+                '<ellipse class="ny-lamp" cx="' + bx + '" cy="' + f(by + 4.5) + '" rx="2.1" ry="2.9" fill="' + cols[c] + '"/>' +
+                '<ellipse cx="' + f(bx - .6) + '" cy="' + f(by + 3.6) + '" rx=".55" ry=".9" fill="#fff" fill-opacity=".8"/></g>';
+        }
+        return { W: w + '</g>' };
+    }
+
+    // 3 · Шапка Деда Мороза на калькуляторе (та же шапка, что на десктопе, в масштабе макета)
+    function mHat() {
+        var l = '<g class="ny-hat"><g class="ny-hat-in"><g transform="' + fromDesk(3) + '">' +
+            '<g class="ny-tail"><path d="M171 2C158 0 144 4 136 12.5C147 9 157 9.5 165 12Z" fill="#C7343A"/>' +
+            '<circle cx="134.5" cy="13.5" r="5.6" fill="#fff"/><circle cx="133" cy="12" r="2" fill="#fff" fill-opacity=".9"/>' +
+            '<path d="M129.8 15.8C131.5 18.6 136.4 19.4 139.4 16.8C137 17.6 132.6 17.6 129.8 15.8Z" fill="#DCE8FF"/></g>' +
+            '<path d="M146 21C151 10 159 3 170 2C182 1 194 8 203 17Z" fill="#E5484D"/>' +
+            '<path d="M170 2C182 1 194 8 203 17L196 18C190 10 181 4 170 2Z" fill="#C7343A" fill-opacity=".7"/>' +
+            '<rect x="141" y="15.5" width="66" height="9.5" rx="4.75" transform="rotate(-5 174 20)" fill="#fff"/>' +
+            '<path d="M141.6 22.8C152 25.8 190 23 206.4 18.4C206 20.6 204.2 22.2 202 22.6C184 25.6 156 27.6 145.6 26.4C143.6 26 142.2 24.6 141.6 22.8Z" fill="#DCE8FF"/>' +
+            '</g></g></g>';
+        var w = '<g class="ny-twinkle" style="--i:0">' + sparkle(140, 8, .7, GOLD) + '</g>' +
+            '<g class="ny-twinkle" style="--i:2">' + sparkle(236, 42, .55, ICE) + '</g>';
+        var r = '<g class="ny-twinkle" style="--i:1">' + sparkle(96, 10, .6, WHITE) + '</g>' +
+            '<g class="ny-twinkle" style="--i:3">' + sparkle(70, 42, .5, GOLD) + '</g>';
+        return { W: w, L: l, R: r };
+    }
+
+    // 4 · Ельник у правого края
+    function tree(cx, base, h, w, fill, i, lights) {
+        var d = '', sn = '';
+        for (var k = 0; k < 3; k++) {
+            var top = base - h + k * h * .27, bot = top + h * .44, hw = w / 2 * (.5 + .25 * k);
+            d += 'M' + f(cx) + ' ' + f(top) + 'C' + f(cx + hw * .35) + ' ' + f(top + (bot - top) * .45) + ' ' + f(cx + hw * .7) + ' ' + f(bot - 2) + ' ' + f(cx + hw) + ' ' + f(bot) +
+                'C' + f(cx + hw * .4) + ' ' + f(bot - 1.6) + ' ' + f(cx - hw * .4) + ' ' + f(bot - 1.6) + ' ' + f(cx - hw) + ' ' + f(bot) +
+                'C' + f(cx - hw * .7) + ' ' + f(bot - 2) + ' ' + f(cx - hw * .35) + ' ' + f(top + (bot - top) * .45) + ' ' + f(cx) + ' ' + f(top) + 'Z';
+            if (lights) sn += 'M' + f(cx - hw) + ' ' + f(bot) + 'C' + f(cx - hw * .4) + ' ' + f(bot - 1.6) + ' ' + f(cx + hw * .4) + ' ' + f(bot - 1.6) + ' ' + f(cx + hw) + ' ' + f(bot) +
+                'C' + f(cx + hw * .55) + ' ' + f(bot - 2.7) + ' ' + f(cx - hw * .55) + ' ' + f(bot - 3.2) + ' ' + f(cx - hw) + ' ' + f(bot) + 'Z';
+        }
+        return '<g class="ny-tree" style="--i:' + i + '"><path d="' + d + '" fill="' + fill + '"/>' + (sn ? '<path d="' + sn + '" fill="#fff" fill-opacity=".9"/>' : '') + (lights || '') + '</g>';
+    }
+    function mForest() {
+        var lights = [[84, 24, GOLD, 0], [94, 30, ICE, 1], [80, 38, MINT, 2], [90, 44, GOLD, 3], [99, 46, PINK, 4]]
+            .map(function (l) { return '<circle class="ny-light" style="--i:' + l[3] + '" cx="' + l[0] + '" cy="' + l[1] + '" r="1.2" fill="' + l[2] + '"/>'; }).join('');
+        var r = tree(106, 53, 34, 24, '#102C93', 0) + tree(62, 53, 26, 20, '#102C93', 1) + tree(88, 51, 42, 32, '#0D2681', 2, lights) +
+            '<defs><radialGradient id="nyMbStar"><stop offset="0" stop-color="' + GOLD + '" stop-opacity=".6"/><stop offset="1" stop-color="' + GOLD + '" stop-opacity="0"/></radialGradient></defs>' +
+            '<g class="ny-star"><g class="ny-star-in"><circle cx="88" cy="8.6" r="7" fill="url(#nyMbStar)"/>' +
+            '<path d="M88 4.2L89.25 7.15L92.4 7.4L90 9.45L90.75 12.5L88 10.9L85.25 12.5L86 9.45L83.6 7.4L86.75 7.15Z" fill="' + GOLD + '"/></g></g>';
+        var w = '<g class="ny-twinkle" style="--i:1">' + sparkle(140, 8, .6, WHITE) + '</g><g class="ny-twinkle" style="--i:3">' + sparkle(250, 43, .45, GOLD) + '</g>';
+        return { W: w, R: r };
+    }
+
+    // 5 · Салют
+    function burst(cx, cy, r, c, i) {
+        var d = '', n = 12;
+        for (var k = 0; k < n; k++) {
+            var a = k * 2 * Math.PI / n, r0 = r * .38, r1 = r * (k % 2 ? .78 : 1);
+            d += 'M' + f(cx + Math.cos(a) * r0) + ' ' + f(cy + Math.sin(a) * r0) + 'L' + f(cx + Math.cos(a) * r1) + ' ' + f(cy + Math.sin(a) * r1);
+        }
+        return '<line class="ny-trail" style="--i:' + i + ';--len:' + f(54 - cy) + '" x1="' + cx + '" y1="52" x2="' + cx + '" y2="' + f(cy + r * .3) + '" stroke="' + c + '" stroke-width="1" stroke-linecap="round" stroke-dasharray="2.5 ' + f(54 - cy) + '"/>' +
+            '<g class="ny-burst" style="--i:' + i + ';transform-origin:' + cx + 'px ' + cy + 'px"><path d="' + d + '" stroke="' + c + '" stroke-width="1.3" stroke-linecap="round"/>' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="1.2" fill="' + c + '"/></g>';
+    }
+    function mSalute() {
+        seed = 9;
+        var w = burst(150, 7, 6.5, GOLD, 0) + burst(246, 43, 6, PINK, 2), cols = [GOLD, ICE, MINT, PINK, WHITE];
+        w += '<path d="M80 44C83 41 86 47 89 44S95 41 97 45" fill="none" stroke="' + MINT + '" stroke-width="1.2" stroke-linecap="round"/>';
+        [[70, 6], [112, 44], [196, 8], [278, 44], [318, 6], [174, 46], [226, 5]].forEach(function (p, i) {
+            var c = cols[i % 5], ww = 2 + rnd() * 1.2, hh = 1.1 + rnd() * .6, rot = Math.round(rnd() * 180);
+            w += faller(p[0], p[1], 5 + rnd() * 2.5, -3 + rnd() * 6,
+                '<g class="ny-flip"><rect x="' + f(p[0] - ww / 2) + '" y="' + f(p[1] - hh / 2) + '" width="' + f(ww) + '" height="' + f(hh) + '" rx=".3" fill="' + c + '" transform="rotate(' + rot + ' ' + p[0] + ' ' + p[1] + ')"/></g>');
+        });
+        var r = burst(96, 13, 9, ICE, 1) + '<path d="M70 46C73 42 77 46 79 42S85 39 88 42" fill="none" stroke="' + GOLD + '" stroke-width="1.2" stroke-linecap="round"/>';
+        return { W: w, R: r };
+    }
+
+    var VARIANTS = [
+        { key: 'blue', name: 'Синий', d: {} },
+        { key: 'ny1', name: 'Снегопад', d: mSnow() },
+        { key: 'ny2', name: 'Гирлянда', d: mGarland() },
+        { key: 'ny3', name: 'Шапка Деда Мороза', d: mHat() },
+        { key: 'ny4', name: 'Ельник со звездой', d: mForest() },
+        { key: 'ny5', name: 'Салют', d: mSalute() }
+    ];
+    var N = VARIANTS.length;
+    function store(get, k, v) { try { return get ? window.localStorage.getItem(k) : window.localStorage.setItem(k, v); } catch (e) { return null; } }
+    var cur = parseInt(store(true, 'fpaMbVariantNY'), 10);
+    if (!(cur >= 0 && cur < N)) cur = 0;
+
+    var html = '<div class="fpa-mb">';
+    VARIANTS.forEach(function (v) {
+        var d = v.d;
+        html += '<div class="fpa-mb__card fpa-mb__card--' + v.key + '" data-name="' + v.name + '">' +
+            '<i class="fpa-mb__accent" aria-hidden="true"></i>' +
+            (d.W ? layer('W', d.W) : '') + (d.R ? layer('R', d.R) : '') +
+            '<img class="fpa-mb__img" src="' + IMG + '" width="52" height="60" alt="" decoding="async">' +
+            (d.L ? layer('L', d.L) : '') +
+            '<span class="fpa-mb__title">Калькулятор стоимости банкротства</span></div>';
+    });
+    html += '</div>';
+    cnt.innerHTML = html;
+    cnt.setAttribute('role', 'button');
+    cnt.setAttribute('aria-label', 'Калькулятор стоимости банкротства');
+    cnt.classList.add('fpa-mb-host');
+
+    var nav = document.createElement('div');
+    nav.className = 'fpa-mb__nav';
+    nav.setAttribute('role', 'group');
+    nav.setAttribute('aria-label', 'Вариант плашки калькулятора');
+    nav.innerHTML = '<button type="button" class="fpa-mb__arrow" data-dir="-1" aria-label="Предыдущий вариант">' + CHEV_L + '</button>' +
+        '<span class="fpa-mb__dots" aria-hidden="true">' + VARIANTS.map(function () { return '<i class="fpa-mb__dot"></i>'; }).join('') + '</span>' +
+        '<button type="button" class="fpa-mb__arrow" data-dir="1" aria-label="Следующий вариант">' + CHEV_R + '</button>';
+    menu.appendChild(nav);
+
+    var cards = cnt.querySelectorAll('.fpa-mb__card');
+    var dots = nav.querySelectorAll('.fpa-mb__dot');
+    function show(next, dir) {
+        if (next === cur && cards[cur].classList.contains('is-on')) return;
+        var prev = cards[cur], el = cards[next];
+        if (prev && prev !== el) {
+            prev.style.setProperty('--to', (dir > 0 ? -24 : 24) + 'px');
+            prev.classList.remove('is-on'); prev.classList.add('is-out');
+            setTimeout(function () { prev.classList.remove('is-out'); }, 560);
+        }
+        el.classList.remove('is-out');
+        el.style.setProperty('--from', (dir < 0 ? -30 : 30) + 'px');
+        void el.offsetWidth;
+        el.classList.add('is-on');
+        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === next); });
+        cur = next;
+        store(false, 'fpaMbVariantNY', String(next));
+    }
+    show(cur, 1);
+
+    nav.addEventListener('click', function (e) {
+        var a = e.target.closest('.fpa-mb__arrow');
+        if (!a) return;
+        e.preventDefault(); e.stopPropagation();
+        var d = +a.dataset.dir; show((cur + d + N) % N, d);
+    });
+    // свайп по плашке тоже листает варианты
+    var sx = null, sy = 0, swiped = false;
+    cnt.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, { passive: true });
+    cnt.addEventListener('touchend', function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; var d = dx < 0 ? 1 : -1; show((cur + d + N) % N, d); }
+        sx = null;
+    }, { passive: true });
+    cnt.addEventListener('click', function (e) { if (swiped) { swiped = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 })();
 </script>
 </body></html>
