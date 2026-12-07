@@ -917,168 +917,127 @@ body .left--modal .left--modal__wrap--front-callback-object .wpcf7 input:is([nam
 }
 </style>
 <style id="fpa-fab-ny">
-/* ===== Плавающий калькулятор (fab) · синий + 5 новогодних, переключение стрелками ===== */
+/* ===== Плавающий калькулятор (fab) · новогодний вариант с гирляндой ===== */
 @media (min-width:783px){
-  /* контейнер сайта: та же точка, тот же верх, что у старого fab (210×224, left 26, bottom 26) */
+  /* контейнер сайта — место старого fab (210×224, left 26, bottom 26); плашка 120 px стоит по его низу */
   body .calc-modal{width:250px!important;max-width:250px!important;height:224px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;cursor:default;pointer-events:none}
   body .calc-modal .box{display:none!important}
   body .calc-modal .desktop{display:block;height:224px}
   body .calc-modal .desktop>.calc-cnt,body .calc-modal .desktop>.calc-bottom{display:none!important}
   body .calc-modal.fpa-fab-closed{visibility:hidden;transition:visibility 0s .35s}
 }
-.fpa-fab{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);position:relative;width:250px;pointer-events:auto;font-family:"Roboto Flex",Arial,sans-serif;animation:fpaFabIn .7s var(--ease) both .2s}
+.fpa-fab{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);position:relative;width:250px;height:120px;margin-top:104px;pointer-events:auto;font-family:"Roboto Flex",Arial,sans-serif;animation:fpaFabIn .7s var(--ease) both .2s}
 .calc-modal.fpa-fab-closed .fpa-fab{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .3s,transform .35s var(--ease)}
 @keyframes fpaFabIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 
-/* стрелки сверху */
-.fpa-fab__nav{display:inline-flex;align-items:center;gap:4px;height:24px;margin:0 0 8px;padding:0 3px;border-radius:100px;background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(20,32,72,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.fpa-fab__arrow{display:grid;place-items:center;width:18px;height:18px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#295AD9;cursor:pointer;transition:background-color .2s,transform .2s var(--spring)}
-.fpa-fab__arrow svg{display:block;width:8px;height:8px}
-.fpa-fab__arrow:hover{background:#EBF0FC}
-.fpa-fab__arrow:active{transform:scale(.86)}
-.fpa-fab__arrow:focus-visible,.fpa-fab__close:focus-visible,.fpa-fab__card:focus-visible{outline:2px solid #295AD9;outline-offset:2px}
-.fpa-fab__dots{display:flex;align-items:center;gap:4px;padding:0 2px}
-.fpa-fab__dot{width:5px;height:5px;border-radius:5px;background:#C9D3EE;transition:width .4s var(--ease),background-color .3s}
-.fpa-fab__dot.is-on{width:14px;background:#295AD9}
-
-/* сцена и карточки */
-.fpa-fab__stage{position:relative;width:250px;height:120px}
-.fpa-fab__card{position:absolute;inset:0;display:block;overflow:hidden;border-radius:24px;background:#193BB3;cursor:pointer;text-decoration:none;opacity:0;visibility:hidden;transform:translateX(var(--from,28px)) scale(.96);filter:blur(6px);transition:opacity .45s var(--ease),transform .55s var(--ease),filter .45s var(--ease),visibility 0s .55s}
-.fpa-fab__card.is-on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .45s var(--ease),transform .55s var(--ease),filter .45s var(--ease),visibility 0s}
-.fpa-fab__card.is-out{opacity:0;visibility:visible;transform:translateX(var(--to,-22px)) scale(.96);filter:blur(4px)}
 /* карточка по макету Figma «04 / Кобальт + акцент», выше: 250×120, R24, без тени */
+.fpa-fab__card{position:absolute;inset:0;display:block;overflow:hidden;border-radius:24px;background:#193BB3;cursor:pointer;text-decoration:none}
+.fpa-fab__card:focus-visible,.fpa-fab__close:focus-visible{outline:2px solid #295AD9;outline-offset:2px}
 .fpa-fab__accent{position:absolute;left:168px;top:72px;width:156px;height:132px;border-radius:50%;background:#307CF0;pointer-events:none}
 .fpa-fab__title{position:absolute;left:16px;top:30px;width:126px;margin:0;font-size:15px;font-weight:550;line-height:19.8px;letter-spacing:0;color:#fff}
 .fpa-fab__img{position:absolute;left:130px;top:16px;width:77.5px;height:88.23px;pointer-events:none;transition:transform .4s var(--ease)}
 .fpa-fab__card:hover .fpa-fab__img{transform:translateY(-3px) rotate(-3deg)}
-.fpa-fab__card.is-on .fpa-fab__title{animation:fpaFabText .55s var(--ease) backwards .08s}
-.fpa-fab__card.is-on .fpa-fab__img{animation:fpaFabImg .7s var(--spring) backwards .12s}
+.fpa-fab__card.is-on .fpa-fab__title{animation:fpaFabText .55s var(--ease) backwards .3s}
+.fpa-fab__card.is-on .fpa-fab__img{animation:fpaFabImg .7s var(--spring) backwards .34s}
 @keyframes fpaFabText{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @keyframes fpaFabImg{from{opacity:0;transform:translateY(14px) rotate(-10deg) scale(.86)}to{opacity:1;transform:none}}
 .fpa-fab__close{position:absolute;left:218px;top:8px;z-index:2;display:grid;place-items:center;width:24px;height:24px;margin:0;padding:0;border:0;border-radius:100px;background:rgba(255,255,255,.9);color:#295AD9;cursor:pointer;pointer-events:auto;transition:transform .25s var(--spring),background-color .2s}
 .fpa-fab__close svg{display:block;width:24px;height:24px}
 .fpa-fab__close:hover{transform:rotate(90deg);background:#fff}
 
-/* ===== новогодние украшения ===== */
+/* ===== гирлянда: опускается сверху и покачивается, огни бегут волной, при наведении — быстрее ===== */
 .fpa-fab__deco{position:absolute;left:0;top:0;width:250px;height:120px;overflow:visible;pointer-events:none}
 .fpa-fab__deco *{transform-box:view-box}
-.fpa-fab__card:not(.is-on) .fpa-fab__deco *{animation-play-state:paused!important}
-@keyframes fpaFall{from{transform:translate(0,var(--a))}to{transform:translate(var(--x),var(--b))}}
-@keyframes fpaSpin{to{transform:rotate(360deg)}}
-@keyframes fpaTw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.45);opacity:.35}}
-.ny-fall{animation:fpaFall var(--d) linear infinite var(--del)}
-.ny-spin,.ny-flip{transform-box:fill-box!important;transform-origin:center}
-.ny-spin{animation:fpaSpin 9s linear infinite}
-.ny-twinkle{transform-box:fill-box!important;transform-origin:center;animation:fpaTw 2.6s ease-in-out infinite calc(var(--i) * -.65s)}
-
-/* 1 · Снегопад: снег идёт, сугроб поднимается, на калькулятор ложится шапка снега */
-.fpa-fab__card--ny1.is-on .ny-drift{animation:fpaDrift .9s var(--ease) backwards .1s}
-.fpa-fab__card--ny1 .ny-cap{transform-origin:168.75px 54.1px;transition:transform .4s var(--ease)}
-.fpa-fab__card--ny1.is-on .ny-cap{animation:fpaCap .7s var(--spring) backwards .55s}
-.fpa-fab__card--ny1:hover .ny-cap{transform:translateY(-3px) rotate(-3deg)}
-@keyframes fpaDrift{from{transform:translateY(16px)}to{transform:none}}
-@keyframes fpaCap{from{opacity:0;transform:translateY(-16px) scaleY(.6)}to{opacity:1;transform:none}}
-
-/* 2 · Гирлянда: падает сверху и покачивается, огни бегут волной, при наведении — быстрее */
-.fpa-fab__card--ny2 .ny-garland{transform-origin:125px -40px;animation:fpaSway 3.6s ease-in-out infinite alternate}
-.fpa-fab__card--ny2.is-on .fpa-fab__deco--back{animation:fpaDrop .8s var(--spring) backwards .1s}
-.ny-bulb .ny-lamp,.ny-bulb .ny-glow{animation:fpaLamp 1.8s ease-in-out infinite calc(var(--i) * .16s)}
-.ny-bulb .ny-glow{transform-box:fill-box!important;transform-origin:center}
-.fpa-fab__card--ny2:hover .ny-lamp,.fpa-fab__card--ny2:hover .ny-glow{animation-duration:.6s}
+.fpa-fab__card .ny-garland{transform-origin:125px -40px;animation:fpaSway 3.6s ease-in-out infinite alternate}
+.fpa-fab__card.is-on .fpa-fab__deco{animation:fpaDrop .8s var(--spring) backwards .3s}
+.fpa-fab__card:hover .ny-lamp,.fpa-fab__card:hover .ny-glow{animation-duration:.6s}
+/* общие для плашек (десктоп и мобилка) */
+.ny-bulb .ny-lamp{animation:fpaLamp 1.8s ease-in-out infinite calc(var(--i) * .16s)}
+.ny-bulb .ny-glow{transform-box:fill-box!important;transform-origin:center;animation:fpaGlow 1.8s ease-in-out infinite calc(var(--i) * .16s)}
 @keyframes fpaSway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
 @keyframes fpaDrop{from{transform:translateY(-22px)}to{transform:none}}
 @keyframes fpaLamp{0%,100%{opacity:1}50%{opacity:.3}}
-.ny-bulb .ny-glow{animation-name:fpaGlow}
 @keyframes fpaGlow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.15;transform:scale(.6)}}
 
-/* 3 · Шапка: прилетает на калькулятор, помпон качается, при наведении шапку приподнимают */
-.fpa-fab__card--ny3 .ny-hat{transform-origin:174px 22px;transition:transform .45s var(--spring)}
-.fpa-fab__card--ny3.is-on .ny-hat-in{animation:fpaHat .95s var(--spring) backwards .3s}
-.fpa-fab__card--ny3 .ny-hat-in{transform-origin:174px 22px}
-.fpa-fab__card--ny3 .ny-tail{transform-origin:168px 4px;animation:fpaTail 2.8s ease-in-out infinite}
-.fpa-fab__card--ny3:hover .fpa-fab__img{transform:none}
-.fpa-fab__card--ny3:hover .ny-hat{transform:translate(-3px,-7px) rotate(-12deg)}
-@keyframes fpaHat{from{opacity:0;transform:translate(14px,-46px) rotate(28deg)}60%{opacity:1}to{opacity:1;transform:none}}
-@keyframes fpaTail{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
-
-/* 4 · Ельник: ёлки вырастают по очереди, звезда вспыхивает и мерцает, огоньки мигают */
-.ny-tree{transform-box:fill-box!important;transform-origin:50% 100%}
-.fpa-fab__card--ny4.is-on .ny-tree{animation:fpaGrow .75s var(--spring) backwards calc(.12s + var(--i) * .14s)}
-.ny-star{transform-origin:226px 40.6px}
-.ny-star-in{transform-origin:226px 40.6px;animation:fpaStar 3s ease-in-out infinite 1.4s}
-.fpa-fab__card--ny4.is-on .ny-star{animation:fpaPop .6s var(--spring) backwards .7s}
-.ny-light{animation:fpaLamp 1.4s ease-in-out infinite calc(var(--i) * .23s)}
-@keyframes fpaGrow{from{transform:scale(.5,0)}to{transform:none}}
-@keyframes fpaPop{from{opacity:0;transform:scale(0) rotate(-120deg)}to{opacity:1;transform:none}}
-@keyframes fpaStar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(18deg)}}
-
-/* 5 · Салют: след ракеты, раскрытие, конфетти кружатся и падают */
-.ny-trail{opacity:0;stroke-dashoffset:0;animation:fpaTrail 3.6s ease-out infinite calc(var(--i) * 1.2s)}
-.ny-burst{animation:fpaBurst 3.6s var(--ease) infinite calc(var(--i) * 1.2s)}
-.ny-flip{animation:fpaFlip 1.6s linear infinite}
-@keyframes fpaTrail{0%{opacity:0;stroke-dashoffset:0}3%{opacity:1}18%{opacity:1;stroke-dashoffset:calc(var(--len) * -1)}22%,100%{opacity:0;stroke-dashoffset:calc(var(--len) * -1)}}
-@keyframes fpaBurst{0%,17%{opacity:0;transform:scale(.15)}24%{opacity:1}55%{opacity:1;transform:scale(1)}75%,100%{opacity:0;transform:scale(1.2)}}
-@keyframes fpaFlip{0%{transform:rotate(0) scaleY(1)}50%{transform:rotate(180deg) scaleY(.2)}100%{transform:rotate(360deg) scaleY(1)}}
-
 @media (prefers-reduced-motion:reduce){
-  .fpa-fab,.fpa-fab__card,.fpa-fab__card.is-on .fpa-fab__title,.fpa-fab__card.is-on .fpa-fab__img{animation:none!important;transition:opacity .2s,visibility 0s!important;filter:none!important;transform:none!important}
-  .fpa-fab__deco,.fpa-fab__deco *{animation:none!important;transition:none!important}
-  .ny-trail{opacity:0}
+  .fpa-fab,.fpa-fab__card.is-on .fpa-fab__title,.fpa-fab__card.is-on .fpa-fab__img{animation:none!important;transition:opacity .2s!important;transform:none!important}
+  .fpa-fab__deco,.fpa-fab__deco *,.fpa-mb__deco,.fpa-mb__deco *{animation:none!important;transition:none!important}
 }
 @media (max-width:782px){.fpa-fab{display:none}}
 
-/* ===== Мобильная плашка калькулятора в нижнем меню · по макету «menu» (обновлён 07.12): 343×50, R12, #1A43BF, без цветового акцента ===== */
+/* ===== Мобильная плашка калькулятора в нижнем меню · по макету «menu» (обновлён 07.12): 343×50, R12, #1A43BF + гирлянда ===== */
 body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important;position:relative;height:50px;margin:11px 16px 0!important;padding:0!important;border-radius:12px;background:#1A43BF;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}
-.fpa-mb{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);position:absolute;inset:0}
-.fpa-mb__card{position:absolute;inset:0;overflow:hidden;border-radius:12px;background:#1A43BF;opacity:0;visibility:hidden;transform:translateX(var(--from,30px));transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .5s}
-.fpa-mb__card.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s}
-.fpa-mb__card.is-out{opacity:0;visibility:visible;transform:translateX(var(--to,-24px))}
+.fpa-mb{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);position:absolute;inset:0;overflow:hidden;border-radius:12px;background:#1A43BF}
 .fpa-mb__img{position:absolute;left:12.1px;top:5.98px;width:49.23px;height:56.05px;max-width:none;pointer-events:none}
 .fpa-mb__title{position:absolute;left:80px;top:16px;margin:0;white-space:nowrap;font-family:"Roboto Flex",Arial,sans-serif!important;font-size:13.5px!important;font-weight:500!important;line-height:18.225px!important;letter-spacing:.01em!important;color:#fff!important}
-.fpa-mb__card.is-on .fpa-mb__img{animation:fpaMbImg .6s var(--spring) backwards .08s}
-.fpa-mb__card.is-on .fpa-mb__title{animation:fpaFabText .5s var(--ease) backwards .12s}
+.fpa-mb.is-on .fpa-mb__img{animation:fpaMbImg .6s var(--spring) backwards .08s}
+.fpa-mb.is-on .fpa-mb__title{animation:fpaFabText .5s var(--ease) backwards .12s}
 @keyframes fpaMbImg{from{opacity:0;transform:translateY(10px) rotate(-8deg) scale(.86)}to{opacity:1;transform:none}}
 
-.fpa-mb__deco{position:absolute;top:0;height:50px;overflow:visible;pointer-events:none}
-.fpa-mb__deco--W{left:0;width:420px}
-.fpa-mb__deco--L{left:3.52px;width:80px}
-.fpa-mb__deco--R{right:0;width:110px}
+/* гирлянда: опускается, покачивается, огни бегут волной */
+.fpa-mb__deco{position:absolute;left:0;top:0;width:420px;height:50px;overflow:visible;pointer-events:none}
 .fpa-mb__deco *{transform-box:view-box}
-.fpa-mb__card:not(.is-on) .fpa-mb__deco *{animation-play-state:paused!important}
-
-/* 1 · Снегопад */
-.fpa-mb__card--ny1.is-on .ny-drift{animation:fpaMbDrift .8s var(--ease) backwards .1s}
-.fpa-mb__card--ny1.is-on .ny-cap{animation:fpaCap .7s var(--spring) backwards .5s}
-@keyframes fpaMbDrift{from{transform:translateY(9px)}to{transform:none}}
-.fpa-mb__card--ny1 .ny-cap{transform-origin:36px 10px}
-/* 2 · Гирлянда */
-.fpa-mb__card--ny2 .ny-garland{transform-origin:200px -30px;animation:fpaSway 3.6s ease-in-out infinite alternate}
-.fpa-mb__card--ny2.is-on .fpa-mb__deco--W{animation:fpaMbDropW .8s var(--spring) backwards .1s}
+.fpa-mb .ny-garland{transform-origin:200px -30px;animation:fpaSway 3.6s ease-in-out infinite alternate}
+.fpa-mb.is-on .fpa-mb__deco{animation:fpaMbDropW .8s var(--spring) backwards .1s}
 @keyframes fpaMbDropW{from{transform:translateY(-14px)}to{transform:none}}
-/* 3 · Шапка */
-.fpa-mb__card--ny3 .ny-hat-in{transform-origin:38px 13px}
-.fpa-mb__card--ny3.is-on .ny-hat-in{animation:fpaMbHat .9s var(--spring) backwards .25s}
-.fpa-mb__card--ny3 .ny-tail{transform-box:fill-box!important;transform-origin:100% 0;animation:fpaTail 2.8s ease-in-out infinite}
-@keyframes fpaMbHat{from{opacity:0;transform:translate(10px,-30px) rotate(28deg)}60%{opacity:1}to{opacity:1;transform:none}}
-/* 4 · Ельник */
-.fpa-mb__card--ny4.is-on .ny-tree{animation:fpaGrow .75s var(--spring) backwards calc(.12s + var(--i) * .14s)}
-.fpa-mb__card--ny4 .ny-star,.fpa-mb__card--ny4 .ny-star-in{transform-origin:88px 8.6px}
-.fpa-mb__card--ny4 .ny-star-in{animation:fpaStar 3s ease-in-out infinite 1.4s}
-.fpa-mb__card--ny4.is-on .ny-star{animation:fpaPop .6s var(--spring) backwards .7s}
+@media (prefers-reduced-motion:reduce){.fpa-mb *{animation:none!important}}
 
-/* переключатель над меню */
-.fpa-mb__nav{position:absolute;left:10px;bottom:calc(100% + 8px);display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 3px;border-radius:100px;background:rgba(255,255,255,.96);box-shadow:0 2px 10px rgba(20,32,72,.16);transition:opacity .3s,transform .3s}
-.fpa-mb__arrow{display:grid;place-items:center;width:22px;height:22px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#295AD9;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fpa-mb__arrow svg{display:block;width:8px;height:8px}
-.fpa-mb__arrow:active{background:#EBF0FC;transform:scale(.88)}
-.fpa-mb__dots{display:flex;align-items:center;gap:4px;padding:0 2px}
-.fpa-mb__dot{width:5px;height:5px;border-radius:5px;background:#C9D3EE;transition:width .4s cubic-bezier(.22,1,.36,1),background-color .3s}
-.fpa-mb__dot.is-on{width:14px;background:#295AD9}
-.mobile-bottom-menu.scroll-direction-down .fpa-mb__nav{opacity:0;transform:translateY(6px);pointer-events:none}
+/* «Кабинет» в нижнем меню: та же иконка + новогодняя шапочка */
+.mobile-bottom-menu ul li.cabinet a::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M22.5 11.99C22.5 6.475 18.02 2 12.5 2C6.98 2 2.5 6.475 2.5 11.99C2.5 15.0275 3.88 17.765 6.04 19.6025C6.06 19.6225 6.08 19.6225 6.08 19.6425C6.26 19.7825 6.44 19.9225 6.64 20.0625C6.74 20.1225 6.82 20.2013 6.92 20.2812C8.57259 21.4017 10.5234 22.0004 12.52 22C14.5166 22.0004 16.4674 21.4017 18.12 20.2812C18.22 20.2213 18.3 20.1425 18.4 20.0812C18.58 19.9425 18.78 19.8025 18.96 19.6625C18.98 19.6425 19 19.6425 19 19.6225C21.12 17.7638 22.5 15.0275 22.5 11.99ZM12.5 20.7413C10.62 20.7413 8.9 20.1413 7.48 19.1425C7.5 18.9825 7.54 18.8237 7.58 18.6637C7.69917 18.2301 7.87396 17.8138 8.1 17.425C8.32 17.045 8.58 16.705 8.9 16.405C9.2 16.105 9.56 15.8263 9.92 15.6062C10.3 15.3863 10.7 15.2262 11.14 15.1062C11.5834 14.9867 12.0408 14.9266 12.5 14.9275C13.8633 14.9178 15.1765 15.4408 16.16 16.385C16.62 16.845 16.98 17.385 17.24 18.0037C17.38 18.3638 17.48 18.7437 17.54 19.1425C16.064 20.1802 14.3043 20.7384 12.5 20.7413ZM9.44 11.4913C9.26378 11.0878 9.17516 10.6515 9.18 10.2112C9.18 9.7725 9.26 9.3325 9.44 8.9325C9.62 8.5325 9.86 8.17375 10.16 7.87375C10.46 7.57375 10.82 7.335 11.22 7.155C11.62 6.975 12.06 6.895 12.5 6.895C12.96 6.895 13.38 6.975 13.78 7.155C14.18 7.335 14.54 7.575 14.84 7.87375C15.14 8.17375 15.38 8.53375 15.56 8.9325C15.74 9.3325 15.82 9.7725 15.82 10.2112C15.82 10.6712 15.74 11.0912 15.56 11.49C15.3863 11.8841 15.1423 12.2433 14.84 12.55C14.5332 12.8519 14.174 13.0954 13.78 13.2688C12.9535 13.6084 12.0265 13.6084 11.2 13.2688C10.806 13.0954 10.4468 12.8519 10.14 12.55C9.83727 12.2477 9.59912 11.8884 9.44 11.4913ZM18.72 18.1237C18.72 18.0837 18.7 18.0637 18.7 18.0238C18.5033 17.398 18.2134 16.8055 17.84 16.2663C17.4663 15.723 17.007 15.2438 16.48 14.8475C16.0775 14.5447 15.6413 14.2897 15.18 14.0875C15.3899 13.9491 15.5843 13.7886 15.76 13.6087C16.0582 13.3144 16.32 12.9854 16.54 12.6288C16.983 11.901 17.2117 11.0631 17.2 10.2112C17.2062 9.58064 17.0837 8.9554 16.84 8.37375C16.5994 7.8133 16.2531 7.30445 15.82 6.875C15.3876 6.45004 14.8786 6.11074 14.32 5.875C13.7374 5.63174 13.1113 5.50968 12.48 5.51625C11.8486 5.51007 11.2225 5.63256 10.64 5.87625C10.0766 6.11148 9.56639 6.45798 9.14 6.895C8.71505 7.32698 8.37574 7.83552 8.14 8.39375C7.89631 8.9754 7.77381 9.60064 7.78 10.2312C7.78 10.6713 7.84 11.0912 7.96 11.49C8.08 11.91 8.24 12.29 8.46 12.6488C8.66 13.0087 8.94 13.3288 9.24 13.6288C9.42 13.8088 9.62 13.9675 9.84 14.1075C9.37729 14.3151 8.9409 14.5769 8.54 14.8875C8.02 15.2875 7.56 15.7662 7.18 16.2863C6.80282 16.8233 6.5126 17.4164 6.32 18.0438C6.3 18.0838 6.3 18.1237 6.3 18.1437C4.72 16.545 3.74 14.3875 3.74 11.99C3.74 7.175 7.68 3.23875 12.5 3.23875C17.32 3.23875 21.26 7.175 21.26 11.99C21.2574 14.2899 20.3441 16.4953 18.72 18.1237Z' fill='%23202020'/%3E%3Cg stroke-linejoin='round' stroke-linecap='round'%3E%3Cg stroke='%23fff' stroke-width='2.3' fill='%23fff'%3E%3Cpath d='M10 6C11 4.9 12 4.45 12.6 4.4C15 4.3 17.2 5.3 18.6 7.2' fill='none'/%3E%3Ccircle cx='18.85' cy='8.15' r='1' /%3E%3C/g%3E%3Cg stroke='%23202020' stroke-width='1.1'%3E%3Cpath d='M8.3 8.8C8.4 6.2 10.1 4.5 12.6 4.4C15 4.3 17.2 5.3 18.6 7.2L16.7 8.2Z' fill='%23E5484D'/%3E%3Crect x='7.9' y='8.05' width='9.3' height='1.75' rx='.875' transform='rotate%28-5 12.55 8.93%29' fill='%23fff'/%3E%3Ccircle cx='18.85' cy='8.15' r='1' fill='%23fff'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center center / contain no-repeat}
+
+/* ===== Новогодняя модалка розыгрыша (окно формы «Расчёт стоимости» + гирлянды, фон и цвета формы без изменений) ===== */
+.fpa-ny{--ny-ease:cubic-bezier(.22,1,.36,1);--ny-spring:cubic-bezier(.34,1.56,.64,1)}
+.fpa-nym{position:absolute;inset:0;pointer-events:none}
+.fpa-nym__deco{display:block;max-width:none;overflow:visible}
+.fpa-nym__deco *{transform-box:view-box}
+
+/* тексты розыгрыша вместо «Расчёт стоимости» */
+.fpa-ny .text-content>:not(.fpa-ny-text){display:none!important}
+.fpa-ny-text p{margin:0;font-family:"Roboto Flex",Arial,sans-serif;color:#202020}
+.fpa-ny-text__title{margin-bottom:16px!important;font-size:26px;font-weight:600;line-height:33.8px;letter-spacing:.26px}
+.fpa-ny-text__sub{margin-bottom:26px!important;font-size:16.5px;font-weight:425;line-height:27.225px;letter-spacing:.1525px}
+.fpa-ny .fpa-ny-text{animation:fpaNyText .6s var(--ny-ease) .28s backwards}
+@keyframes fpaNyText{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* десктоп: фестоны по верху, нить по краю шторки, боке за формой */
+.fpa-nym__top{position:absolute;left:0;top:0;animation:fpaNyDrop .95s var(--ny-spring) .3s backwards}
+.fpa-nym__side{position:absolute;left:calc(100% - 20px);top:-4px;clip-path:inset(-12px -40px 100% -40px);animation:fpaNyGrow 1.2s var(--ny-ease) .5s forwards}
+.fpa-nym__bok{position:absolute;left:0;right:0;bottom:0;height:112px;overflow:hidden;border-radius:0 0 32px 0;opacity:0;filter:blur(3px);animation:fpaNyBokIn 1.4s ease .55s forwards}
+.fpa-nym__bok .fpa-nym__deco{position:absolute;left:0;top:0}
+.fpa-nym .ny-garland{transform-origin:50% -220px;animation:fpaNySway 4.2s ease-in-out infinite alternate}
+.fpa-nym .ny-strand{transform-origin:16px -4px;animation:fpaNySwing 5.2s ease-in-out 1.6s infinite alternate}
+.fpa-nym .ny-bokeh{animation:fpaNyDrift 9s ease-in-out infinite alternate}
+.fpa-nym__bok .ny-lamp,.fpa-nym__bok .ny-glow{animation-duration:3.2s!important}
+@keyframes fpaNyDrop{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:none}}
+@keyframes fpaNyGrow{to{clip-path:inset(-12px -40px -40px -40px)}}
+@keyframes fpaNyBokIn{to{opacity:.55}}
+@keyframes fpaNySway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+@keyframes fpaNySwing{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@keyframes fpaNyDrift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+
+/* наведение на кнопку — огни мигают быстрее; после отправки — вспыхивают все разом */
+.fpa-ny:has(.wpcf7-submit:hover) .fpa-nym .ny-lamp,.fpa-ny:has(.wpcf7-submit:hover) .fpa-nym .ny-glow,
+.fpa-ny:has(.wpcf7-submit:focus-visible) .fpa-nym .ny-lamp,.fpa-ny:has(.wpcf7-submit:focus-visible) .fpa-nym .ny-glow{animation-duration:.6s}
+.fpa-ny--flash .fpa-nym .ny-lamp{animation:fpaNyFlashL .32s ease-in-out 0s 4 alternate both!important}
+.fpa-ny--flash .fpa-nym .ny-glow{animation:fpaNyFlashG .32s ease-in-out 0s 4 alternate both!important}
+@keyframes fpaNyFlashL{from{opacity:.25}to{opacity:1}}
+@keyframes fpaNyFlashG{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.6)}}
+
+/* мобилка: фестоны под шапкой и нить в углу шапки */
+@media (max-width:782px){
+  .fpa-nym{z-index:3}
+  .fpa-nym__mob{position:absolute;left:0;top:72px;animation:fpaNyDrop .9s var(--ny-spring) .32s backwards}
+  .fpa-nym__corner{position:absolute;right:12px;top:-2px;clip-path:inset(-12px -30px 100% -30px);animation:fpaNyGrow 1s var(--ny-ease) .5s forwards}
+  .fpa-nym .ny-garland{transform-origin:50% -160px}
+  .fpa-nym__corner .ny-strand{transform-origin:15px -2px}
+  .fpa-ny .fpa-ny-text__title{display:none}
+  .fpa-ny-text__sub{font-size:15.5px;line-height:24.8px;letter-spacing:.155px;color:#242424!important}
+}
 
 @media (prefers-reduced-motion:reduce){
-  .fpa-mb__card,.fpa-mb__card *{animation:none!important;transition:opacity .2s,visibility 0s!important}
-  .fpa-mb__card .ny-trail{opacity:0}
+  .fpa-nym,.fpa-nym *,.fpa-ny .fpa-ny-text{animation:none!important}
+  .fpa-nym__side,.fpa-nym__corner{clip-path:none}
+  .fpa-nym__bok{opacity:.55}
 }
 </style>
 </head>
@@ -13530,7 +13489,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         seg.querySelectorAll('.fpa-seg__btn').forEach(function (b) { var on = b.dataset.seg === m; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
         var sub = scope.querySelector('.wpcf7-submit'), pb = scope.querySelector('.fpa-pick__btn[aria-checked="true"]');
         if (sub) {
-            var want = desk.matches ? DEFAULT_LABEL : (pb ? 'Прислать расчёт ' + pb.dataset.label : DEFAULT_LABEL);
+            var want = DEFAULT_LABEL;
             if (sub.value !== want) sub.value = want;
         }
     }
@@ -13716,7 +13675,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
 })();
 </script>
 <script data-src="fpa-fab-ny">
-/* Плавающий калькулятор (fab): синий вариант + 5 новогодних. Стрелки сверху переключают, клик по карточке открывает калькулятор сайта, крестик скрывает до конца сессии */
+/* Плавающий калькулятор (fab), новогодний: плашка с гирляндой. Клик по плашке открывает калькулятор сайта, крестик скрывает до конца сессии */
 (function () {
     'use strict';
     var host = document.querySelector('.calc-modal');
@@ -13725,458 +13684,259 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
 
     var IMG = 'data:image/webp;base64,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'; // «Калькулятор / исходное изображение» из макета, 2x
     var X = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12.27 12.27L9.07 9.07M12.27 12.27L15.47 15.47M12.27 12.27L15.47 9.07M12.27 12.27L9.07 15.47" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var CHEV_L = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M5.5 1L2.5 4L5.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var CHEV_R = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2.5 1L5.5 4L2.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-    /* ---------- новогодние украшения: SVG 250×108 в координатах карточки ---------- */
-    var GOLD = '#FFD25E', ICE = '#9AD8FF', MINT = '#7DF0C8', PINK = '#FF9EC4', WHITE = '#FFFFFF';
-    var seed = 7;
-    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var COLS = ['#FFD25E', '#9AD8FF', '#7DF0C8', '#FF9EC4', '#FFFFFF'];
     function f(n) { return Math.round(n * 100) / 100; }
-    // карточка 250×120: калькулятор опустился на 6 px, поэтому украшения сдвигаем на DY (гирлянда висит по верху и не сдвигается)
-    var DY = 6;
-    function svg(cls, body, dy) { dy = dy === undefined ? DY : dy; return '<svg class="fpa-fab__deco ' + cls + '" viewBox="0 0 250 120" aria-hidden="true">' + (dy ? '<g transform="translate(0 ' + dy + ')">' + body + '</g>' : body) + '</svg>'; }
-    function sparkle(x, y, s, c) { // четырёхлучевая искра
-        return '<path d="M' + f(x) + ' ' + f(y - 4 * s) + 'C' + f(x + .5 * s) + ' ' + f(y - s) + ' ' + f(x + s) + ' ' + f(y - .5 * s) + ' ' + f(x + 4 * s) + ' ' + f(y) +
-            'C' + f(x + s) + ' ' + f(y + .5 * s) + ' ' + f(x + .5 * s) + ' ' + f(y + s) + ' ' + f(x) + ' ' + f(y + 4 * s) +
-            'C' + f(x - .5 * s) + ' ' + f(y + s) + ' ' + f(x - s) + ' ' + f(y + .5 * s) + ' ' + f(x - 4 * s) + ' ' + f(y) +
-            'C' + f(x - s) + ' ' + f(y - .5 * s) + ' ' + f(x - .5 * s) + ' ' + f(y - s) + ' ' + f(x) + ' ' + f(y - 4 * s) + 'Z" fill="' + c + '"/>';
-    }
-    function crystal(x, y, s) { // снежинка-кристалл: 6 лучей с веточками
-        var d = '';
-        for (var k = 0; k < 6; k++) {
-            var a = k * Math.PI / 3, ca = Math.cos(a), sa = Math.sin(a);
-            d += 'M' + f(x) + ' ' + f(y) + 'L' + f(x + ca * s) + ' ' + f(y + sa * s);
-            var bx = x + ca * s * .55, by = y + sa * s * .55, b = s * .32;
-            d += 'M' + f(bx) + ' ' + f(by) + 'L' + f(bx + Math.cos(a + .7) * b) + ' ' + f(by + Math.sin(a + .7) * b);
-            d += 'M' + f(bx) + ' ' + f(by) + 'L' + f(bx + Math.cos(a - .7) * b) + ' ' + f(by + Math.sin(a - .7) * b);
-        }
-        return '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>';
-    }
-    // падающая частица: стоит в (x,y) в покое, анимация проводит её сверху вниз через эту точку
-    function faller(x, y, dur, drift, inner, cls) {
-        var del = -((y + 8) / 124) * dur;
-        return '<g class="ny-fall' + (cls ? ' ' + cls : '') + '" style="--a:' + f(-y - 8) + 'px;--b:' + f(116 - y) + 'px;--x:' + f(drift) + 'px;--d:' + f(dur) + 's;--del:' + f(del) + 's">' + inner + '</g>';
-    }
 
-    // 1. Снегопад: падающий снег, сугроб, в котором стоит калькулятор, снежная шапка на калькуляторе
-    function nySnow() {
-        seed = 11;
-        var back = '';
-        for (var i = 0; i < 22; i++) {
-            var x = 4 + rnd() * 242, y = 2 + rnd() * 102, r = .8 + rnd() * 1.1, o = .4 + rnd() * .55;
-            back += faller(x, y, 5 + rnd() * 4, -6 + rnd() * 14, '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#fff" fill-opacity="' + f(o) + '"/>');
-        }
-        [[110, 15, 4.2, 7], [232, 56, 3.6, 9], [84, 97, 3.2, 8]].forEach(function (c) {
-            back += faller(c[0], c[1], c[3], 4, '<g class="ny-spin">' + crystal(c[0], c[1], c[2]) + '</g>');
-        });
-        var front =
-            '<g class="ny-drift">' +
-            '<path d="M92 108C104 98 120 94 136 94C150 94 158 89 174 88C190 87 198 93 212 92C228 91 238 85 252 86V130Z" fill="#DCE8FF"/>' +
-            '<path d="M86 108C100 101 118 98 134 98C150 98 160 93 176 92C192 91 202 97 216 96C230 95 240 90 252 91V130Z" fill="#fff"/>' +
-            '<path d="M-2 108C10 101 28 99 44 102C56 104 66 104 76 108V130H-2Z" fill="#fff" fill-opacity=".92"/>' +
-            '</g>' +
-            '<g class="ny-cap"><path d="M140 22.5C139 16.5 144 14 150 15C155 11.5 163 13 168 13.5C175 11 185 12.5 190 13.5C196 12 203 14.5 204 19.5C205 23 203 26 200.5 25C198 23.5 195.5 24.5 194 27C192 29.5 188.5 28.5 188 25.5C184 24 179 25 175 25.5C170 24.5 165 26.5 161 25.5C157 24.5 152 26.5 148 25C145 26.5 141 26 140 22.5Z" fill="#fff"/>' +
-            '<path d="M148 25C152 26.5 157 24.5 161 25.5C165 26.5 170 24.5 175 25.5C179 25 184 24 188 25.5C188.5 28.5 192 29.5 194 27C192 28 190 26.5 189.5 26.8C185 25.8 180 26.5 175 27C170 26 165 28 161 27C157 26.2 152 28 148 25Z" fill="#DCE8FF"/></g>';
-        return svg('fpa-fab__deco--back', back) + '__IMG_SLOT__' + svg('fpa-fab__deco--front', front);
-    }
-
-    // 2. Гирлянда: провод с лампочками по верху, лампы бегут волной, при наведении — быстрее
+    /* Гирлянда по верхнему краю карточки 250×120: провод с лампочками, лампы бегут волной, при наведении — быстрее */
     var WIRE = 'M-4 3C14 12 36 13 56 7C76 1 96 1 116 8C136 15 156 15 176 8C192 3 206 2 222 6C234 9 244 10 254 6';
-    function nyGarland() {
-        var cols = [GOLD, ICE, MINT, PINK, WHITE], body = '<g class="ny-garland"><path class="ny-wire" d="' + WIRE + '" fill="none" stroke="#0C2378" stroke-width="1.3" stroke-linecap="round"/>';
-        var defs = '<defs>' + cols.map(function (c, i) {
-            return '<radialGradient id="nyGlow' + i + '"><stop offset="0" stop-color="' + c + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>';
-        }).join('') + '</defs>';
-        // точки на проводе посчитаны по пути WIRE; под крестиком (x 212–246) лампочек нет
-        var pts = [[8, 7.7], [26, 10.7], [46, 9.4], [66, 4.5], [86, 2.6], [106, 5.1], [126, 10.9], [146, 13.2], [166, 10.9], [186, 5.4], [204, 3.5]];
-        pts.forEach(function (p, i) {
+    // точки на проводе посчитаны по пути WIRE; под крестиком (x 212–246) лампочек нет
+    var PTS = [[8, 7.7], [26, 10.7], [46, 9.4], [66, 4.5], [86, 2.6], [106, 5.1], [126, 10.9], [146, 13.2], [166, 10.9], [186, 5.4], [204, 3.5]];
+    var garland = '<svg class="fpa-fab__deco" viewBox="0 0 250 120" aria-hidden="true"><defs>' +
+        COLS.map(function (c, i) { return '<radialGradient id="fpaFabGlow' + i + '"><stop offset="0" stop-color="' + c + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>'; }).join('') +
+        '</defs><g class="ny-garland"><path d="' + WIRE + '" fill="none" stroke="#0C2378" stroke-width="1.3" stroke-linecap="round"/>' +
+        PTS.map(function (p, i) {
             var c = i % 5, x = p[0], y = p[1] + .6, rot = (i % 2 ? 9 : -9);
-            body += '<g class="ny-bulb" style="--i:' + i + '" transform="rotate(' + rot + ' ' + x + ' ' + y + ')">' +
-                '<circle class="ny-glow" cx="' + x + '" cy="' + f(y + 6) + '" r="7" fill="url(#nyGlow' + c + ')"/>' +
+            return '<g class="ny-bulb" style="--i:' + i + '" transform="rotate(' + rot + ' ' + x + ' ' + y + ')">' +
+                '<circle class="ny-glow" cx="' + x + '" cy="' + f(y + 6) + '" r="7" fill="url(#fpaFabGlow' + c + ')"/>' +
                 '<rect x="' + f(x - 1.6) + '" y="' + f(y - .4) + '" width="3.2" height="2.6" rx=".8" fill="#0C2378"/>' +
-                '<ellipse class="ny-lamp" cx="' + x + '" cy="' + f(y + 5.6) + '" rx="2.6" ry="3.6" fill="' + cols[c] + '"/>' +
+                '<ellipse class="ny-lamp" cx="' + x + '" cy="' + f(y + 5.6) + '" rx="2.6" ry="3.6" fill="' + COLS[c] + '"/>' +
                 '<ellipse cx="' + f(x - .8) + '" cy="' + f(y + 4.4) + '" rx=".7" ry="1.1" fill="#fff" fill-opacity=".8"/></g>';
-        });
-        body += '</g>';
-        return svg('fpa-fab__deco--back', defs + body, 0) + '__IMG_SLOT__';
-    }
-
-    // 3. Шапка Деда Мороза: падает на калькулятор, помпон качается, при наведении шапка приподнимается
-    function nyHat() {
-        var back = '<g class="ny-twinkle" style="--i:0">' + sparkle(112, 12, .9, GOLD) + '</g>' +
-            '<g class="ny-twinkle" style="--i:1">' + sparkle(232, 92, .75, WHITE) + '</g>' +
-            '<g class="ny-twinkle" style="--i:2">' + sparkle(100, 94, .6, ICE) + '</g>' +
-            '<g class="ny-twinkle" style="--i:3">' + sparkle(226, 46, .5, GOLD) + '</g>';
-        var hat = '<g class="ny-hat"><g class="ny-hat-in">' +
-            '<g class="ny-tail"><path d="M171 2C158 0 144 4 136 12.5C147 9 157 9.5 165 12Z" fill="#C7343A"/>' +
-            '<circle cx="134.5" cy="13.5" r="5.6" fill="#fff"/><circle cx="133" cy="12" r="2" fill="#fff" fill-opacity=".9"/>' +
-            '<path d="M129.8 15.8C131.5 18.6 136.4 19.4 139.4 16.8C137 17.6 132.6 17.6 129.8 15.8Z" fill="#DCE8FF"/></g>' +
-            '<path d="M146 21C151 10 159 3 170 2C182 1 194 8 203 17Z" fill="#E5484D"/>' +
-            '<path d="M170 2C182 1 194 8 203 17L196 18C190 10 181 4 170 2Z" fill="#C7343A" fill-opacity=".7"/>' +
-            '<rect x="141" y="15.5" width="66" height="9.5" rx="4.75" transform="rotate(-5 174 20)" fill="#fff"/>' +
-            '<path d="M141.6 22.8C152 25.8 190 23 206.4 18.4C206 20.6 204.2 22.2 202 22.6C184 25.6 156 27.6 145.6 26.4C143.6 26 142.2 24.6 141.6 22.8Z" fill="#DCE8FF"/>' +
-            '</g></g>';
-        return svg('fpa-fab__deco--back', back) + '__IMG_SLOT__' + svg('fpa-fab__deco--front', hat);
-    }
-
-    // 4. Ельник: ёлки вырастают из-под калькулятора, звезда загорается, огоньки мигают
-    function tree(cx, base, h, w, fill, i, extra) {
-        var d = '';
-        for (var k = 0; k < 3; k++) {
-            var top = base - h + k * h * .27, bot = top + h * .44, hw = w / 2 * (.5 + .25 * k);
-            d += 'M' + f(cx) + ' ' + f(top) + 'C' + f(cx + hw * .35) + ' ' + f(top + (bot - top) * .45) + ' ' + f(cx + hw * .7) + ' ' + f(bot - 3) + ' ' + f(cx + hw) + ' ' + f(bot) +
-                'C' + f(cx + hw * .4) + ' ' + f(bot - 2.2) + ' ' + f(cx - hw * .4) + ' ' + f(bot - 2.2) + ' ' + f(cx - hw) + ' ' + f(bot) +
-                'C' + f(cx - hw * .7) + ' ' + f(bot - 3) + ' ' + f(cx - hw * .35) + ' ' + f(top + (bot - top) * .45) + ' ' + f(cx) + ' ' + f(top) + 'Z';
-        }
-        var sn = '';
-        if (extra) for (var q = 0; q < 3; q++) { // снег по нижней кромке каждого яруса
-            var tp = base - h + q * h * .27, bt = tp + h * .44, w2 = w / 2 * (.5 + .25 * q);
-            sn += 'M' + f(cx - w2) + ' ' + f(bt) + 'C' + f(cx - w2 * .4) + ' ' + f(bt - 2.2) + ' ' + f(cx + w2 * .4) + ' ' + f(bt - 2.2) + ' ' + f(cx + w2) + ' ' + f(bt) +
-                'C' + f(cx + w2 * .55) + ' ' + f(bt - 3.6) + ' ' + f(cx - w2 * .55) + ' ' + f(bt - 4.4) + ' ' + f(cx - w2) + ' ' + f(bt) + 'Z';
-        }
-        return '<g class="ny-tree" style="--i:' + i + '"><path d="' + d + '" fill="' + fill + '"/>' + (sn ? '<path d="' + sn + '" fill="#fff" fill-opacity=".9"/>' : '') + (extra || '') + '</g>';
-    }
-    function nyForest() {
-        var lights = [[218, 66, GOLD, 0], [233, 74, ICE, 1], [212, 88, MINT, 2], [226, 92, GOLD, 3], [240, 97, PINK, 4], [223, 54, WHITE, 5]]
-            .map(function (l) { return '<circle class="ny-light" style="--i:' + l[3] + '" cx="' + l[0] + '" cy="' + l[1] + '" r="1.6" fill="' + l[2] + '"/>'; }).join('');
-        var back = tree(248, 114, 54, 36, '#102C93', 0) + tree(196, 114, 48, 34, '#102C93', 1) +
-            '<g class="ny-twinkle" style="--i:1">' + sparkle(112, 14, .8, WHITE) + '</g>' +
-            '<g class="ny-twinkle" style="--i:3">' + sparkle(118, 96, .55, GOLD) + '</g>';
-        var front = tree(226, 112, 68, 48, '#0D2681', 2, lights) +
-            '<g class="ny-star"><g class="ny-star-in">' +
-            '<circle cx="226" cy="40.6" r="10" fill="url(#nyStar)"/>' +
-            '<path d="M226 33.5L228 38.2L233 38.6L229.2 41.9L230.4 46.8L226 44.2L221.6 46.8L222.8 41.9L219 38.6L224 38.2Z" fill="' + GOLD + '"/></g></g>' +
-            '<defs><radialGradient id="nyStar"><stop offset="0" stop-color="' + GOLD + '" stop-opacity=".6"/><stop offset="1" stop-color="' + GOLD + '" stop-opacity="0"/></radialGradient></defs>';
-        return svg('fpa-fab__deco--back', back) + '__IMG_SLOT__' + svg('fpa-fab__deco--front', front);
-    }
-
-    // 5. Салют: ракета взлетает, раскрывается салют, серпантин и конфетти кружатся
-    function burst(cx, cy, r, c, i) {
-        var d = '', n = 12;
-        for (var k = 0; k < n; k++) {
-            var a = k * 2 * Math.PI / n, r0 = r * .38, r1 = r * (k % 2 ? .78 : 1);
-            d += 'M' + f(cx + Math.cos(a) * r0) + ' ' + f(cy + Math.sin(a) * r0) + 'L' + f(cx + Math.cos(a) * r1) + ' ' + f(cy + Math.sin(a) * r1);
-        }
-        return '<line class="ny-trail" style="--i:' + i + ';--len:' + f(112 - cy) + '" x1="' + cx + '" y1="110" x2="' + cx + '" y2="' + f(cy + r * .3) + '" stroke="' + c + '" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 ' + f(112 - cy) + '"/>' +
-            '<g class="ny-burst" style="--i:' + i + ';transform-origin:' + cx + 'px ' + cy + 'px"><path d="' + d + '" stroke="' + c + '" stroke-width="1.7" stroke-linecap="round"/>' +
-            '<circle cx="' + cx + '" cy="' + cy + '" r="1.6" fill="' + c + '"/></g>';
-    }
-    function nySalute() {
-        seed = 5;
-        var back = burst(110, 13, 11, GOLD, 0) + burst(229, 66, 15, ICE, 1) + burst(100, 96, 9, PINK, 2);
-        back += '<path d="M24 9C28 5 32 13 36 9S44 5 47 10" fill="none" stroke="' + MINT + '" stroke-width="1.5" stroke-linecap="round"/>' +
-            '<path d="M196 100C199 95 205 99 206 94S212 90 215 93" fill="none" stroke="' + GOLD + '" stroke-width="1.5" stroke-linecap="round"/>';
-        var cols = [GOLD, ICE, MINT, PINK, WHITE];
-        [[40, 98], [70, 6], [128, 100], [150, 6], [244, 34], [210, 30], [6, 60], [84, 52]].forEach(function (p, i) {
-            var c = cols[i % 5], w = 2.4 + rnd() * 1.4, h = 1.3 + rnd() * .8, rot = Math.round(rnd() * 180);
-            back += faller(p[0], p[1], 6 + rnd() * 3, -4 + rnd() * 8,
-                '<g class="ny-flip"><rect x="' + f(p[0] - w / 2) + '" y="' + f(p[1] - h / 2) + '" width="' + f(w) + '" height="' + f(h) + '" rx=".4" fill="' + c + '" transform="rotate(' + rot + ' ' + p[0] + ' ' + p[1] + ')"/></g>');
-        });
-        return svg('fpa-fab__deco--back', back) + '__IMG_SLOT__';
-    }
-
-    var VARIANTS = [
-        { key: 'blue', name: 'Кобальт и акцент', deco: '__IMG_SLOT__' },
-        { key: 'ny1', name: 'Снегопад', deco: nySnow() },
-        { key: 'ny2', name: 'Гирлянда', deco: nyGarland() },
-        { key: 'ny3', name: 'Шапка Деда Мороза', deco: nyHat() },
-        { key: 'ny4', name: 'Ельник со звездой', deco: nyForest() },
-        { key: 'ny5', name: 'Салют', deco: nySalute() }
-    ];
-    var N = VARIANTS.length;
-
-    function store(get, k, v) { try { return get ? window.localStorage.getItem(k) : window.localStorage.setItem(k, v); } catch (e) { return null; } }
-    function sess(get, k, v) { try { return get ? window.sessionStorage.getItem(k) : window.sessionStorage.setItem(k, v); } catch (e) { return null; } }
-
-    var cur = parseInt(store(true, 'fpaFabVariantNY2'), 10);
-    if (!(cur >= 0 && cur < N)) cur = 2; // по умолчанию — выбранная «Гирлянда»
+        }).join('') + '</g></svg>';
 
     var fab = document.createElement('div');
     fab.className = 'fpa-fab';
-    var html = '<div class="fpa-fab__nav" role="group" aria-label="Вариант плашки калькулятора">' +
-        '<button type="button" class="fpa-fab__arrow" data-dir="-1" aria-label="Предыдущий вариант">' + CHEV_L + '</button>' +
-        '<span class="fpa-fab__dots" aria-hidden="true">' + VARIANTS.map(function () { return '<i class="fpa-fab__dot"></i>'; }).join('') + '</span>' +
-        '<button type="button" class="fpa-fab__arrow" data-dir="1" aria-label="Следующий вариант">' + CHEV_R + '</button></div>' +
-        '<div class="fpa-fab__stage">';
-    var IMG_TAG = '<img class="fpa-fab__img" src="' + IMG + '" width="78" height="88" alt="" decoding="async">';
-    VARIANTS.forEach(function (v) {
-        // id градиентов делаем уникальными на карточку
-        var deco = v.deco.replace(/nyGlow(\d)/g, 'nyGlow$1-' + v.key).replace(/nyStar/g, 'nyStar-' + v.key);
-        var parts = deco.split('__IMG_SLOT__');
-        html += '<div class="fpa-fab__card fpa-fab__card--' + v.key + '" role="button" tabindex="-1" aria-label="Выиграй бесплатное банкротство" data-name="' + v.name + '">' +
-            '<i class="fpa-fab__accent" aria-hidden="true"></i>' + parts[0] +
-            '<p class="fpa-fab__title">Выиграй<br>бесплатное<br>банкротство¹</p>' +
-            IMG_TAG + (parts[1] || '') +
-            '<button type="button" class="fpa-fab__close" aria-label="Скрыть калькулятор">' + X + '</button></div>';
-    });
-    html += '</div>';
-    fab.innerHTML = html;
+    fab.innerHTML = '<div class="fpa-fab__card is-on" role="button" tabindex="0" aria-label="Выиграй бесплатное банкротство">' +
+        '<i class="fpa-fab__accent" aria-hidden="true"></i>' + garland +
+        '<p class="fpa-fab__title">Выиграй<br>бесплатное<br>банкротство¹</p>' +
+        '<img class="fpa-fab__img" src="' + IMG + '" width="78" height="88" alt="" decoding="async">' +
+        '<button type="button" class="fpa-fab__close" aria-label="Скрыть калькулятор">' + X + '</button></div>';
     desk.appendChild(fab);
 
-    var cards = fab.querySelectorAll('.fpa-fab__card');
-    var dots = fab.querySelectorAll('.fpa-fab__dot');
-
-    function show(next, dir) {
-        if (next === cur && cards[cur].classList.contains('is-on')) return;
-        var prev = cards[cur], el = cards[next];
-        if (prev && prev !== el) {
-            prev.style.setProperty('--to', (dir > 0 ? -22 : 22) + 'px');
-            prev.classList.remove('is-on'); prev.classList.add('is-out'); prev.tabIndex = -1;
-            setTimeout(function () { prev.classList.remove('is-out'); }, 560);
-        }
-        el.classList.remove('is-out');
-        el.style.setProperty('--from', (dir < 0 ? -28 : 28) + 'px');
-        void el.offsetWidth; // старт анимации из стартовой точки
-        el.classList.add('is-on'); el.tabIndex = 0;
-        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === next); });
-        cur = next;
-        store(false, 'fpaFabVariantNY2', String(next));
-    }
-    show(cur, 1);
+    // новогодняя модалка розыгрыша (modal.src.js); если её нет — старый обработчик калькулятора
+    function open() { if (window.fpaNyOpen) window.fpaNyOpen(); else if (window.jQuery) window.jQuery('.calc-modal .box').trigger('click'); }
+    function sess(get, k, v) { try { return get ? window.sessionStorage.getItem(k) : window.sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
     fab.addEventListener('click', function (e) {
-        var arrow = e.target.closest('.fpa-fab__arrow');
-        if (arrow) { e.stopPropagation(); var d = +arrow.dataset.dir; show((cur + d + N) % N, d); return; }
         if (e.target.closest('.fpa-fab__close')) {
             e.stopPropagation(); host.classList.add('fpa-fab-closed'); sess(false, 'fpaFabClosed', '1'); return;
         }
-        if (e.target.closest('.fpa-fab__card')) {
-            if (window.jQuery) window.jQuery('.calc-modal .box').trigger('click'); // тот же обработчик, что у старого fab
-        }
+        if (e.target.closest('.fpa-fab__card')) open();
     });
     fab.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { var d = e.key === 'ArrowLeft' ? -1 : 1; e.preventDefault(); show((cur + d + N) % N, d); }
-        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('fpa-fab__card')) { e.preventDefault(); if (window.jQuery) window.jQuery('.calc-modal .box').trigger('click'); }
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('fpa-fab__card')) { e.preventDefault(); open(); }
     });
     if (sess(true, 'fpaFabClosed') === '1') host.classList.add('fpa-fab-closed');
 })();
 
-/* Мобильная плашка калькулятора в нижнем меню: синий вариант по макету «menu» + 5 новогодних.
-   Стрелки над меню и свайп по плашке переключают, нажатие открывает калькулятор (обработчик сайта на .mobile-cnt) */
+/* Мобильная плашка калькулятора в нижнем меню, новогодняя: макет «menu» + гирлянда по верхнему краю.
+   Нажатие открывает калькулятор (обработчик сайта на .mobile-cnt) */
 (function () {
     'use strict';
     var cnt = document.querySelector('.mobile-bottom-menu .mobile .mobile-cnt');
-    var menu = document.querySelector('.mobile-bottom-menu');
     if (!cnt || cnt.querySelector('.fpa-mb')) return;
 
     var IMG = 'data:image/webp;base64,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';
-    var CHEV_L = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M5.5 1L2.5 4L5.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var CHEV_R = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2.5 1L5.5 4L2.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var GOLD = '#FFD25E', ICE = '#9AD8FF', MINT = '#7DF0C8', PINK = '#FF9EC4', WHITE = '#FFFFFF';
-    var seed = 3;
-    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var COLS = ['#FFD25E', '#9AD8FF', '#7DF0C8', '#FF9EC4', '#FFFFFF'];
     function f(n) { return Math.round(n * 100) / 100; }
-    // три слоя: W — во всю ширину от левого края (420×50), L — у калькулятора поверх него (80×50), R — у правого края (110×50)
-    function layer(kind, body) {
-        var w = { W: 420, L: 80, R: 110 }[kind];
-        return '<svg class="fpa-mb__deco fpa-mb__deco--' + kind + '" viewBox="0 0 ' + w + ' 50" width="' + w + '" height="50" aria-hidden="true">' + body + '</svg>';
-    }
-    function sparkle(x, y, s, c) {
-        return '<path d="M' + f(x) + ' ' + f(y - 4 * s) + 'C' + f(x + .5 * s) + ' ' + f(y - s) + ' ' + f(x + s) + ' ' + f(y - .5 * s) + ' ' + f(x + 4 * s) + ' ' + f(y) +
-            'C' + f(x + s) + ' ' + f(y + .5 * s) + ' ' + f(x + .5 * s) + ' ' + f(y + s) + ' ' + f(x) + ' ' + f(y + 4 * s) +
-            'C' + f(x - .5 * s) + ' ' + f(y + s) + ' ' + f(x - s) + ' ' + f(y + .5 * s) + ' ' + f(x - 4 * s) + ' ' + f(y) +
-            'C' + f(x - s) + ' ' + f(y - .5 * s) + ' ' + f(x - .5 * s) + ' ' + f(y - s) + ' ' + f(x) + ' ' + f(y - 4 * s) + 'Z" fill="' + c + '"/>';
-    }
-    function crystal(x, y, s) {
-        var d = '';
-        for (var k = 0; k < 6; k++) {
-            var a = k * Math.PI / 3, ca = Math.cos(a), sa = Math.sin(a);
-            d += 'M' + f(x) + ' ' + f(y) + 'L' + f(x + ca * s) + ' ' + f(y + sa * s);
-            var bx = x + ca * s * .55, by = y + sa * s * .55, b = s * .32;
-            d += 'M' + f(bx) + ' ' + f(by) + 'L' + f(bx + Math.cos(a + .7) * b) + ' ' + f(by + Math.sin(a + .7) * b);
-            d += 'M' + f(bx) + ' ' + f(by) + 'L' + f(bx + Math.cos(a - .7) * b) + ' ' + f(by + Math.sin(a - .7) * b);
-        }
-        return '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round"/>';
-    }
-    function faller(x, y, dur, drift, inner) { // в покое частица стоит в (x,y), анимация ведёт её сверху вниз через эту точку
-        var del = -((y + 6) / 62) * dur;
-        return '<g class="ny-fall" style="--a:' + f(-y - 6) + 'px;--b:' + f(56 - y) + 'px;--x:' + f(drift) + 'px;--d:' + f(dur) + 's;--del:' + f(del) + 's">' + inner + '</g>';
-    }
-    // перевод координат десктопной карточки в мобильную: калькулятор 77.5 → 49.23 px (как в макете), слой L стоит с left 3.52 px
-    var K = 49.23 / 77.5;
-    function fromDesk(dy) { return 'translate(' + f(8.58 - 130 * K) + ' ' + f(5.98 + dy - 10 * K) + ') scale(' + f(K * 10000) / 10000 + ')'; }
 
-    // 1 · Снегопад
-    function mSnow() {
-        seed = 21;
-        var w = '';
-        for (var i = 0; i < 30; i++) {
-            var x = 66 + rnd() * 350, y = 1 + rnd() * 48, r = .6 + rnd() * .9, o = .4 + rnd() * .55;
-            if (y > 13 && y < 37 && x < 312) y = y < 25 ? y - 12 : y + 12; // не сыпать снег на сам текст
-            w += faller(x, y, 4 + rnd() * 3, -5 + rnd() * 10, '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(r) + '" fill="#fff" fill-opacity="' + f(o) + '"/>');
-        }
-        [[132, 6, 2.8, 6], [226, 43, 2.6, 7], [292, 7, 2.4, 6.5]].forEach(function (c) {
-            w += faller(c[0], c[1], c[3], 3, '<g class="ny-spin">' + crystal(c[0], c[1], c[2]) + '</g>');
-        });
-        var l = '<g class="ny-drift"><path d="M-8 50C4 45 22 43.5 38 44.5C52 45.5 62 44 72 47C76 48 79 49 80 50Z" fill="#DCE8FF"/>' +
-            '<path d="M-8 50C4 47 22 46 38 47C52 48 64 47 80 50Z" fill="#fff"/></g>' +
-            '<g class="ny-cap"><g transform="' + fromDesk(0) + '">' +
-            '<path d="M140 22.5C139 16.5 144 14 150 15C155 11.5 163 13 168 13.5C175 11 185 12.5 190 13.5C196 12 203 14.5 204 19.5C205 23 203 26 200.5 25C198 23.5 195.5 24.5 194 27C192 29.5 188.5 28.5 188 25.5C184 24 179 25 175 25.5C170 24.5 165 26.5 161 25.5C157 24.5 152 26.5 148 25C145 26.5 141 26 140 22.5Z" fill="#fff"/>' +
-            '<path d="M148 25C152 26.5 157 24.5 161 25.5C165 26.5 170 24.5 175 25.5C179 25 184 24 188 25.5C188.5 28.5 192 29.5 194 27C192 28 190 26.5 189.5 26.8C185 25.8 180 26.5 175 27C170 26 165 28 161 27C157 26.2 152 28 148 25Z" fill="#DCE8FF"/></g></g>';
-        var r = '<g class="ny-drift"><path d="M0 50C14 45 30 42.5 48 43.5C66 44.5 80 40 96 40.5C104 40.8 108 42 112 43V50Z" fill="#DCE8FF"/>' +
-            '<path d="M-2 50C14 47 30 45.5 48 46.5C66 47.5 80 43.5 96 44C104 44.3 108 45 112 46V50Z" fill="#fff"/></g>';
-        return { W: w, L: l, R: r };
-    }
-
-    // 2 · Гирлянда: провод волной по верхнему краю, лампы бегут волной
+    // провод волной по верхнему краю плашки, 20 лампочек через 21 px; слой шире плашки, лишнее обрезается
     function wireY(x) { return 3.2 + 2.4 * Math.sin((x + 6) / 40 * 2 * Math.PI); }
-    function mGarland() {
-        var cols = [GOLD, ICE, MINT, PINK, WHITE], d = 'M-4 ' + f(wireY(-4));
-        for (var x = 0; x <= 424; x += 4) d += 'L' + x + ' ' + f(wireY(x));
-        var w = '<defs>' + cols.map(function (c, i) {
-            return '<radialGradient id="nyMbGlow' + i + '"><stop offset="0" stop-color="' + c + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>';
-        }).join('') + '</defs><g class="ny-garland"><path d="' + d + '" fill="none" stroke="#0C2378" stroke-width="1.1" stroke-linecap="round"/>';
-        for (var k = 0; k < 20; k++) {
-            var bx = 4 + k * 21, by = wireY(bx) + .4, rot = k % 2 ? 9 : -9, c = k % 5;
-            w += '<g class="ny-bulb" style="--i:' + k + '" transform="rotate(' + rot + ' ' + bx + ' ' + f(by) + ')">' +
-                '<circle class="ny-glow" cx="' + bx + '" cy="' + f(by + 4.8) + '" r="5.5" fill="url(#nyMbGlow' + c + ')"/>' +
-                '<rect x="' + f(bx - 1.3) + '" y="' + f(by - .3) + '" width="2.6" height="2.1" rx=".6" fill="#0C2378"/>' +
-                '<ellipse class="ny-lamp" cx="' + bx + '" cy="' + f(by + 4.5) + '" rx="2.1" ry="2.9" fill="' + cols[c] + '"/>' +
-                '<ellipse cx="' + f(bx - .6) + '" cy="' + f(by + 3.6) + '" rx=".55" ry=".9" fill="#fff" fill-opacity=".8"/></g>';
-        }
-        return { W: w + '</g>' };
+    var d = 'M-4 ' + f(wireY(-4));
+    for (var x = 0; x <= 424; x += 4) d += 'L' + x + ' ' + f(wireY(x));
+    var g = '<defs>' + COLS.map(function (c, i) {
+        return '<radialGradient id="fpaMbGlow' + i + '"><stop offset="0" stop-color="' + c + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>';
+    }).join('') + '</defs><g class="ny-garland"><path d="' + d + '" fill="none" stroke="#0C2378" stroke-width="1.1" stroke-linecap="round"/>';
+    for (var k = 0; k < 20; k++) {
+        var bx = 4 + k * 21, by = wireY(bx) + .4, rot = k % 2 ? 9 : -9, c = k % 5;
+        g += '<g class="ny-bulb" style="--i:' + k + '" transform="rotate(' + rot + ' ' + bx + ' ' + f(by) + ')">' +
+            '<circle class="ny-glow" cx="' + bx + '" cy="' + f(by + 4.8) + '" r="5.5" fill="url(#fpaMbGlow' + c + ')"/>' +
+            '<rect x="' + f(bx - 1.3) + '" y="' + f(by - .3) + '" width="2.6" height="2.1" rx=".6" fill="#0C2378"/>' +
+            '<ellipse class="ny-lamp" cx="' + bx + '" cy="' + f(by + 4.5) + '" rx="2.1" ry="2.9" fill="' + COLS[c] + '"/>' +
+            '<ellipse cx="' + f(bx - .6) + '" cy="' + f(by + 3.6) + '" rx=".55" ry=".9" fill="#fff" fill-opacity=".8"/></g>';
     }
+    g += '</g>';
 
-    // 3 · Шапка Деда Мороза на калькуляторе (та же шапка, что на десктопе, в масштабе макета)
-    function mHat() {
-        var l = '<g class="ny-hat"><g class="ny-hat-in"><g transform="' + fromDesk(3) + '">' +
-            '<g class="ny-tail"><path d="M171 2C158 0 144 4 136 12.5C147 9 157 9.5 165 12Z" fill="#C7343A"/>' +
-            '<circle cx="134.5" cy="13.5" r="5.6" fill="#fff"/><circle cx="133" cy="12" r="2" fill="#fff" fill-opacity=".9"/>' +
-            '<path d="M129.8 15.8C131.5 18.6 136.4 19.4 139.4 16.8C137 17.6 132.6 17.6 129.8 15.8Z" fill="#DCE8FF"/></g>' +
-            '<path d="M146 21C151 10 159 3 170 2C182 1 194 8 203 17Z" fill="#E5484D"/>' +
-            '<path d="M170 2C182 1 194 8 203 17L196 18C190 10 181 4 170 2Z" fill="#C7343A" fill-opacity=".7"/>' +
-            '<rect x="141" y="15.5" width="66" height="9.5" rx="4.75" transform="rotate(-5 174 20)" fill="#fff"/>' +
-            '<path d="M141.6 22.8C152 25.8 190 23 206.4 18.4C206 20.6 204.2 22.2 202 22.6C184 25.6 156 27.6 145.6 26.4C143.6 26 142.2 24.6 141.6 22.8Z" fill="#DCE8FF"/>' +
-            '</g></g></g>';
-        var w = '<g class="ny-twinkle" style="--i:0">' + sparkle(140, 8, .7, GOLD) + '</g>' +
-            '<g class="ny-twinkle" style="--i:2">' + sparkle(236, 42, .55, ICE) + '</g>';
-        var r = '<g class="ny-twinkle" style="--i:1">' + sparkle(96, 10, .6, WHITE) + '</g>' +
-            '<g class="ny-twinkle" style="--i:3">' + sparkle(70, 42, .5, GOLD) + '</g>';
-        return { W: w, L: l, R: r };
-    }
-
-    // 4 · Ельник у правого края
-    function tree(cx, base, h, w, fill, i, lights) {
-        var d = '', sn = '';
-        for (var k = 0; k < 3; k++) {
-            var top = base - h + k * h * .27, bot = top + h * .44, hw = w / 2 * (.5 + .25 * k);
-            d += 'M' + f(cx) + ' ' + f(top) + 'C' + f(cx + hw * .35) + ' ' + f(top + (bot - top) * .45) + ' ' + f(cx + hw * .7) + ' ' + f(bot - 2) + ' ' + f(cx + hw) + ' ' + f(bot) +
-                'C' + f(cx + hw * .4) + ' ' + f(bot - 1.6) + ' ' + f(cx - hw * .4) + ' ' + f(bot - 1.6) + ' ' + f(cx - hw) + ' ' + f(bot) +
-                'C' + f(cx - hw * .7) + ' ' + f(bot - 2) + ' ' + f(cx - hw * .35) + ' ' + f(top + (bot - top) * .45) + ' ' + f(cx) + ' ' + f(top) + 'Z';
-            if (lights) sn += 'M' + f(cx - hw) + ' ' + f(bot) + 'C' + f(cx - hw * .4) + ' ' + f(bot - 1.6) + ' ' + f(cx + hw * .4) + ' ' + f(bot - 1.6) + ' ' + f(cx + hw) + ' ' + f(bot) +
-                'C' + f(cx + hw * .55) + ' ' + f(bot - 2.7) + ' ' + f(cx - hw * .55) + ' ' + f(bot - 3.2) + ' ' + f(cx - hw) + ' ' + f(bot) + 'Z';
-        }
-        return '<g class="ny-tree" style="--i:' + i + '"><path d="' + d + '" fill="' + fill + '"/>' + (sn ? '<path d="' + sn + '" fill="#fff" fill-opacity=".9"/>' : '') + (lights || '') + '</g>';
-    }
-    function mForest() {
-        var lights = [[84, 24, GOLD, 0], [94, 30, ICE, 1], [80, 38, MINT, 2], [90, 44, GOLD, 3], [99, 46, PINK, 4]]
-            .map(function (l) { return '<circle class="ny-light" style="--i:' + l[3] + '" cx="' + l[0] + '" cy="' + l[1] + '" r="1.2" fill="' + l[2] + '"/>'; }).join('');
-        var r = tree(106, 53, 34, 24, '#102C93', 0) + tree(62, 53, 26, 20, '#102C93', 1) + tree(88, 51, 42, 32, '#0D2681', 2, lights) +
-            '<defs><radialGradient id="nyMbStar"><stop offset="0" stop-color="' + GOLD + '" stop-opacity=".6"/><stop offset="1" stop-color="' + GOLD + '" stop-opacity="0"/></radialGradient></defs>' +
-            '<g class="ny-star"><g class="ny-star-in"><circle cx="88" cy="8.6" r="7" fill="url(#nyMbStar)"/>' +
-            '<path d="M88 4.2L89.25 7.15L92.4 7.4L90 9.45L90.75 12.5L88 10.9L85.25 12.5L86 9.45L83.6 7.4L86.75 7.15Z" fill="' + GOLD + '"/></g></g>';
-        var w = '<g class="ny-twinkle" style="--i:1">' + sparkle(140, 8, .6, WHITE) + '</g><g class="ny-twinkle" style="--i:3">' + sparkle(250, 43, .45, GOLD) + '</g>';
-        return { W: w, R: r };
-    }
-
-    // 5 · Салют
-    function burst(cx, cy, r, c, i) {
-        var d = '', n = 12;
-        for (var k = 0; k < n; k++) {
-            var a = k * 2 * Math.PI / n, r0 = r * .38, r1 = r * (k % 2 ? .78 : 1);
-            d += 'M' + f(cx + Math.cos(a) * r0) + ' ' + f(cy + Math.sin(a) * r0) + 'L' + f(cx + Math.cos(a) * r1) + ' ' + f(cy + Math.sin(a) * r1);
-        }
-        return '<line class="ny-trail" style="--i:' + i + ';--len:' + f(54 - cy) + '" x1="' + cx + '" y1="52" x2="' + cx + '" y2="' + f(cy + r * .3) + '" stroke="' + c + '" stroke-width="1" stroke-linecap="round" stroke-dasharray="2.5 ' + f(54 - cy) + '"/>' +
-            '<g class="ny-burst" style="--i:' + i + ';transform-origin:' + cx + 'px ' + cy + 'px"><path d="' + d + '" stroke="' + c + '" stroke-width="1.3" stroke-linecap="round"/>' +
-            '<circle cx="' + cx + '" cy="' + cy + '" r="1.2" fill="' + c + '"/></g>';
-    }
-    function mSalute() {
-        seed = 9;
-        var w = burst(150, 7, 6.5, GOLD, 0) + burst(246, 43, 6, PINK, 2), cols = [GOLD, ICE, MINT, PINK, WHITE];
-        w += '<path d="M80 44C83 41 86 47 89 44S95 41 97 45" fill="none" stroke="' + MINT + '" stroke-width="1.2" stroke-linecap="round"/>';
-        [[70, 6], [112, 44], [196, 8], [278, 44], [318, 6], [174, 46], [226, 5]].forEach(function (p, i) {
-            var c = cols[i % 5], ww = 2 + rnd() * 1.2, hh = 1.1 + rnd() * .6, rot = Math.round(rnd() * 180);
-            w += faller(p[0], p[1], 5 + rnd() * 2.5, -3 + rnd() * 6,
-                '<g class="ny-flip"><rect x="' + f(p[0] - ww / 2) + '" y="' + f(p[1] - hh / 2) + '" width="' + f(ww) + '" height="' + f(hh) + '" rx=".3" fill="' + c + '" transform="rotate(' + rot + ' ' + p[0] + ' ' + p[1] + ')"/></g>');
-        });
-        var r = burst(96, 13, 9, ICE, 1) + '<path d="M70 46C73 42 77 46 79 42S85 39 88 42" fill="none" stroke="' + GOLD + '" stroke-width="1.2" stroke-linecap="round"/>';
-        return { W: w, R: r };
-    }
-
-    var VARIANTS = [
-        { key: 'blue', name: 'Синий', d: {} },
-        { key: 'ny1', name: 'Снегопад', d: mSnow() },
-        { key: 'ny2', name: 'Гирлянда', d: mGarland() },
-        { key: 'ny3', name: 'Шапка Деда Мороза', d: mHat() },
-        { key: 'ny4', name: 'Ельник со звездой', d: mForest() },
-        { key: 'ny5', name: 'Салют', d: mSalute() }
-    ];
-    var N = VARIANTS.length;
-    function store(get, k, v) { try { return get ? window.localStorage.getItem(k) : window.localStorage.setItem(k, v); } catch (e) { return null; } }
-    var cur = parseInt(store(true, 'fpaMbVariantNY2'), 10);
-    if (!(cur >= 0 && cur < N)) cur = 2; // по умолчанию — выбранная «Гирлянда»
-
-    var html = '<div class="fpa-mb">';
-    VARIANTS.forEach(function (v) {
-        var d = v.d;
-        html += '<div class="fpa-mb__card fpa-mb__card--' + v.key + '" data-name="' + v.name + '">' +
-                        (d.W ? layer('W', d.W) : '') + (d.R ? layer('R', d.R) : '') +
-            '<img class="fpa-mb__img" src="' + IMG + '" width="49" height="56" alt="" decoding="async">' +
-            (d.L ? layer('L', d.L) : '') +
-            '<span class="fpa-mb__title">Выиграй бесплатное банкротство¹</span></div>';
-    });
-    html += '</div>';
-    cnt.innerHTML = html;
+    cnt.innerHTML = '<div class="fpa-mb is-on">' +
+        '<svg class="fpa-mb__deco" viewBox="0 0 420 50" width="420" height="50" aria-hidden="true">' + g + '</svg>' +
+        '<img class="fpa-mb__img" src="' + IMG + '" width="49" height="56" alt="" decoding="async">' +
+        '<span class="fpa-mb__title">Выиграй бесплатное банкротство¹</span></div>';
     cnt.setAttribute('role', 'button');
     cnt.setAttribute('aria-label', 'Выиграй бесплатное банкротство');
     cnt.classList.add('fpa-mb-host');
+    // нажатие открывает новогоднюю модалку розыгрыша (modal.src.js)
+    cnt.addEventListener('click', function () { if (window.fpaNyOpen) window.fpaNyOpen(); });
+})();
 
-    var nav = document.createElement('div');
-    nav.className = 'fpa-mb__nav';
-    nav.setAttribute('role', 'group');
-    nav.setAttribute('aria-label', 'Вариант плашки калькулятора');
-    nav.innerHTML = '<button type="button" class="fpa-mb__arrow" data-dir="-1" aria-label="Предыдущий вариант">' + CHEV_L + '</button>' +
-        '<span class="fpa-mb__dots" aria-hidden="true">' + VARIANTS.map(function () { return '<i class="fpa-mb__dot"></i>'; }).join('') + '</span>' +
-        '<button type="button" class="fpa-mb__arrow" data-dir="1" aria-label="Следующий вариант">' + CHEV_R + '</button>';
-    menu.appendChild(nav);
+/* Новогодняя модалка розыгрыша: открывается по плашке калькулятора (десктоп и мобилка).
+   Берёт окно формы сайта «Расчёт стоимости» (.left--modal__wrap--front-callback-object), меняет заголовки
+   на тексты розыгрыша и вешает гирлянды. При закрытии окно возвращается в обычный вид. */
+(function () {
+    'use strict';
+    var W = '.left--modal__wrap--front-callback-object';
+    var TITLE = 'Выиграй бесплатное банкротство';
+    var SUB = 'Пять счастливчиков в Новом году пройдут процедуру банкротство абсолютно бесплатно. Узнайте подходите ли ваш случай!';
+    var M_TITLE = 'Новогодний розыгрыш';
+    var FORM_NAME = 'Новогодний розыгрыш — бесплатное банкротство';
+    var NAVY = '#1A2F6E', COLS = ['#FFB930', '#3D7BF5', '#21C795', '#FF5E93', '#8F6BFF'];
+    var mq = window.matchMedia('(max-width:782px)');
 
-    var cards = cnt.querySelectorAll('.fpa-mb__card');
-    var dots = nav.querySelectorAll('.fpa-mb__dot');
-    function show(next, dir) {
-        if (next === cur && cards[cur].classList.contains('is-on')) return;
-        var prev = cards[cur], el = cards[next];
-        if (prev && prev !== el) {
-            prev.style.setProperty('--to', (dir > 0 ? -24 : 24) + 'px');
-            prev.classList.remove('is-on'); prev.classList.add('is-out');
-            setTimeout(function () { prev.classList.remove('is-out'); }, 560);
-        }
-        el.classList.remove('is-out');
-        el.style.setProperty('--from', (dir < 0 ? -30 : 30) + 'px');
-        void el.offsetWidth;
-        el.classList.add('is-on');
-        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === next); });
-        cur = next;
-        store(false, 'fpaMbVariantNY2', String(next));
+    /* ---------- гирлянды (та же геометрия, что в макете Figma) ---------- */
+    function f(n) { return Math.round(n * 10) / 10; }
+    function defs(p, op) {
+        return '<defs>' + COLS.map(function (c, i) {
+            return '<radialGradient id="' + p + i + '"><stop offset="0" stop-color="' + c + '" stop-opacity="' + op + '"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>';
+        }).join('') + '</defs>';
     }
-    show(cur, 1);
+    function bulb(x, y, s, ci, rot, p, i) {
+        return '<g class="ny-bulb" style="--i:' + i + '" transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + rot + ') scale(' + s + ')">' +
+            '<circle class="ny-glow" cx="0" cy="8" r="11" fill="url(#' + p + (ci % 5) + ')"/>' +
+            '<rect x="-2" y="-1" width="4" height="3.4" rx="1" fill="' + NAVY + '"/>' +
+            '<ellipse class="ny-lamp" cx="0" cy="7" rx="3.4" ry="4.8" fill="' + COLS[ci % 5] + '"/>' +
+            '<ellipse cx="-1.1" cy="5.3" rx=".9" ry="1.5" fill="#fff" fill-opacity=".85"/></g>';
+    }
+    // фестоны: провисающие провода между точками крепления, лампы по шагу step
+    function festoon(an, y0, D, step, s, p, sw, tmin, hookR) {
+        var d = '', b = '', h = '', i = 0;
+        for (var k = 0; k < an.length - 1; k++) {
+            var a = an[k], e = an[k + 1], L = e - a, n = Math.max(2, Math.round(L / step));
+            d += 'M' + f(a) + ' ' + f(y0) + 'Q' + f((a + e) / 2) + ' ' + f(y0 + 2 * D) + ' ' + f(e) + ' ' + f(y0);
+            for (var j = 0; j < n; j++) {
+                var t = (j + .5) / n; if (t < tmin || t > 1 - tmin) continue;
+                var rot = Math.round(Math.atan(D * 4 * (1 - 2 * t) / L) * 180 / Math.PI * .6 + (i % 2 ? 6 : -6));
+                b += bulb(a + L * t, y0 + D * 4 * t * (1 - t) - .6 * s, s, i, rot, p, i); i++;
+            }
+            if (hookR && k > 0) h += '<circle cx="' + f(a) + '" cy="' + f(y0 + 1) + '" r="' + hookR + '" fill="' + NAVY + '"/>';
+        }
+        return '<path class="ny-wire" d="' + d + '" fill="none" stroke="' + NAVY + '" stroke-width="' + sw + '" stroke-linecap="round"/>' + h + b;
+    }
+    function svg(cls, w, h, vb, body) {
+        return '<svg class="fpa-nym__deco ' + cls + '" xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="' + vb + '" overflow="visible" aria-hidden="true" focusable="false">' + body + '</svg>';
+    }
+    function strandX(y) { return 16 + 7 * Math.sin((y + 10) / 52 * Math.PI) * Math.min(1, (y + 4) / 60); }
+    var deco = {
+        // десктоп: фестоны по верху шторки
+        top: function (w) {
+            var n = Math.max(2, Math.round(w / 200)), an = [];
+            for (var k = 0; k <= n; k++) an.push(-6 + k * (w + 12) / n);
+            return svg('fpa-nym__top', w, 70, '0 0 ' + w + ' 70', defs('fpaNyT', .45) + '<g class="ny-garland">' + festoon(an, -2, 38, 25, 1, 'fpaNyT', 1.5, .07, 2.6) + '</g>');
+        },
+        // десктоп: нить по правому краю шторки — лампы наружу светятся на затемнении, у крестика — только внутрь
+        side: function () {
+            var d = 'M' + f(strandX(-4)) + ' -4', b = '', i = 0;
+            for (var y = 4; y <= 380; y += 8) d += 'L' + f(strandX(y)) + ' ' + y;
+            for (var k = 0, yy = 26; yy < 372; yy += 30, k++) {
+                var out = k % 2 === 1 && yy > 70;
+                b += bulb(strandX(yy), yy, 1, k + 2, out ? -70 : 70, 'fpaNyS', i++);
+            }
+            b += bulb(strandX(380), 380, 1.15, 1, 0, 'fpaNyS', i);
+            return svg('fpa-nym__side', 40, 400, '0 -4 40 400', defs('fpaNyS', .55) + '<g class="ny-strand"><path class="ny-wire" d="' + d + '" fill="none" stroke="' + NAVY + '" stroke-width="1.5" stroke-linecap="round"/>' + b + '</g>');
+        },
+        // десктоп: размытая «гирлянда-боке» внизу шторки, за формой
+        bok: function (w) {
+            return '<div class="fpa-nym__bok" aria-hidden="true">' + svg('', w, 112, '0 0 ' + w + ' 112', defs('fpaNyB', .5) + '<g class="ny-bokeh">' + festoon([-30, w * .35, w * .7, w + 40], 0, 34, 44, 2.1, 'fpaNyB', 2.6, .04, 0) + '</g>') + '</div>';
+        },
+        // мобилка: фестоны от разделителя под шапкой
+        mob: function (w) {
+            return svg('fpa-nym__mob', w, 26, '0 0 ' + w + ' 26', defs('fpaNyM', .45) + '<g class="ny-garland">' + festoon([-4, w / 3, w * 2 / 3, w + 4], 0, 7, 22, .72, 'fpaNyM', 1.2, .04, 2) + '</g>');
+        },
+        // мобилка: короткая нить в правом углу шапки
+        corner: function () {
+            return svg('fpa-nym__corner', 30, 67, '0 0 30 67', defs('fpaNyC', .45) + '<g class="ny-strand">' +
+                '<path class="ny-wire" d="M15 -2L15.6 2L16.4 6L17 10L16.9 14L15.8 18L14.2 22L12.7 26L11.7 30L11.5 34L12.1 38L13.4 42L15 46L16.6 50" fill="none" stroke="' + NAVY + '" stroke-width="1.2" stroke-linecap="round"/>' +
+                bulb(16.9, 14, .78, 3, 70, 'fpaNyC', 0) + bulb(11.5, 32, .78, 0, -70, 'fpaNyC', 1) + bulb(16.6, 50, .85, 2, 0, 'fpaNyC', 2) + '</g>');
+        }
+    };
 
-    nav.addEventListener('click', function (e) {
-        var a = e.target.closest('.fpa-mb__arrow');
-        if (!a) return;
-        e.preventDefault(); e.stopPropagation();
-        var d = +a.dataset.dir; show((cur + d + N) % N, d);
+    /* ---------- оформление окна ---------- */
+    var saved = null, cleanT = 0;
+    function decorate(p) {
+        clearTimeout(cleanT);
+        undecorate(p);
+        saved = {};
+        var w = Math.round(p.getBoundingClientRect().width) || (mq.matches ? window.innerWidth : 800);
+        var box = document.createElement('div');
+        box.className = 'fpa-nym';
+        box.setAttribute('aria-hidden', 'true');
+        box.innerHTML = mq.matches ? deco.mob(w) + deco.corner() : deco.bok(w) + deco.top(w) + deco.side();
+        p.insertBefore(box, p.firstChild);
+
+        var tc = p.querySelector('.text-content');
+        if (tc) {
+            var t = document.createElement('div');
+            t.className = 'fpa-ny-text';
+            t.innerHTML = '<p class="fpa-ny-text__title">' + TITLE + '</p><p class="fpa-ny-text__sub">' + SUB + '</p>';
+            tc.appendChild(t);
+        }
+        var mh = p.querySelector('.head.mobile .text');
+        if (mh) { saved.mh = mh.textContent; mh.textContent = M_TITLE; }
+        var fn = p.querySelector('form input[name="form-name"]');
+        if (fn) { saved.fn = fn.value; fn.value = FORM_NAME; }
+        p.setAttribute('aria-label', TITLE);
+        p.classList.add('fpa-ny');
+    }
+    function undecorate(p) {
+        if (!p.classList.contains('fpa-ny')) return;
+        p.classList.remove('fpa-ny', 'fpa-ny--flash');
+        p.removeAttribute('aria-label');
+        p.querySelectorAll('.fpa-nym, .fpa-ny-text').forEach(function (n) { n.remove(); });
+        if (saved) {
+            var mh = p.querySelector('.head.mobile .text');
+            if (mh && saved.mh != null && mh.textContent === M_TITLE) mh.textContent = saved.mh;
+            var fn = p.querySelector('form input[name="form-name"]');
+            if (fn && saved.fn != null && fn.value === FORM_NAME) fn.value = saved.fn;
+        }
+        saved = null;
+    }
+
+    function show(p) {
+        var modal = p.closest('.left--modal') || document.querySelector('.left--modal');
+        if (!modal) return;
+        modal.querySelectorAll('.left--modal__wrap.active').forEach(function (a) { if (a !== p) a.classList.remove('active'); });
+        modal.classList.remove('fpa-motion-closing');
+        p.classList.remove('fpa-motion-closing');
+        decorate(p);
+        modal.classList.add('active');
+        p.classList.add('active');
+        document.body.classList.add('main-content-fixed');
+        watch(p);
+    }
+
+    // окно вышло из .active (крестик, «Назад», затемнение, переход к выбору мессенджера) — после анимации закрытия убираем НГ
+    var obs = null;
+    function watch(p) {
+        if (obs) obs.disconnect();
+        obs = new MutationObserver(function () {
+            if (p.classList.contains('active') && !p.classList.contains('fpa-motion-closing')) return;
+            clearTimeout(cleanT);
+            cleanT = setTimeout(function () {
+                if (!p.classList.contains('active')) { undecorate(p); obs.disconnect(); obs = null; }
+            }, 600);
+        });
+        obs.observe(p, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    var waitT = 0;
+    function open() {
+        var p = document.querySelector(W);
+        if (p) { show(p); return; }
+        // разметку окон сайт подгружает при первом нажатии на свои кнопки — запускаем её загрузку и ждём окно формы
+        var trigger = document.querySelector('.calc-modal .box');
+        if (trigger) trigger.click();
+        var t0 = Date.now();
+        clearInterval(waitT);
+        waitT = setInterval(function () {
+            var q = document.querySelector(W);
+            if (q) { clearInterval(waitT); show(q); }
+            else if (Date.now() - t0 > 8000) clearInterval(waitT);
+        }, 60);
+    }
+    window.fpaNyOpen = open;
+
+    // после успешной отправки формы — все огни вспыхивают разом
+    document.addEventListener('wpcf7mailsent', function (e) {
+        var p = e.target && e.target.closest && e.target.closest(W + '.fpa-ny'); if (!p) return;
+        p.classList.remove('fpa-ny--flash'); void p.offsetWidth; p.classList.add('fpa-ny--flash');
     });
-    // свайп по плашке тоже листает варианты
-    var sx = null, sy = 0, swiped = false;
-    cnt.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, { passive: true });
-    cnt.addEventListener('touchend', function (e) {
-        if (sx === null) return;
-        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) { swiped = true; var d = dx < 0 ? 1 : -1; show((cur + d + N) % N, d); }
-        sx = null;
-    }, { passive: true });
-    cnt.addEventListener('click', function (e) { if (swiped) { swiped = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 })();
 </script>
 </body></html>
