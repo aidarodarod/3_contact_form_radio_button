@@ -942,14 +942,14 @@ body .left--modal .left--modal__wrap--front-callback-object .wpcf7 input:is([nam
 .fpa-fab__dot.is-on{width:14px;background:#295AD9}
 
 /* сцена и карточки */
-.fpa-fab__stage{position:relative;width:250px;height:108px}
+.fpa-fab__stage{position:relative;width:250px;height:120px}
 .fpa-fab__card{position:absolute;inset:0;display:block;overflow:hidden;border-radius:24px;background:#193BB3;cursor:pointer;text-decoration:none;opacity:0;visibility:hidden;transform:translateX(var(--from,28px)) scale(.96);filter:blur(6px);transition:opacity .45s var(--ease),transform .55s var(--ease),filter .45s var(--ease),visibility 0s .55s}
 .fpa-fab__card.is-on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .45s var(--ease),transform .55s var(--ease),filter .45s var(--ease),visibility 0s}
 .fpa-fab__card.is-out{opacity:0;visibility:visible;transform:translateX(var(--to,-22px)) scale(.96);filter:blur(4px)}
-/* карточка по макету Figma «04 / Кобальт + акцент»: 250×108, R24, без тени */
-.fpa-fab__accent{position:absolute;left:168px;top:60px;width:156px;height:132px;border-radius:50%;background:#307CF0;pointer-events:none}
-.fpa-fab__title{position:absolute;left:16px;top:24px;width:126px;margin:0;font-size:15px;font-weight:550;line-height:19.8px;letter-spacing:0;color:#fff}
-.fpa-fab__img{position:absolute;left:130px;top:10px;width:77.5px;height:88.23px;pointer-events:none;transition:transform .4s var(--ease)}
+/* карточка по макету Figma «04 / Кобальт + акцент», выше: 250×120, R24, без тени */
+.fpa-fab__accent{position:absolute;left:168px;top:72px;width:156px;height:132px;border-radius:50%;background:#307CF0;pointer-events:none}
+.fpa-fab__title{position:absolute;left:16px;top:30px;width:126px;margin:0;font-size:15px;font-weight:550;line-height:19.8px;letter-spacing:0;color:#fff}
+.fpa-fab__img{position:absolute;left:130px;top:16px;width:77.5px;height:88.23px;pointer-events:none;transition:transform .4s var(--ease)}
 .fpa-fab__card:hover .fpa-fab__img{transform:translateY(-3px) rotate(-3deg)}
 .fpa-fab__card.is-on .fpa-fab__title{animation:fpaFabText .55s var(--ease) backwards .08s}
 .fpa-fab__card.is-on .fpa-fab__img{animation:fpaFabImg .7s var(--spring) backwards .12s}
@@ -960,7 +960,7 @@ body .left--modal .left--modal__wrap--front-callback-object .wpcf7 input:is([nam
 .fpa-fab__close:hover{transform:rotate(90deg);background:#fff}
 
 /* ===== новогодние украшения ===== */
-.fpa-fab__deco{position:absolute;left:0;top:0;width:250px;height:108px;overflow:visible;pointer-events:none}
+.fpa-fab__deco{position:absolute;left:0;top:0;width:250px;height:120px;overflow:visible;pointer-events:none}
 .fpa-fab__deco *{transform-box:view-box}
 .fpa-fab__card:not(.is-on) .fpa-fab__deco *{animation-play-state:paused!important}
 @keyframes fpaFall{from{transform:translate(0,var(--a))}to{transform:translate(var(--x),var(--b))}}
@@ -1027,22 +1027,21 @@ body .left--modal .left--modal__wrap--front-callback-object .wpcf7 input:is([nam
 }
 @media (max-width:782px){.fpa-fab{display:none}}
 
-/* ===== Мобильная плашка калькулятора в нижнем меню · по макету «menu»: 343×50, R12, #1A43BF ===== */
+/* ===== Мобильная плашка калькулятора в нижнем меню · по макету «menu» (обновлён 07.12): 343×50, R12, #1A43BF, без цветового акцента ===== */
 body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important;position:relative;height:50px;margin:11px 16px 0!important;padding:0!important;border-radius:12px;background:#1A43BF;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}
 .fpa-mb{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);position:absolute;inset:0}
 .fpa-mb__card{position:absolute;inset:0;overflow:hidden;border-radius:12px;background:#1A43BF;opacity:0;visibility:hidden;transform:translateX(var(--from,30px));transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s .5s}
 .fpa-mb__card.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .5s var(--ease),visibility 0s}
 .fpa-mb__card.is-out{opacity:0;visibility:visible;transform:translateX(var(--to,-24px))}
-.fpa-mb__accent{position:absolute;left:calc(100% - 40.76px);top:0;width:81.52px;height:68.98px;border-radius:50%;background:#307CF0;pointer-events:none}
-.fpa-mb__img{position:absolute;left:12px;top:4.32px;width:52.35px;height:59.6px;max-width:none;pointer-events:none}
-.fpa-mb__title{position:absolute;left:76px;top:16px;margin:0;white-space:nowrap;font-family:"Roboto Flex",Arial,sans-serif!important;font-size:13.5px!important;font-weight:500!important;line-height:18.225px!important;letter-spacing:.01em!important;color:#fff!important}
+.fpa-mb__img{position:absolute;left:12.1px;top:5.98px;width:49.23px;height:56.05px;max-width:none;pointer-events:none}
+.fpa-mb__title{position:absolute;left:80px;top:16px;margin:0;white-space:nowrap;font-family:"Roboto Flex",Arial,sans-serif!important;font-size:13.5px!important;font-weight:500!important;line-height:18.225px!important;letter-spacing:.01em!important;color:#fff!important}
 .fpa-mb__card.is-on .fpa-mb__img{animation:fpaMbImg .6s var(--spring) backwards .08s}
 .fpa-mb__card.is-on .fpa-mb__title{animation:fpaFabText .5s var(--ease) backwards .12s}
 @keyframes fpaMbImg{from{opacity:0;transform:translateY(10px) rotate(-8deg) scale(.86)}to{opacity:1;transform:none}}
 
 .fpa-mb__deco{position:absolute;top:0;height:50px;overflow:visible;pointer-events:none}
 .fpa-mb__deco--W{left:0;width:420px}
-.fpa-mb__deco--L{left:3.42px;width:80px}
+.fpa-mb__deco--L{left:3.52px;width:80px}
 .fpa-mb__deco--R{right:0;width:110px}
 .fpa-mb__deco *{transform-box:view-box}
 .fpa-mb__card:not(.is-on) .fpa-mb__deco *{animation-play-state:paused!important}
@@ -13734,7 +13733,9 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     var seed = 7;
     function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
     function f(n) { return Math.round(n * 100) / 100; }
-    function svg(cls, body) { return '<svg class="fpa-fab__deco ' + cls + '" viewBox="0 0 250 108" aria-hidden="true">' + body + '</svg>'; }
+    // карточка 250×120: калькулятор опустился на 6 px, поэтому украшения сдвигаем на DY (гирлянда висит по верху и не сдвигается)
+    var DY = 6;
+    function svg(cls, body, dy) { dy = dy === undefined ? DY : dy; return '<svg class="fpa-fab__deco ' + cls + '" viewBox="0 0 250 120" aria-hidden="true">' + (dy ? '<g transform="translate(0 ' + dy + ')">' + body + '</g>' : body) + '</svg>'; }
     function sparkle(x, y, s, c) { // четырёхлучевая искра
         return '<path d="M' + f(x) + ' ' + f(y - 4 * s) + 'C' + f(x + .5 * s) + ' ' + f(y - s) + ' ' + f(x + s) + ' ' + f(y - .5 * s) + ' ' + f(x + 4 * s) + ' ' + f(y) +
             'C' + f(x + s) + ' ' + f(y + .5 * s) + ' ' + f(x + .5 * s) + ' ' + f(y + s) + ' ' + f(x) + ' ' + f(y + 4 * s) +
@@ -13771,9 +13772,9 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         });
         var front =
             '<g class="ny-drift">' +
-            '<path d="M92 108C104 98 120 94 136 94C150 94 158 89 174 88C190 87 198 93 212 92C228 91 238 85 252 86V108Z" fill="#DCE8FF"/>' +
-            '<path d="M86 108C100 101 118 98 134 98C150 98 160 93 176 92C192 91 202 97 216 96C230 95 240 90 252 91V108Z" fill="#fff"/>' +
-            '<path d="M-2 108C10 101 28 99 44 102C56 104 66 104 76 108Z" fill="#fff" fill-opacity=".92"/>' +
+            '<path d="M92 108C104 98 120 94 136 94C150 94 158 89 174 88C190 87 198 93 212 92C228 91 238 85 252 86V130Z" fill="#DCE8FF"/>' +
+            '<path d="M86 108C100 101 118 98 134 98C150 98 160 93 176 92C192 91 202 97 216 96C230 95 240 90 252 91V130Z" fill="#fff"/>' +
+            '<path d="M-2 108C10 101 28 99 44 102C56 104 66 104 76 108V130H-2Z" fill="#fff" fill-opacity=".92"/>' +
             '</g>' +
             '<g class="ny-cap"><path d="M140 22.5C139 16.5 144 14 150 15C155 11.5 163 13 168 13.5C175 11 185 12.5 190 13.5C196 12 203 14.5 204 19.5C205 23 203 26 200.5 25C198 23.5 195.5 24.5 194 27C192 29.5 188.5 28.5 188 25.5C184 24 179 25 175 25.5C170 24.5 165 26.5 161 25.5C157 24.5 152 26.5 148 25C145 26.5 141 26 140 22.5Z" fill="#fff"/>' +
             '<path d="M148 25C152 26.5 157 24.5 161 25.5C165 26.5 170 24.5 175 25.5C179 25 184 24 188 25.5C188.5 28.5 192 29.5 194 27C192 28 190 26.5 189.5 26.8C185 25.8 180 26.5 175 27C170 26 165 28 161 27C157 26.2 152 28 148 25Z" fill="#DCE8FF"/></g>';
@@ -13798,7 +13799,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
                 '<ellipse cx="' + f(x - .8) + '" cy="' + f(y + 4.4) + '" rx=".7" ry="1.1" fill="#fff" fill-opacity=".8"/></g>';
         });
         body += '</g>';
-        return svg('fpa-fab__deco--back', defs + body) + '__IMG_SLOT__';
+        return svg('fpa-fab__deco--back', defs + body, 0) + '__IMG_SLOT__';
     }
 
     // 3. Шапка Деда Мороза: падает на калькулятор, помпон качается, при наведении шапка приподнимается
@@ -13888,8 +13889,8 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     function store(get, k, v) { try { return get ? window.localStorage.getItem(k) : window.localStorage.setItem(k, v); } catch (e) { return null; } }
     function sess(get, k, v) { try { return get ? window.sessionStorage.getItem(k) : window.sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
-    var cur = parseInt(store(true, 'fpaFabVariantNY'), 10);
-    if (!(cur >= 0 && cur < N)) cur = 0;
+    var cur = parseInt(store(true, 'fpaFabVariantNY2'), 10);
+    if (!(cur >= 0 && cur < N)) cur = 2; // по умолчанию — выбранная «Гирлянда»
 
     var fab = document.createElement('div');
     fab.className = 'fpa-fab';
@@ -13903,9 +13904,9 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         // id градиентов делаем уникальными на карточку
         var deco = v.deco.replace(/nyGlow(\d)/g, 'nyGlow$1-' + v.key).replace(/nyStar/g, 'nyStar-' + v.key);
         var parts = deco.split('__IMG_SLOT__');
-        html += '<div class="fpa-fab__card fpa-fab__card--' + v.key + '" role="button" tabindex="-1" aria-label="Онлайн-калькулятор банкротства" data-name="' + v.name + '">' +
+        html += '<div class="fpa-fab__card fpa-fab__card--' + v.key + '" role="button" tabindex="-1" aria-label="Выиграй бесплатное банкротство" data-name="' + v.name + '">' +
             '<i class="fpa-fab__accent" aria-hidden="true"></i>' + parts[0] +
-            '<p class="fpa-fab__title">Онлайн-<br>калькулятор<br>банкротства</p>' +
+            '<p class="fpa-fab__title">Выиграй<br>бесплатное<br>банкротство¹</p>' +
             IMG_TAG + (parts[1] || '') +
             '<button type="button" class="fpa-fab__close" aria-label="Скрыть калькулятор">' + X + '</button></div>';
     });
@@ -13930,7 +13931,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         el.classList.add('is-on'); el.tabIndex = 0;
         dots.forEach(function (d, i) { d.classList.toggle('is-on', i === next); });
         cur = next;
-        store(false, 'fpaFabVariantNY', String(next));
+        store(false, 'fpaFabVariantNY2', String(next));
     }
     show(cur, 1);
 
@@ -13992,9 +13993,9 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         var del = -((y + 6) / 62) * dur;
         return '<g class="ny-fall" style="--a:' + f(-y - 6) + 'px;--b:' + f(56 - y) + 'px;--x:' + f(drift) + 'px;--d:' + f(dur) + 's;--del:' + f(del) + 's">' + inner + '</g>';
     }
-    // перевод координат десктопной карточки в мобильную: калькулятор 77.5 → 52.35 px (как в макете)
-    var K = 52.35 / 77.5;
-    function fromDesk(dy) { return 'translate(' + f(8.58 - 130 * K) + ' ' + f(4.32 + dy - 10 * K) + ') scale(' + f(K * 10000) / 10000 + ')'; }
+    // перевод координат десктопной карточки в мобильную: калькулятор 77.5 → 49.23 px (как в макете), слой L стоит с left 3.52 px
+    var K = 49.23 / 77.5;
+    function fromDesk(dy) { return 'translate(' + f(8.58 - 130 * K) + ' ' + f(5.98 + dy - 10 * K) + ') scale(' + f(K * 10000) / 10000 + ')'; }
 
     // 1 · Снегопад
     function mSnow() {
@@ -14113,23 +14114,22 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     ];
     var N = VARIANTS.length;
     function store(get, k, v) { try { return get ? window.localStorage.getItem(k) : window.localStorage.setItem(k, v); } catch (e) { return null; } }
-    var cur = parseInt(store(true, 'fpaMbVariantNY'), 10);
-    if (!(cur >= 0 && cur < N)) cur = 0;
+    var cur = parseInt(store(true, 'fpaMbVariantNY2'), 10);
+    if (!(cur >= 0 && cur < N)) cur = 2; // по умолчанию — выбранная «Гирлянда»
 
     var html = '<div class="fpa-mb">';
     VARIANTS.forEach(function (v) {
         var d = v.d;
         html += '<div class="fpa-mb__card fpa-mb__card--' + v.key + '" data-name="' + v.name + '">' +
-            '<i class="fpa-mb__accent" aria-hidden="true"></i>' +
-            (d.W ? layer('W', d.W) : '') + (d.R ? layer('R', d.R) : '') +
-            '<img class="fpa-mb__img" src="' + IMG + '" width="52" height="60" alt="" decoding="async">' +
+                        (d.W ? layer('W', d.W) : '') + (d.R ? layer('R', d.R) : '') +
+            '<img class="fpa-mb__img" src="' + IMG + '" width="49" height="56" alt="" decoding="async">' +
             (d.L ? layer('L', d.L) : '') +
-            '<span class="fpa-mb__title">Калькулятор стоимости банкротства</span></div>';
+            '<span class="fpa-mb__title">Выиграй бесплатное банкротство¹</span></div>';
     });
     html += '</div>';
     cnt.innerHTML = html;
     cnt.setAttribute('role', 'button');
-    cnt.setAttribute('aria-label', 'Калькулятор стоимости банкротства');
+    cnt.setAttribute('aria-label', 'Выиграй бесплатное банкротство');
     cnt.classList.add('fpa-mb-host');
 
     var nav = document.createElement('div');
@@ -14157,7 +14157,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         el.classList.add('is-on');
         dots.forEach(function (d, i) { d.classList.toggle('is-on', i === next); });
         cur = next;
-        store(false, 'fpaMbVariantNY', String(next));
+        store(false, 'fpaMbVariantNY2', String(next));
     }
     show(cur, 1);
 
