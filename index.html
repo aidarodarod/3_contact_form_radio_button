@@ -1086,7 +1086,7 @@ body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important
 /* ---- мобилка ---- */
 @media (max-width:782px){
   .nyt__box{height:auto}
-  .nyt__in{display:block;padding:15px 44px 13px 16px!important}
+  .nyt__in{display:block;padding:15px 44px 13px 11px!important}
   .nyt__t,.nyt__s{white-space:normal}
   .nyt__t{font-size:14.5px;line-height:18px}
   .nyt__s{margin-top:1px!important;font-size:12.5px;line-height:16px}
@@ -1099,12 +1099,11 @@ body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important
   .nyt--4 .nyt__in{padding-right:92px!important}
   .nyt--5 .nyt__in{padding-right:96px!important}
 }
-/* мобилка по макету: «Салют» на #1A3EB7, у «Салюта» и градиентных — линия 1px по низу */
+/* мобилка по макету (08.12): текст с 11px, «Салют» на #1A3EB7, линия 1px по низу у всех, кроме «Снегопада» */
 @media (max-width:782px){
   .nyt--5 .nyt__box{background:#1A3EB7}
-  .nyt--5 .nyt__box::after,.nyt--grad .nyt__box::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:2;height:1px;background:#307CF0;pointer-events:none}
-  .nyt--2.nyt--grad .nyt__box::after{background:rgba(235,239,248,.8)}
-  .nyt--4.nyt--grad .nyt__box::after{background:rgba(48,124,240,.7)}
+  .nyt--2 .nyt__box::after,.nyt--3 .nyt__box::after,.nyt--5 .nyt__box::after,.nyt--grad .nyt__box::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:2;height:1px;background:rgba(48,124,240,.9);pointer-events:none}
+  .nyt--2.nyt--grad .nyt__box::after{background:rgba(235,239,248,.7)}
 }
 body.no-scroll .nyt,body.no-scroll .nyt-sw{opacity:0;pointer-events:none}
 
