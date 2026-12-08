@@ -1037,6 +1037,12 @@ body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important
 .nyt:hover .nyt__go{transform:translateX(3px)}
 .nyt.is-on .nyt__txt{animation:fpaFabText .55s var(--ease) backwards .2s}
 
+/* ---- при загрузке полоса выезжает сверху ---- */
+.nyt.is-drop,.nyt.is-pre{animation:none}
+.nyt.is-pre .nyt__box{transform:translateY(-100%)}
+.nyt.is-drop .nyt__box{animation:nytSlide .7s cubic-bezier(.22,1,.36,1) both .15s}
+@keyframes nytSlide{from{transform:translateY(-100%)}to{transform:none}}
+
 /* ---- градиент: от тёмно-синего плашки к синему шапки сайта ---- */
 .nyt--grad .nyt__box{background:linear-gradient(180deg,#193BB3 0%,#295AD9 100%)}
 
@@ -1054,13 +1060,7 @@ body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important
 .nyt .ny-garland{transform-origin:50% -60px;animation:fpaNySway 3.6s ease-in-out infinite alternate}
 .nyt:hover .ny-lamp,.nyt:hover .ny-glow{animation-duration:.6s}
 
-/* ---- 3 · Шапка Деда Мороза: прилетает на первую букву заголовка, помпон качается, при наведении приподнимают ---- */
-.nyt__t{position:relative}
-.nyt-hat{position:absolute;display:block;max-width:none;overflow:visible;left:-14px;top:1.5px;width:32px;height:10.9px;transform:rotate(-10deg);transform-origin:55% 100%;transition:transform .45s var(--spring);animation:nytHatIn 1s var(--spring) backwards .5s;pointer-events:none}
-.nyt-hat .pom{transform-box:view-box;transform-origin:11px 11px;animation:nytPom 2.4s ease-in-out infinite alternate 1.4s}
-@keyframes nytHatIn{0%{opacity:0;transform:translate(60px,-40px) rotate(30deg)}55%{opacity:1}100%{opacity:1;transform:rotate(-10deg)}}
-@keyframes nytPom{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}
-.nyt:hover .nyt-hat{transform:translateY(-5px) rotate(-18deg)}
+/* ---- 3 · Шапка Деда Мороза (по макету — без шапки на букве): искры мерцают ---- */
 .nyt-sp{animation:nytTw var(--d) ease-in-out infinite var(--dl)}
 @keyframes nytTw{0%,100%{opacity:.4;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 
@@ -1098,7 +1098,13 @@ body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important
   .nyt--1 .nyt__in{padding-bottom:19px!important}
   .nyt--4 .nyt__in{padding-right:92px!important}
   .nyt--5 .nyt__in{padding-right:96px!important}
-  .nyt-hat{left:-11.5px;top:1px;width:26px;height:8.9px}
+}
+/* мобилка по макету: «Салют» на #1A3EB7, у «Салюта» и градиентных — линия 1px по низу */
+@media (max-width:782px){
+  .nyt--5 .nyt__box{background:#1A3EB7}
+  .nyt--5 .nyt__box::after,.nyt--grad .nyt__box::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:2;height:1px;background:#307CF0;pointer-events:none}
+  .nyt--2.nyt--grad .nyt__box::after{background:rgba(235,239,248,.8)}
+  .nyt--4.nyt--grad .nyt__box::after{background:rgba(48,124,240,.7)}
 }
 body.no-scroll .nyt,body.no-scroll .nyt-sw{opacity:0;pointer-events:none}
 
@@ -13995,14 +14001,14 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
 (function () {
     'use strict';
     if (document.querySelector('.nyt')) return;
-    var THEMES = ['Снегопад', 'Гирлянда', 'Шапка Деда Мороза', 'Ельник со звездой', 'Салют', 'Гирлянда · градиент', 'Ельник со звездой · градиент'];
-    var TH = [1, 2, 3, 4, 5, 2, 4], N = THEMES.length; // 6 и 7 — темы 2 и 4 на градиенте от #193BB3 к #295AD9
+    // по макету Figma «Новогодняя шапка над меню» (правки 08.12): НГ 4 на ровном фоне убран, шапка на букве убрана
+    var THEMES = ['Снегопад', 'Гирлянда', 'Шапка Деда Мороза', 'Салют', 'Гирлянда · градиент', 'Ельник со звездой · градиент'];
+    var TH = [1, 2, 3, 5, 2, 4], GR = [0, 0, 0, 0, 1, 1], N = THEMES.length; // градиент от #193BB3 к #295AD9
     var COLS = ['#FFD25E', '#9AD8FF', '#7DF0C8', '#FF9EC4', '#FFFFFF'];
     var X = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="12" fill="#fff" fill-opacity=".9"/><path d="M12.27 12.27L9.07 9.07M12.27 12.27L15.47 15.47M12.27 12.27L15.47 9.07M12.27 12.27L9.07 15.47" stroke="#295AD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
     var ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     // слои макета (экспорт из Figma)
     var FLAKE = '<svg viewBox="0 0 10 9"><path d="M4.75 4.25H7.05M4.75 4.25L5.93 6.28M4.75 4.25L3.56 6.3M4.75 4.25H2.35M4.75 4.25L3.56 2.16M4.75 4.25L5.89 2.23M7.05 4.25H8.95M7.05 4.25L8.05 5.05M7.05 4.25L8.05 3.35M5.93 6.28L6.85 7.85M5.93 6.28L5.65 7.55M5.93 6.28L7.15 6.65M3.56 6.3L2.65 7.85M3.56 6.3L2.25 6.65M3.56 6.3L3.75 7.55M2.35 4.25H.55M2.35 4.25L1.35 3.35M2.35 4.25L1.35 5.05M3.56 2.16L2.65 .55M3.56 2.16L2.25 1.75M3.56 2.16L3.75 .85M5.89 2.23L6.85 .55M5.89 2.23L5.65 .85M5.89 2.23L7.15 1.75" stroke="#fff" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg>';
-    var HAT = '<svg class="nyt-hat" viewBox="0 0 79 27" aria-hidden="true"><path d="M42.1.51C29.1-1.49 15.1 2.51 7.1 11.01C18.1 7.51 28.1 8.01 36.1 10.51L42.1.51Z" fill="#C7343A"/><g class="pom"><circle cx="5.6" cy="12" r="5.6" fill="#fff"/><circle cx="4.1" cy="10.5" r="2" fill="#fff" fill-opacity=".9"/><path d="M.9 14.31C2.6 17.11 7.5 17.91 10.5 15.31C8.1 16.11 3.7 16.11.9 14.31Z" fill="#DCE8FF"/></g><path d="M17.1 19.51C22.1 8.51 30.1 1.51 41.1.51C53.1-.49 65.1 6.51 74.1 15.51L17.1 19.51Z" fill="#E5484D"/><path d="M41.1.51C53.1-.49 65.1 6.51 74.1 15.51L67.1 16.51C61.1 8.51 52.1 2.51 41.1.51Z" fill="#C7343A" fill-opacity=".7"/><path d="M72.9 11.56L16.52 16.49C13.93 16.72 12.02 19 12.24 21.58L12.25 21.68C12.48 24.27 14.76 26.18 17.34 25.96L73.73 21.02C76.31 20.8 78.23 18.52 78 15.93L77.99 15.83C77.77 13.25 75.49 11.33 72.9 11.56Z" fill="#fff"/><path d="M12.7 21.31C23.1 24.31 61.1 21.51 77.5 16.91C77.1 19.11 75.3 20.71 73.1 21.11C55.1 24.11 27.1 26.11 16.7 24.91C14.7 24.51 13.3 23.11 12.7 21.31Z" fill="#DCE8FF"/></svg>';
     var SPARK = 'M3.6 0C4 2.7 4.5 3.1 7.2 3.6C4.5 4 4 4.5 3.6 7.2C3.1 4.5 2.7 4 0 3.6C2.7 3.1 3.1 2.7 3.6 0Z';
     var FIR_A = 'M17 0C19.9 9.5 22.9 18.1 25.5 21.1C20.4 18.9 13.6 18.9 8.5 21.1C11 18.1 14 9.5 17 0ZM17 12.9C21.4 22.4 25.9 31 29.7 34C22.1 31.8 11.9 31.8 4.2 34C8 31 12.5 22.4 17 12.9ZM17 25.9C22.9 35.4 28.9 44 34 47C23.8 44.8 10.2 44.8 0 47C5.1 44 11 35.4 17 25.9Z'; // 34×47
     var FIR_F = 'M24 0C28.2 13.4 32.4 26.9 36 29.9C28.8 27.7 19.2 27.7 12 29.9C15.6 26.9 19.8 13.4 24 0ZM24 18.3C30.3 31.8 36.6 45.2 42 48.2C31.2 46 16.8 46 6 48.2C11.4 45.2 17.7 31.8 24 18.3ZM24 36.7C32.4 50.1 40.8 63.6 48 66.6C33.6 64.4 14.4 64.4 0 66.6C7.2 63.6 15.6 50.1 24 36.7Z'; // 48×66.6
@@ -14098,12 +14104,12 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
 
     var mq = window.matchMedia('(max-width:782px)');
     var head = document.querySelector('.fpa-head'), main = document.querySelector('main');
-    var el = null, sw = null, cur = 2, H = 0, lastW = 0;
+    var el = null, sw = null, cur = 2, H = 0, lastW = 0, sliding = false;
     function ss(k, v) { try { if (v === undefined) return window.sessionStorage.getItem(k); if (v === null) window.sessionStorage.removeItem(k); else window.sessionStorage.setItem(k, v); } catch (e) { } return null; }
 
     function place() {
         var y = window.scrollY || 0;
-        if (head) head.style.top = el ? Math.max(0, H - y) + 'px' : '';
+        if (head && !sliding) head.style.top = el ? Math.max(0, H - y) + 'px' : '';
         if (sw && mq.matches) {
             var mb = document.querySelector('.mobile-bottom-menu'), r = mb && mb.getBoundingClientRect();
             var top = (r && r.height && getComputedStyle(mb).opacity !== '0' ? r.top : window.innerHeight) - sw.offsetHeight - 10;
@@ -14114,15 +14120,15 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         if (el) { el.remove(); el = null; }
         H = 0; if (main) main.style.marginTop = ''; place();
     }
-    function render(v, anim) {
+    function render(v, anim, drop) {
         remove();
         cur = v; lastW = document.documentElement.clientWidth;
         el = document.createElement('div');
         var th = TH[v - 1];
-        el.className = 'nyt nyt--' + th + (v > 5 ? ' nyt--grad' : '') + (anim ? ' is-on' : '');
+        el.className = 'nyt nyt--' + th + (GR[v - 1] ? ' nyt--grad' : '') + (anim ? ' is-on' : '') + (drop ? ' is-drop' : '');
         el.innerHTML = '<div class="nyt__box"><div class="nyt__bg"><i class="nyt__acc"></i></div>' +
             '<div class="nyt__in">' +
-            '<div class="nyt__txt"><p class="nyt__t">' + (th === 3 ? HAT : '') + 'Новый год без долгов и тревог</p><p class="nyt__s">Разыгрываем пять бесплатных процедур банкротства</p></div>' +
+            '<div class="nyt__txt"><p class="nyt__t">' + '' + 'Новый год без долгов и тревог</p><p class="nyt__s">Разыгрываем пять бесплатных процедур банкротства</p></div>' +
             '<span class="nyt__go" aria-hidden="true">' + ARROW + '</span>' +
             '<button type="button" class="nyt__x" aria-label="Скрыть новогоднюю полосу">' + X + '</button></div>' +
             '<button type="button" class="nyt__hit" aria-label="Новый год без долгов и тревог. Разыгрываем пять бесплатных процедур банкротства"></button></div>';
@@ -14133,13 +14139,38 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         var g = { w: Math.round(br.width), h: Math.round(br.height), mob: mq.matches, txt0: tr.left - br.left, txt1: tr.left - br.left + Math.min(tr.width, Math.max(tw('.nyt__t'), tw('.nyt__s')) + 4), btn0: xr.left - br.left - (mq.matches ? 6 : 44), btn1: xr.right - br.left };
         el.querySelector('.nyt__bg').insertAdjacentHTML('beforeend', decor(th, g));
         H = el.offsetHeight;
-        if (main) main.style.marginTop = H + 'px';
-        place();
+        if (drop && !window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+            // при загрузке полоса выезжает сверху, страница с меню опускается вместе с ней.
+            // Двигаем только main через transform (меню лежит внутри main и едет с ним) — плавно, даже когда страница занята
+            if (main) main.style.marginTop = H + 'px';
+            if (!main || (window.scrollY || 0) > 0) { place(); }
+            else {
+                sliding = true;
+                if (head) head.style.top = '0px';
+                main.style.transition = 'none'; main.style.transform = 'translateY(-' + H + 'px)';
+                el.classList.remove('is-drop'); el.classList.add('is-pre');
+                void el.offsetHeight;
+                requestAnimationFrame(function () { requestAnimationFrame(function () {
+                    el.classList.remove('is-pre'); el.classList.add('is-drop');
+                    main.style.transition = 'transform .7s cubic-bezier(.22,1,.36,1) .15s'; main.style.transform = '';
+                    var done = false, fin = function (e) {
+                        if (done || (e && (e.target !== main || e.propertyName !== 'transform'))) return;
+                        done = true; main.removeEventListener('transitionend', fin);
+                        sliding = false; place(); main.style.transition = ''; main.style.transform = '';
+                    };
+                    main.addEventListener('transitionend', fin);
+                    setTimeout(fin, 1200);
+                }); });
+            }
+        } else {
+            if (main) main.style.marginTop = H + 'px';
+            place();
+        }
         el.querySelector('.nyt__x').addEventListener('click', function (e) { e.stopPropagation(); ss('nytClosed', '1'); remove(); });
         el.querySelector('.nyt__hit').addEventListener('click', function () { if (window.fpaNyOpen) window.fpaNyOpen(); });
     }
     function setLabel() {
-        if (sw) sw.querySelector('.nyt-sw__l').innerHTML = 'Шапка <b>' + cur + '</b> из ' + N + '<small>НГ ' + TH[cur - 1] + ' / ' + THEMES[cur - 1] + '</small>';
+        if (sw) sw.querySelector('.nyt-sw__l').innerHTML = 'Шапка <b>' + cur + '</b> из ' + N + '<small>' + THEMES[cur - 1] + '</small>';
     }
     function go(d) {
         cur = (cur - 1 + d + N) % N + 1; ss('nytV', String(cur)); ss('nytClosed', null);
@@ -14163,7 +14194,12 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         if (document.body.classList.contains('main-content-fixed')) return;
         if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1);
     });
-    if (ss('nytClosed') !== '1') render(cur, true);
+    // полоса выезжает, когда страница уже загрузилась и не занята своими скриптами (максимум через 2.5 с)
+    var started = false;
+    function start() { if (started) return; started = true; if (ss('nytClosed') !== '1') render(cur, true, true); }
+    if (document.readyState === 'complete') setTimeout(start, 250);
+    else window.addEventListener('load', function () { setTimeout(start, 250); });
+    setTimeout(start, 2500);
     setLabel();
     place(); window.addEventListener('load', place);
     var mbm = document.querySelector('.mobile-bottom-menu');
