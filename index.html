@@ -1013,6 +1013,116 @@ body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important
 @media (prefers-reduced-motion:reduce){
   .fpa-nym,.fpa-nym *,.fpa-ny .fpa-ny-text{animation:none!important}
 }
+
+/* ===== Новогодняя полоса над меню · 5 тем макета «Калькулятор / Новогодние» (цвета «04 / Кобальт + акцент») ===== */
+.nyt{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);position:absolute;left:0;top:0;width:100%;z-index:100000000;font-family:"Roboto Flex",Arial,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent;animation:nytIn .45s var(--ease) both}
+.nyt *,.nyt-sw *{box-sizing:border-box}
+@keyframes nytIn{from{opacity:0}to{opacity:1}}
+.nyt__box{position:relative;height:76px;overflow:hidden;background:#193BB3}
+.nyt__bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.nyt__bg>*{position:absolute;display:block;max-width:none}
+.nyt__acc{right:-70px;top:30px;width:330px;height:150px;border-radius:50%;background:#307CF0}
+.nyt__in{position:relative;display:flex;align-items:center;gap:16px;height:100%;max-width:1320px;margin:0 auto;padding:0 54px;box-sizing:content-box!important;pointer-events:none}
+.nyt__calc{position:relative;flex:none;align-self:flex-start;width:58px;height:66px;margin:12px 2px 0 0}
+.nyt__calc img{display:block;width:100%;height:100%;max-width:none}
+.nyt__calc>svg{position:absolute;display:block;max-width:none;overflow:visible}
+.nyt__txt{flex:1 1 auto;min-width:0}
+.nyt__t,.nyt__s{margin:0!important;padding:0;font-family:inherit!important;letter-spacing:0;white-space:nowrap}
+.nyt__t{font-size:17px;line-height:22px;font-weight:550}
+.nyt__s{margin-top:2px!important;font-size:14px;line-height:19px;font-weight:400;color:rgba(255,255,255,.8)}
+.nyt__go{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#193BB3;transition:transform .3s var(--spring)}
+.nyt__go svg{display:block;width:14px;height:14px}
+.nyt__x{position:relative;z-index:4;flex:none;display:block;width:24px;height:24px;margin:0;padding:0;border:0;border-radius:100px;background:none;cursor:pointer;pointer-events:auto;transition:transform .25s var(--spring)}
+.nyt__x svg{display:block;width:24px;height:24px}
+.nyt__x:hover{transform:rotate(90deg)}
+.nyt__hit{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.nyt__hit:focus-visible,.nyt__x:focus-visible{outline:2px solid #FFD25E;outline-offset:-3px}
+.nyt:hover .nyt__go{transform:translateX(3px)}
+.nyt__calc img{transition:transform .4s var(--ease)}
+.nyt:hover .nyt__calc img{transform:translateY(-2px) rotate(-3deg)}
+.nyt.is-on .nyt__calc{animation:fpaFabImg .7s var(--spring) backwards .25s}
+.nyt.is-on .nyt__txt{animation:fpaFabText .55s var(--ease) backwards .2s}
+
+/* ---- 1 · Снегопад: снег падает, сугроб поднимается, снежная шапка ложится на калькулятор ---- */
+.nyt-fl{top:0;border-radius:50%;background:#fff;animation:nytFall var(--d) linear infinite var(--dl)}
+.nyt-fl--x{border-radius:0;background:none}
+.nyt-fl--x svg{display:block;width:100%;height:100%}
+@keyframes nytFall{from{transform:translate(0,-14px)}50%{transform:translate(var(--dx),40px)}to{transform:translate(0,92px)}}
+.nyt-drift{left:0;bottom:-1px;animation:nytRise 1.1s var(--ease) backwards .35s}
+@keyframes nytRise{from{transform:translateY(100%)}to{transform:none}}
+.nyt-cap{left:7px;top:-2px;width:47px;height:12.3px;animation:nytCap .9s var(--spring) backwards 1s}
+@keyframes nytCap{0%{opacity:0;transform:translateY(-26px) rotate(-6deg)}60%{opacity:1}100%{opacity:1;transform:none}}
+
+/* ---- 2 · Гирлянда (как на плашке и в модалке) ---- */
+.nyt__deco{left:0;top:0;overflow:visible;animation:fpaDrop .8s var(--spring) backwards .15s}
+.nyt__deco *{transform-box:view-box}
+.nyt .ny-garland{transform-origin:50% -60px;animation:fpaNySway 3.6s ease-in-out infinite alternate}
+.nyt:hover .ny-lamp,.nyt:hover .ny-glow{animation-duration:.6s}
+
+/* ---- 3 · Шапка Деда Мороза: прилетает на калькулятор, помпон качается, при наведении приподнимают ---- */
+.nyt-hat{left:-1px;top:-8.5px;width:57px;height:19.2px;transform-origin:30% 100%;transition:transform .45s var(--spring);animation:nytHatIn 1s var(--spring) backwards .45s}
+.nyt-hat .pom{transform-box:view-box;transform-origin:11px 11px;animation:nytPom 2.4s ease-in-out infinite alternate 1.4s}
+@keyframes nytHatIn{0%{opacity:0;transform:translate(70px,-60px) rotate(30deg)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes nytPom{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}
+.nyt:hover .nyt-hat{transform:translateY(-6px) rotate(-7deg)}
+.nyt-sp{animation:nytTw var(--d) ease-in-out infinite var(--dl)}
+@keyframes nytTw{0%,100%{opacity:.4;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+/* ---- 4 · Ельник со звездой: ёлки вырастают по очереди, звезда вспыхивает и мерцает, огоньки мигают ---- */
+.nyt-fir{bottom:-1px;transform-origin:50% 100%;animation:nytGrow .7s var(--spring) backwards var(--dl)}
+@keyframes nytGrow{from{transform:scale(.2,0)}to{transform:none}}
+.nyt-fir .lt{animation:fpaLamp 1.6s ease-in-out infinite var(--l)}
+.nyt-star{transform-origin:50% 50%;animation:nytStarIn .8s var(--spring) backwards var(--dl),nytStar 2.2s ease-in-out infinite calc(var(--dl) + .8s)}
+@keyframes nytStarIn{0%{opacity:0;transform:scale(0) rotate(-90deg)}60%{opacity:1;transform:scale(1.5) rotate(10deg)}100%{opacity:1;transform:none}}
+@keyframes nytStar{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.14);filter:brightness(1.25)}}
+.nyt:hover .nyt-star{animation-duration:.8s,1s}
+
+/* ---- 5 · Салют: след ракеты, раскрытие салюта, конфетти кружатся и падают ---- */
+.nyt-rk{bottom:0;width:2px;border-radius:2px;transform-origin:50% 100%;animation:nytRocket var(--p) var(--ease) infinite var(--dl)}
+@keyframes nytRocket{0%{opacity:0;transform:scaleY(0)}8%{opacity:1}22%{opacity:1;transform:scaleY(1)}34%,100%{opacity:0;transform:scaleY(1) translateY(-8px)}}
+.nyt-fw{transform-origin:50% 50%;animation:nytBurst var(--p) ease-out infinite var(--dl)}
+@keyframes nytBurst{0%,20%{opacity:0;transform:scale(.15)}30%{opacity:1}52%{opacity:1;transform:scale(1)}74%,100%{opacity:0;transform:scale(1.12)}}
+.nyt-cf{top:0;border-radius:1px;animation:nytConf var(--d) linear infinite var(--dl)}
+@keyframes nytConf{from{transform:translate(0,-10px) rotate(0)}50%{transform:translate(var(--dx),40px) rotate(220deg)}to{transform:translate(0,90px) rotate(440deg)}}
+.nyt-sq{animation:nytSq 3.2s ease-in-out infinite alternate var(--dl)}
+@keyframes nytSq{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-4px) rotate(5deg)}}
+
+/* ---- мобилка ---- */
+@media (max-width:782px){
+  .nyt__box{height:auto}
+  .nyt__in{display:block;padding:15px 44px 13px 68px!important}
+  .nyt__calc{position:absolute;left:14px;top:13px;width:42px;height:48px;margin:0}
+  .nyt__t,.nyt__s{white-space:normal}
+  .nyt__t{font-size:14.5px;line-height:18px}
+  .nyt__s{margin-top:1px!important;font-size:12.5px;line-height:16px}
+  .nyt__go{display:none}
+  .nyt__x{position:absolute;right:12px;top:50%;width:22px;height:22px;margin-top:-11px}
+  .nyt__x svg{width:22px;height:22px}
+  .nyt__acc{right:-80px;top:40px;width:210px;height:110px}
+  .nyt--2 .nyt__in{padding-top:23px!important}
+  .nyt--1 .nyt__in{padding-bottom:19px!important}
+  .nyt--4 .nyt__in{padding-right:92px!important}
+  .nyt--5 .nyt__in{padding-right:96px!important}
+  .nyt--2 .nyt__calc{top:20px}
+  .nyt-cap{left:5.2px;top:-1.5px;width:34px;height:8.9px}
+  .nyt-hat{left:-.8px;top:-6.2px;width:41.2px;height:13.9px}
+}
+body.no-scroll .nyt,body.no-scroll .nyt-sw{opacity:0;pointer-events:none}
+
+/* ---- переключатель тем (только для выбора, вне полосы) ---- */
+.nyt-sw{position:fixed;left:50%;bottom:26px;z-index:100000001;display:flex;align-items:center;gap:4px;padding:5px;border-radius:100px;background:#fff;box-shadow:0 10px 30px rgba(12,35,120,.18),0 0 0 1px #DFE6F6;transform:translateX(-50%);font-family:"Roboto Flex",Arial,sans-serif;color:#202020;animation:nytSw .5s cubic-bezier(.22,1,.36,1) both .4s}
+@keyframes nytSw{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}
+.nyt-sw__b{display:grid;place-items:center;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;background:#295AD9;color:#fff;cursor:pointer;transition:background-color .2s,transform .2s}
+.nyt-sw__b:hover{background:#193BB3}
+.nyt-sw__b:active{transform:scale(.92)}
+.nyt-sw__b:focus-visible{outline:2px solid #295AD9;outline-offset:2px}
+.nyt-sw__b svg{display:block;width:18px;height:18px}
+.nyt-sw__l{min-width:176px;padding:0 8px;text-align:center;font-size:13px;line-height:16px;font-weight:600}
+.nyt-sw__l small{display:block;font-size:11.5px;line-height:14px;font-weight:400;color:#6B7280}
+.nyt-sw__l b{color:#295AD9;font-weight:600}
+@media (max-width:782px){.nyt-sw{bottom:auto;top:var(--nyt-sw-top,calc(100% - 200px))}}
+
+@media (prefers-reduced-motion:reduce){.nyt,.nyt *,.nyt-sw{animation:none!important;transition:none!important}}
 </style>
 </head>
     <body class="home wp-singular page-template page-template-page-frontpage-v2 page-template-page-frontpage-v2-php page page-id-333385 wp-theme-fpa2026 fpa-frontpage-v2 page-template-page-frontpage page-template-page-frontpage-php">
@@ -13885,6 +13995,197 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         p.classList.toggle('fpa-ny--hot', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom + 24);
     }, { passive: true });
 
+})();
+
+/* Новогодняя полоса над меню: 5 тем из макета «Калькулятор / Новогодние» + переключатель для выбора.
+   Клик по полосе открывает новогоднюю модалку розыгрыша (как плашка калькулятора), крестик скрывает полосу до конца сессии. */
+(function () {
+    'use strict';
+    if (document.querySelector('.nyt')) return;
+    var IMG = 'data:image/webp;base64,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'; // «Калькулятор / исходное изображение» из макета
+    var THEMES = ['Снегопад', 'Гирлянда', 'Шапка Деда Мороза', 'Ельник со звездой', 'Салют'];
+    var COLS = ['#FFD25E', '#9AD8FF', '#7DF0C8', '#FF9EC4', '#FFFFFF'];
+    var X = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="12" fill="#fff" fill-opacity=".9"/><path d="M12.27 12.27L9.07 9.07M12.27 12.27L15.47 15.47M12.27 12.27L15.47 9.07M12.27 12.27L9.07 15.47" stroke="#295AD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+    var ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    // слои макета (экспорт из Figma)
+    var FLAKE = '<svg viewBox="0 0 10 9"><path d="M4.75 4.25H7.05M4.75 4.25L5.93 6.28M4.75 4.25L3.56 6.3M4.75 4.25H2.35M4.75 4.25L3.56 2.16M4.75 4.25L5.89 2.23M7.05 4.25H8.95M7.05 4.25L8.05 5.05M7.05 4.25L8.05 3.35M5.93 6.28L6.85 7.85M5.93 6.28L5.65 7.55M5.93 6.28L7.15 6.65M3.56 6.3L2.65 7.85M3.56 6.3L2.25 6.65M3.56 6.3L3.75 7.55M2.35 4.25H.55M2.35 4.25L1.35 3.35M2.35 4.25L1.35 5.05M3.56 2.16L2.65 .55M3.56 2.16L2.25 1.75M3.56 2.16L3.75 .85M5.89 2.23L6.85 .55M5.89 2.23L5.65 .85M5.89 2.23L7.15 1.75" stroke="#fff" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg>';
+    var CAP = '<svg class="nyt-cap" viewBox="0 0 65 17" aria-hidden="true"><path d="M.13 10.37C-.87 4.37 4.13 1.87 10.13 2.87C15.13-.63 23.13.87 28.13 1.37C35.13-1.13 45.13.37 50.13 1.37C56.13-.13 63.13 2.37 64.13 7.37C65.13 10.87 63.13 13.87 60.63 12.87C58.13 11.37 55.63 12.37 54.13 14.87C52.13 17.37 48.63 16.37 48.13 13.37C44.13 11.87 39.13 12.87 35.13 13.37C30.13 12.37 25.13 14.37 21.13 13.37C17.13 12.37 12.13 14.37 8.13 12.87C5.13 14.37 1.13 13.87.13 10.37Z" fill="#fff"/><path d="M8.13 12.87C12.13 14.37 17.13 12.37 21.13 13.37C25.13 14.37 30.13 12.37 35.13 13.37C39.13 12.87 44.13 11.87 48.13 13.37C48.63 16.37 52.13 17.37 54.13 14.87C52.13 15.87 50.13 14.37 49.63 14.67C45.13 13.67 40.13 14.37 35.13 14.87C30.13 13.87 25.13 15.87 21.13 14.87C17.13 14.07 12.13 15.87 8.13 12.87Z" fill="#DCE8FF"/></svg>';
+    var HAT = '<svg class="nyt-hat" viewBox="0 0 79 27" aria-hidden="true"><path d="M42.1.51C29.1-1.49 15.1 2.51 7.1 11.01C18.1 7.51 28.1 8.01 36.1 10.51L42.1.51Z" fill="#C7343A"/><g class="pom"><circle cx="5.6" cy="12" r="5.6" fill="#fff"/><circle cx="4.1" cy="10.5" r="2" fill="#fff" fill-opacity=".9"/><path d="M.9 14.31C2.6 17.11 7.5 17.91 10.5 15.31C8.1 16.11 3.7 16.11.9 14.31Z" fill="#DCE8FF"/></g><path d="M17.1 19.51C22.1 8.51 30.1 1.51 41.1.51C53.1-.49 65.1 6.51 74.1 15.51L17.1 19.51Z" fill="#E5484D"/><path d="M41.1.51C53.1-.49 65.1 6.51 74.1 15.51L67.1 16.51C61.1 8.51 52.1 2.51 41.1.51Z" fill="#C7343A" fill-opacity=".7"/><path d="M72.9 11.56L16.52 16.49C13.93 16.72 12.02 19 12.24 21.58L12.25 21.68C12.48 24.27 14.76 26.18 17.34 25.96L73.73 21.02C76.31 20.8 78.23 18.52 78 15.93L77.99 15.83C77.77 13.25 75.49 11.33 72.9 11.56Z" fill="#fff"/><path d="M12.7 21.31C23.1 24.31 61.1 21.51 77.5 16.91C77.1 19.11 75.3 20.71 73.1 21.11C55.1 24.11 27.1 26.11 16.7 24.91C14.7 24.51 13.3 23.11 12.7 21.31Z" fill="#DCE8FF"/></svg>';
+    var SPARK = 'M3.6 0C4 2.7 4.5 3.1 7.2 3.6C4.5 4 4 4.5 3.6 7.2C3.1 4.5 2.7 4 0 3.6C2.7 3.1 3.1 2.7 3.6 0Z';
+    var FIR_A = 'M17 0C19.9 9.5 22.9 18.1 25.5 21.1C20.4 18.9 13.6 18.9 8.5 21.1C11 18.1 14 9.5 17 0ZM17 12.9C21.4 22.4 25.9 31 29.7 34C22.1 31.8 11.9 31.8 4.2 34C8 31 12.5 22.4 17 12.9ZM17 25.9C22.9 35.4 28.9 44 34 47C23.8 44.8 10.2 44.8 0 47C5.1 44 11 35.4 17 25.9Z'; // 34×47
+    var FIR_F = 'M24 0C28.2 13.4 32.4 26.9 36 29.9C28.8 27.7 19.2 27.7 12 29.9C15.6 26.9 19.8 13.4 24 0ZM24 18.3C30.3 31.8 36.6 45.2 42 48.2C31.2 46 16.8 46 6 48.2C11.4 45.2 17.7 31.8 24 18.3ZM24 36.7C32.4 50.1 40.8 63.6 48 66.6C33.6 64.4 14.4 64.4 0 66.6C7.2 63.6 15.6 50.1 24 36.7Z'; // 48×66.6
+    var FIR_SNOW = 'M12 29.9C19.2 27.7 28.8 27.7 36 29.9C30.6 26.3 17.4 25.5 12 29.9ZM6 48.2C16.8 46 31.2 46 42 48.2C33.9 44.6 14.1 43.8 6 48.2ZM0 66.6C14.4 64.4 33.6 64.4 48 66.6C37.2 63 10.8 62.2 0 66.6Z';
+    var FIR_LT = [[16, 22, '#FFD25E'], [31, 30, '#9AD8FF'], [10, 44, '#7DF0C8'], [24, 48, '#FFD25E'], [38, 53, '#FF9EC4'], [21, 10, '#fff']];
+    var STAR = '<defs><radialGradient id="nytStarG"><stop offset="0" stop-color="#FFD25E" stop-opacity=".6"/><stop offset="1" stop-color="#FFD25E" stop-opacity="0"/></radialGradient></defs><circle cx="10" cy="10" r="10" fill="url(#nytStarG)"/><path d="M10 2.9L12 7.6L17 8L13.2 11.3L14.4 16.2L10 13.6L5.6 16.2L6.8 11.3L3 8L8 7.6L10 2.9Z" fill="#FFD25E"/>';
+    var RAYS = 'M15.95 10.45H22.85M15.45 12.45L19.25 14.65M13.85 14.05L17.35 19.95M11.85 14.55V18.95M9.75 14.05L6.35 19.95M8.15 12.45L4.35 14.65M7.65 10.45H.85M8.15 8.35L4.35 6.15M9.75 6.75L6.35 .85M11.85 6.25V1.85M13.85 6.75L17.35 .85M15.45 8.35L19.25 6.15'; // 24×21, центр 11.85/10.45
+    var SQ = ['<path d="M.75 3.64C4.75-.36 8.75 7.64 12.75 3.64C16.75-.36 20.75-.36 23.75 4.64" stroke="#7DF0C8" stroke-width="1.5" stroke-linecap="round" fill="none"/>', '<path d="M.75 10.25C3.75 5.25 9.75 9.25 10.75 4.25C11.75-.75 16.75.25 19.75 3.25" stroke="#FFD25E" stroke-width="1.5" stroke-linecap="round" fill="none"/>'];
+
+    function f(n) { return Math.round(n * 100) / 100; }
+    function rnd(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function px(o) { var s = ''; for (var k in o) s += k + ':' + o[k] + ';'; return s; }
+
+    // гирлянда как на плашке/в модалке: волна, лампочки через 19.6 px
+    function garland(w) {
+        var wy = function (x) { return 7.9 + 5.3 * Math.cos((x - 146) / 120 * 2 * Math.PI); };
+        var d = 'M-4 ' + f(wy(-4)); for (var x = 0; x <= w + 4; x += 4) d += 'L' + x + ' ' + f(wy(x));
+        var g = '<defs>' + COLS.map(function (c, i) { return '<radialGradient id="nytG' + i + '"><stop offset="0" stop-color="' + c + '" stop-opacity=".75"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>'; }).join('') + '</defs><g class="ny-garland"><path d="' + d + '" fill="none" stroke="#0C2378" stroke-width="1.3" stroke-linecap="round"/>';
+        for (var i = 0, bx = 8; bx < w; bx += 19.6, i++) {
+            var y = f(wy(bx) + .6), c = i % 5, xx = f(bx);
+            g += '<g class="ny-bulb" style="--i:' + (i % 24) + '" transform="rotate(' + (i % 2 ? 9 : -9) + ' ' + xx + ' ' + y + ')"><circle class="ny-glow" cx="' + xx + '" cy="' + f(+y + 6) + '" r="7" fill="url(#nytG' + c + ')"/><rect x="' + f(xx - 1.6) + '" y="' + f(y - .4) + '" width="3.2" height="2.6" rx=".8" fill="#0C2378"/><ellipse class="ny-lamp" cx="' + xx + '" cy="' + f(+y + 5.6) + '" rx="2.6" ry="3.6" fill="' + COLS[c] + '"/><ellipse cx="' + f(xx - .8) + '" cy="' + f(+y + 4.4) + '" rx=".7" ry="1.1" fill="#fff" fill-opacity=".8"/></g>';
+        }
+        return '<svg class="nyt__deco" width="' + w + '" height="30" viewBox="0 0 ' + w + ' 30" style="--ny-a:' + f(Math.asin(Math.min(1, 2.4 / (w / 2))) * 180 / Math.PI) + 'deg" aria-hidden="true">' + g + '</g></svg>';
+    }
+
+    // декор темы: g — геометрия полосы (w, h, зоны без декора)
+    function decor(v, g) {
+        var R = rnd(17 + v), s = '', i, x, y, n;
+        var free = function (pad) { // x вне текста и кнопок
+            for (var k = 0; k < 40; k++) { var xx = R() * g.w; if (xx < g.txt0 - pad || (xx > g.txt1 + pad && xx < g.btn0 - pad) || xx > g.btn1 + pad) return xx; }
+            return g.w * R();
+        };
+        if (v === 1) { // снегопад
+            n = g.mob ? 30 : Math.round(g.w / 15);
+            for (i = 0; i < n; i++) {
+                var r = R(), big = r > .86, sz = big ? 7 + R() * 2.5 : (r > .6 ? 3.6 : 2 + R() * 1.2);
+                s += '<i class="nyt-fl' + (big ? ' nyt-fl--x' : '') + '" style="' + px({ left: f(R() * g.w) + 'px', width: f(sz) + 'px', height: f(big ? sz * .87 : sz) + 'px', opacity: big ? .95 : f(.4 + R() * .35), '--d': f(5 + R() * 6) + 's', '--dl': f(-R() * 10) + 's', '--dx': f(R() * 14 - 7) + 'px' }) + '">' + (big ? FLAKE : '') + '</i>';
+            }
+            // сугроб по всей ширине: два слоя как в макете (#DCE8FF и белый)
+            var H = g.mob ? 11 : 15, back = 'M0 ' + H, front = 'M0 ' + H;
+            for (x = 0; x <= g.w + 8; x += 8) {
+                back += 'L' + x + ' ' + f(H - (H * .55 + H * .28 * Math.sin(x / 61 + 1.3) + H * .14 * Math.sin(x / 23)));
+                front += 'L' + x + ' ' + f(H - (H * .34 + H * .24 * Math.sin(x / 47 + 4.1) + H * .1 * Math.sin(x / 17 + 2)));
+            }
+            s += '<svg class="nyt-drift" width="' + g.w + '" height="' + H + '" viewBox="0 0 ' + g.w + ' ' + H + '" aria-hidden="true"><path d="' + back + 'L' + (g.w + 8) + ' ' + H + 'Z" fill="#DCE8FF"/><path d="' + front + 'L' + (g.w + 8) + ' ' + H + 'Z" fill="#fff" fill-opacity=".95"/></svg>';
+        } else if (v === 2) {
+            s += garland(g.w);
+        } else if (v === 3) { // искры вокруг
+            n = g.mob ? 5 : Math.round(g.w / 60);
+            for (i = 0; i < n; i++) {
+                var gold = i % 3 !== 2, z = (gold ? 6 + R() * 2 : 4.5 + R() * 1.5) * (g.mob ? 1 : 1.35);
+                s += '<svg class="nyt-sp" viewBox="0 0 7.2 7.2" style="' + px({ left: f(free(14)) + 'px', top: f(8 + R() * (g.h - 22)) + 'px', width: f(z) + 'px', height: f(z) + 'px', '--d': f(2 + R() * 2) + 's', '--dl': f(-R() * 3) + 's' }) + '" aria-hidden="true"><path d="' + SPARK + '" fill="' + (gold ? '#FFD25E' : '#fff') + '"/></svg>';
+            }
+        } else if (v === 4) { // ельник
+            var span = g.btn0 - g.txt1, groups = g.mob ? [[g.w - 76, .6]] : [[g.btn0 - 210, 1], [g.txt1 + span * .4, .74]];
+            if (!g.mob && g.w > 1520) groups.push([(g.w - 1428) / 4, .72], [g.w - (g.w - 1428) / 4 - 30, .72]);
+            var dl = .35;
+            groups.forEach(function (gr, gi) {
+                var gx = gr[0], k = gr[1] * (g.mob ? 1 : 1.04), lay = [[-30, .8, 'A'], [40, .9, 'A'], [0, 1, 'F']];
+                if (gi === 0 && !g.mob) lay.push([80, .62, 'A']);
+                if (g.mob) lay = [[-22, .72, 'A'], [0, 1, 'F']];
+                lay.forEach(function (t) {
+                    var sc = k * t[1], isF = t[2] === 'F', w = (isF ? 48 : 34) * sc, h = (isF ? 66.6 : 47) * sc;
+                    if (h > g.h + 4) { var c = (g.h + 2) / h; w *= c; h *= c; }
+                    var body = isF ? '<path d="' + FIR_F + '" fill="#0D2681"/><path d="' + FIR_SNOW + '" fill="#fff" fill-opacity=".9"/>' + FIR_LT.map(function (l, li) { return '<circle class="lt" style="--l:' + f(li * .27 + gi * .4) + 's" cx="' + l[0] + '" cy="' + l[1] + '" r="1.6" fill="' + l[2] + '"/>'; }).join('') : '<path d="' + FIR_A + '" fill="#102C93"/>';
+                    s += '<svg class="nyt-fir" viewBox="0 0 ' + (isF ? '48 66.6' : '34 47') + '" style="' + px({ left: f(gx + t[0] * k) + 'px', width: f(w) + 'px', height: f(h) + 'px', '--dl': f(dl) + 's' }) + '" aria-hidden="true">' + body + '</svg>';
+                    dl += .14;
+                    if (isF && gi === 0) {
+                        var st = 20 * k * (g.mob ? .8 : 1);
+                        s += '<svg class="nyt-star" viewBox="0 0 20 20" style="' + px({ left: f(gx + t[0] * k + w / 2 - st / 2) + 'px', top: f(g.h - h - st * .55) + 'px', width: f(st) + 'px', height: f(st) + 'px', '--dl': f(dl + .3) + 's' }) + '" aria-hidden="true">' + STAR + '</svg>';
+                    }
+                });
+            });
+            n = g.mob ? 3 : 7;
+            for (i = 0; i < n; i++) s += '<svg class="nyt-sp" viewBox="0 0 7.2 7.2" style="' + px({ left: f(free(14)) + 'px', top: f(8 + R() * (g.h - 26)) + 'px', width: '6px', height: '6px', '--d': f(2.2 + R() * 2) + 's', '--dl': f(-R() * 3) + 's' }) + '" aria-hidden="true"><path d="' + SPARK + '" fill="#fff"/></svg>';
+        } else if (v === 5) { // салют
+            n = g.mob ? 2 : Math.max(6, Math.round(g.w / 150));
+            var fc = ['#FFD25E', '#9AD8FF', '#FF9EC4', '#7DF0C8'];
+            for (i = 0; i < n; i++) {
+                var bx2 = g.mob ? [g.w - 86, g.w - 62][i] : free(30), sz2 = g.mob ? 17 + R() * 4 : 22 + R() * 12, by = g.mob ? [8, 30][i] : 6 + R() * (g.h * .42), col = fc[i % 4], p = f(3.2 + R() * 1.4), dl2 = f(-(i / n) * 3.2 - R() * .6);
+                s += '<i class="nyt-rk" style="' + px({ left: f(bx2 + sz2 / 2 - 1) + 'px', height: f(g.h - by - sz2 / 2) + 'px', background: 'linear-gradient(to top,transparent,' + col + ')', '--p': p + 's', '--dl': dl2 + 's' }) + '"></i>';
+                s += '<svg class="nyt-fw" viewBox="0 0 24 21" style="' + px({ left: f(bx2) + 'px', top: f(by) + 'px', width: f(sz2) + 'px', height: f(sz2 * .875) + 'px', '--p': p + 's', '--dl': dl2 + 's' }) + '" aria-hidden="true"><path d="' + RAYS + '" stroke="' + col + '" stroke-width="1.7" stroke-linecap="round" fill="none"/><circle cx="11.85" cy="10.45" r="1.6" fill="' + col + '"/></svg>';
+            }
+            n = g.mob ? 14 : Math.round(g.w / 55);
+            for (i = 0; i < n; i++) s += '<i class="nyt-cf" style="' + px({ left: f(R() * g.w) + 'px', width: f(2.4 + R() * 1.4) + 'px', height: f(1.6 + R() * .9) + 'px', background: COLS[i % 5], '--d': f(4.5 + R() * 4) + 's', '--dl': f(-R() * 8) + 's', '--dx': f(R() * 16 - 8) + 'px' }) + '"></i>';
+            if (!g.mob) {
+                s += '<svg class="nyt-sq" viewBox="0 0 25 6" style="' + px({ left: f(g.txt1 + 40) + 'px', top: '14px', width: '25px', height: '6px', '--dl': '-1s' }) + '" aria-hidden="true">' + SQ[0] + '</svg>';
+                s += '<svg class="nyt-sq" viewBox="0 0 21 11" style="' + px({ left: f(g.btn0 - 140) + 'px', top: f(g.h - 22) + 'px', width: '21px', height: '11px', '--dl': '-2s' }) + '" aria-hidden="true">' + SQ[1] + '</svg>';
+            }
+        }
+        return s;
+    }
+
+    var mq = window.matchMedia('(max-width:782px)');
+    var head = document.querySelector('.fpa-head'), main = document.querySelector('main');
+    var el = null, sw = null, cur = 2, H = 0, lastW = 0;
+    function ss(k, v) { try { if (v === undefined) return window.sessionStorage.getItem(k); if (v === null) window.sessionStorage.removeItem(k); else window.sessionStorage.setItem(k, v); } catch (e) { } return null; }
+
+    function place() {
+        var y = window.scrollY || 0;
+        if (head) head.style.top = el ? Math.max(0, H - y) + 'px' : '';
+        if (sw && mq.matches) {
+            var mb = document.querySelector('.mobile-bottom-menu'), r = mb && mb.getBoundingClientRect();
+            var top = (r && r.height && getComputedStyle(mb).opacity !== '0' ? r.top : window.innerHeight) - sw.offsetHeight - 10;
+            sw.style.setProperty('--nyt-sw-top', Math.round(top) + 'px');
+        }
+    }
+    function remove() {
+        if (el) { el.remove(); el = null; }
+        H = 0; if (main) main.style.marginTop = ''; place();
+    }
+    function render(v, anim) {
+        remove();
+        cur = v; lastW = document.documentElement.clientWidth;
+        el = document.createElement('div');
+        el.className = 'nyt nyt--' + v + (anim ? ' is-on' : '');
+        el.innerHTML = '<div class="nyt__box"><div class="nyt__bg"><i class="nyt__acc"></i></div>' +
+            '<div class="nyt__in"><span class="nyt__calc"><img src="' + IMG + '" width="58" height="66" alt="" decoding="async">' + (v === 1 ? CAP : v === 3 ? HAT : '') + '</span>' +
+            '<div class="nyt__txt"><p class="nyt__t">Новый год без долгов и тревог</p><p class="nyt__s">Разыгрываем пять бесплатных процедур банкротства</p></div>' +
+            '<span class="nyt__go" aria-hidden="true">' + ARROW + '</span>' +
+            '<button type="button" class="nyt__x" aria-label="Скрыть новогоднюю полосу">' + X + '</button></div>' +
+            '<button type="button" class="nyt__hit" aria-label="Новый год без долгов и тревог. Разыгрываем пять бесплатных процедур банкротства"></button></div>';
+        document.body.appendChild(el);
+        var box = el.querySelector('.nyt__box'), br = box.getBoundingClientRect();
+        var tw = function (q) { var r = document.createRange(); r.selectNodeContents(el.querySelector(q)); return r.getBoundingClientRect().width; };
+        var tr = el.querySelector('.nyt__txt').getBoundingClientRect(), cr = el.querySelector('.nyt__calc').getBoundingClientRect(), xr = el.querySelector('.nyt__x').getBoundingClientRect();
+        var g = { w: Math.round(br.width), h: Math.round(br.height), mob: mq.matches, txt0: cr.left - br.left, txt1: tr.left - br.left + Math.min(tr.width, Math.max(tw('.nyt__t'), tw('.nyt__s')) + 4), btn0: xr.left - br.left - (mq.matches ? 6 : 44), btn1: xr.right - br.left };
+        el.querySelector('.nyt__bg').insertAdjacentHTML('beforeend', decor(v, g));
+        H = el.offsetHeight;
+        if (main) main.style.marginTop = H + 'px';
+        place();
+        el.querySelector('.nyt__x').addEventListener('click', function (e) { e.stopPropagation(); ss('nytClosed', '1'); remove(); });
+        el.querySelector('.nyt__hit').addEventListener('click', function () { if (window.fpaNyOpen) window.fpaNyOpen(); });
+    }
+    function setLabel() {
+        if (sw) sw.querySelector('.nyt-sw__l').innerHTML = 'Шапка <b>' + cur + '</b> из 5<small>НГ ' + cur + ' / ' + THEMES[cur - 1] + '</small>';
+    }
+    function go(d) {
+        cur = (cur - 1 + d + 5) % 5 + 1; ss('nytV', String(cur)); ss('nytClosed', null);
+        render(cur, true); setLabel();
+        try { var u = new URL(window.location.href); u.searchParams.set('nyt', cur); window.history.replaceState(null, '', u); } catch (e) { }
+    }
+
+    // переключатель вариантов — только для выбора, после выбора удалить
+    var prm = 0; try { prm = parseInt(new URL(window.location.href).searchParams.get('nyt'), 10) || 0; } catch (e) { }
+    cur = prm >= 1 && prm <= 5 ? prm : (parseInt(ss('nytV'), 10) || 2);
+    sw = document.createElement('div');
+    sw.className = 'nyt-sw'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Выбор новогодней шапки');
+    var CH = function (dir) { return '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="' + (dir < 0 ? 'M11 4L6 9l5 5' : 'M7 4l5 5-5 5') + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+    sw.innerHTML = '<button type="button" class="nyt-sw__b" aria-label="Предыдущий вариант">' + CH(-1) + '</button><span class="nyt-sw__l" aria-live="polite"></span><button type="button" class="nyt-sw__b" aria-label="Следующий вариант">' + CH(1) + '</button>';
+    document.body.appendChild(sw);
+    var bs = sw.querySelectorAll('.nyt-sw__b');
+    bs[0].addEventListener('click', function () { go(-1); });
+    bs[1].addEventListener('click', function () { go(1); });
+    document.addEventListener('keydown', function (e) {
+        if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+        if (document.body.classList.contains('main-content-fixed')) return;
+        if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1);
+    });
+    if (ss('nytClosed') !== '1') render(cur, true);
+    setLabel();
+    place(); window.addEventListener('load', place);
+    var mbm = document.querySelector('.mobile-bottom-menu');
+    if (mbm) {
+        if (window.ResizeObserver) new ResizeObserver(place).observe(mbm);
+        mbm.addEventListener('transitionend', place);
+        var t0 = Date.now(), tick = function () { place(); if (Date.now() - t0 < 4000) requestAnimationFrame(tick); }; tick();
+    }
+    var raf = 0;
+    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; place(); }); }, { passive: true });
+    var rt = 0;
+    window.addEventListener('resize', function () {
+        clearTimeout(rt); rt = setTimeout(function () { if (el && document.documentElement.clientWidth !== lastW) render(cur, false); place(); }, 150);
+    });
+    window.nytShow = function (v) { cur = v; ss('nytClosed', null); render(v, true); setLabel(); };
 })();
 </script>
 </body></html>
