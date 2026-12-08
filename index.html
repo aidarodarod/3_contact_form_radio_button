@@ -13321,7 +13321,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     function render(scope) {
         var m = picked(scope), sub = scope.querySelector('.wpcf7-submit'), hid = scope.querySelector('input[name="messenger"]');
         var btn = m ? scope.querySelector('.fpa-pick__btn[data-msg="' + m + '"]') : null;
-        if (sub) sub.value = btn ? 'Прислать расчёт ' + btn.dataset.label : DEFAULT_LABEL;
+        if (sub) sub.value = (sub.closest('.fpa-ny') ? 'Выиграть бесплатное банкротство' : DEFAULT_LABEL);
         if (hid) hid.value = m;
         // после «Пришлите смс» смс становится четвёртым вариантом списка, подпись под списком уже не нужна
         var smsBtn = scope.querySelector('.fpa-pick__btn--sms'), line = scope.querySelector('[data-pick-sms-line]');
@@ -13463,7 +13463,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         seg.querySelectorAll('.fpa-seg__btn').forEach(function (b) { var on = b.dataset.seg === m; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
         var sub = scope.querySelector('.wpcf7-submit'), pb = scope.querySelector('.fpa-pick__btn[aria-checked="true"]');
         if (sub) {
-            var want = DEFAULT_LABEL;
+            var want = (sub.closest('.fpa-ny') ? 'Выиграть бесплатное банкротство' : DEFAULT_LABEL);
             if (sub.value !== want) sub.value = want;
         }
     }
@@ -13751,6 +13751,8 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     var SUB = 'Пять счастливчиков в Новом году пройдут процедуру банкротство абсолютно бесплатно. Узнайте подходите ли ваш случай!';
     var M_TITLE = 'Новогодний розыгрыш';
     var FORM_NAME = 'Новогодний розыгрыш — бесплатное банкротство';
+    var PICK = 'Куда прислать условия акции?', PICK_AL = 'Куда прислать условия акции';
+    var BTN = 'Выиграть бесплатное банкротство', BTN_DEF = 'Прислать расчёт стоимости';
     var mq = window.matchMedia('(max-width:782px)');
 
     /* ---------- гирлянда как на плашке калькулятора: тонкая волнистая нить, мелкие огоньки ---------- */
@@ -13802,8 +13804,15 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         if (mh) { saved.mh = mh.textContent; mh.textContent = M_TITLE; }
         var fn = p.querySelector('form input[name="form-name"]');
         if (fn) { saved.fn = fn.value; fn.value = FORM_NAME; }
+        var pt = p.querySelector('.fpa-pick__title p');
+        if (pt) { saved.pt = pt.textContent; pt.textContent = PICK; }
+        saved.al = [];
+        p.querySelectorAll('.fpa-pick[aria-label], .fpa-seg[aria-label]').forEach(function (g) { saved.al.push([g, g.getAttribute('aria-label')]); g.setAttribute('aria-label', PICK_AL); });
         p.setAttribute('aria-label', TITLE);
         p.classList.add('fpa-ny');
+        // надпись кнопки: скрипт формы сайта сам держит её в «Выиграть…», пока окно в НГ-режиме
+        var sub = p.querySelector('.wpcf7-submit');
+        if (sub) sub.value = BTN;
     }
     function undecorate(p) {
         if (!p.classList.contains('fpa-ny')) return;
@@ -13815,7 +13824,12 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
             if (mh && saved.mh != null && mh.textContent === M_TITLE) mh.textContent = saved.mh;
             var fn = p.querySelector('form input[name="form-name"]');
             if (fn && saved.fn != null && fn.value === FORM_NAME) fn.value = saved.fn;
+            var pt = p.querySelector('.fpa-pick__title p');
+            if (pt && saved.pt != null && pt.textContent === PICK) pt.textContent = saved.pt;
+            (saved.al || []).forEach(function (x) { if (x[0].getAttribute('aria-label') === PICK_AL) x[0].setAttribute('aria-label', x[1]); });
         }
+        var sub = p.querySelector('.wpcf7-submit');
+        if (sub && sub.value === BTN) sub.value = BTN_DEF;
         saved = null;
     }
 
