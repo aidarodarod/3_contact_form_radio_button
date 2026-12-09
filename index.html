@@ -965,6 +965,12 @@ body .left--modal .left--modal__wrap--front-callback-object .wpcf7 input:is([nam
 }
 @media (max-width:782px){.fpa-fab{display:none}}
 
+/* ===== обычное оформление (html.fpa-ny-off): макет «04 / Кобальт + акцент», 250×108 ===== */
+html.fpa-ny-off .fpa-fab{height:108px;margin-top:116px}
+html.fpa-ny-off .fpa-fab__accent{top:60px}
+html.fpa-ny-off .fpa-fab__title{top:23px}
+html.fpa-ny-off .fpa-fab__img{top:10px}
+
 /* ===== Мобильная плашка калькулятора в нижнем меню · по макету «menu» (обновлён 07.12): 343×50, R12, #1A43BF + гирлянда ===== */
 body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important;position:relative;height:50px;margin:11px 16px 0!important;padding:0!important;border-radius:12px;background:#1A43BF;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}
 .fpa-mb{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);position:absolute;inset:0;overflow:hidden;border-radius:12px;background:#1A43BF}
@@ -982,8 +988,8 @@ body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important
 @keyframes fpaMbDropW{from{transform:translateY(-14px)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.fpa-mb *{animation:none!important}}
 
-/* «Кабинет» в нижнем меню: та же иконка + новогодняя шапочка */
-.mobile-bottom-menu ul li.cabinet a::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M22.5 11.99C22.5 6.475 18.02 2 12.5 2C6.98 2 2.5 6.475 2.5 11.99C2.5 15.0275 3.88 17.765 6.04 19.6025C6.06 19.6225 6.08 19.6225 6.08 19.6425C6.26 19.7825 6.44 19.9225 6.64 20.0625C6.74 20.1225 6.82 20.2013 6.92 20.2812C8.57259 21.4017 10.5234 22.0004 12.52 22C14.5166 22.0004 16.4674 21.4017 18.12 20.2812C18.22 20.2213 18.3 20.1425 18.4 20.0812C18.58 19.9425 18.78 19.8025 18.96 19.6625C18.98 19.6425 19 19.6425 19 19.6225C21.12 17.7638 22.5 15.0275 22.5 11.99ZM12.5 20.7413C10.62 20.7413 8.9 20.1413 7.48 19.1425C7.5 18.9825 7.54 18.8237 7.58 18.6637C7.69917 18.2301 7.87396 17.8138 8.1 17.425C8.32 17.045 8.58 16.705 8.9 16.405C9.2 16.105 9.56 15.8263 9.92 15.6062C10.3 15.3863 10.7 15.2262 11.14 15.1062C11.5834 14.9867 12.0408 14.9266 12.5 14.9275C13.8633 14.9178 15.1765 15.4408 16.16 16.385C16.62 16.845 16.98 17.385 17.24 18.0037C17.38 18.3638 17.48 18.7437 17.54 19.1425C16.064 20.1802 14.3043 20.7384 12.5 20.7413ZM9.44 11.4913C9.26378 11.0878 9.17516 10.6515 9.18 10.2112C9.18 9.7725 9.26 9.3325 9.44 8.9325C9.62 8.5325 9.86 8.17375 10.16 7.87375C10.46 7.57375 10.82 7.335 11.22 7.155C11.62 6.975 12.06 6.895 12.5 6.895C12.96 6.895 13.38 6.975 13.78 7.155C14.18 7.335 14.54 7.575 14.84 7.87375C15.14 8.17375 15.38 8.53375 15.56 8.9325C15.74 9.3325 15.82 9.7725 15.82 10.2112C15.82 10.6712 15.74 11.0912 15.56 11.49C15.3863 11.8841 15.1423 12.2433 14.84 12.55C14.5332 12.8519 14.174 13.0954 13.78 13.2688C12.9535 13.6084 12.0265 13.6084 11.2 13.2688C10.806 13.0954 10.4468 12.8519 10.14 12.55C9.83727 12.2477 9.59912 11.8884 9.44 11.4913ZM18.72 18.1237C18.72 18.0837 18.7 18.0637 18.7 18.0238C18.5033 17.398 18.2134 16.8055 17.84 16.2663C17.4663 15.723 17.007 15.2438 16.48 14.8475C16.0775 14.5447 15.6413 14.2897 15.18 14.0875C15.3899 13.9491 15.5843 13.7886 15.76 13.6087C16.0582 13.3144 16.32 12.9854 16.54 12.6288C16.983 11.901 17.2117 11.0631 17.2 10.2112C17.2062 9.58064 17.0837 8.9554 16.84 8.37375C16.5994 7.8133 16.2531 7.30445 15.82 6.875C15.3876 6.45004 14.8786 6.11074 14.32 5.875C13.7374 5.63174 13.1113 5.50968 12.48 5.51625C11.8486 5.51007 11.2225 5.63256 10.64 5.87625C10.0766 6.11148 9.56639 6.45798 9.14 6.895C8.71505 7.32698 8.37574 7.83552 8.14 8.39375C7.89631 8.9754 7.77381 9.60064 7.78 10.2312C7.78 10.6713 7.84 11.0912 7.96 11.49C8.08 11.91 8.24 12.29 8.46 12.6488C8.66 13.0087 8.94 13.3288 9.24 13.6288C9.42 13.8088 9.62 13.9675 9.84 14.1075C9.37729 14.3151 8.9409 14.5769 8.54 14.8875C8.02 15.2875 7.56 15.7662 7.18 16.2863C6.80282 16.8233 6.5126 17.4164 6.32 18.0438C6.3 18.0838 6.3 18.1237 6.3 18.1437C4.72 16.545 3.74 14.3875 3.74 11.99C3.74 7.175 7.68 3.23875 12.5 3.23875C17.32 3.23875 21.26 7.175 21.26 11.99C21.2574 14.2899 20.3441 16.4953 18.72 18.1237Z' fill='%23202020'/%3E%3Cg stroke-linejoin='round' stroke-linecap='round'%3E%3Cg stroke='%23fff' stroke-width='2.3' fill='%23fff'%3E%3Cpath d='M10 6C11 4.9 12 4.45 12.6 4.4C15 4.3 17.2 5.3 18.6 7.2' fill='none'/%3E%3Ccircle cx='18.85' cy='8.15' r='1' /%3E%3C/g%3E%3Cg stroke='%23202020' stroke-width='1.1'%3E%3Cpath d='M8.3 8.8C8.4 6.2 10.1 4.5 12.6 4.4C15 4.3 17.2 5.3 18.6 7.2L16.7 8.2Z' fill='%23E5484D'/%3E%3Crect x='7.9' y='8.05' width='9.3' height='1.75' rx='.875' transform='rotate%28-5 12.55 8.93%29' fill='%23fff'/%3E%3Ccircle cx='18.85' cy='8.15' r='1' fill='%23fff'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center center / contain no-repeat}
+/* «Кабинет» в нижнем меню: та же иконка + новогодняя шапочка (только в новогоднем оформлении) */
+html.fpa-ny-on .mobile-bottom-menu ul li.cabinet a::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M22.5 11.99C22.5 6.475 18.02 2 12.5 2C6.98 2 2.5 6.475 2.5 11.99C2.5 15.0275 3.88 17.765 6.04 19.6025C6.06 19.6225 6.08 19.6225 6.08 19.6425C6.26 19.7825 6.44 19.9225 6.64 20.0625C6.74 20.1225 6.82 20.2013 6.92 20.2812C8.57259 21.4017 10.5234 22.0004 12.52 22C14.5166 22.0004 16.4674 21.4017 18.12 20.2812C18.22 20.2213 18.3 20.1425 18.4 20.0812C18.58 19.9425 18.78 19.8025 18.96 19.6625C18.98 19.6425 19 19.6425 19 19.6225C21.12 17.7638 22.5 15.0275 22.5 11.99ZM12.5 20.7413C10.62 20.7413 8.9 20.1413 7.48 19.1425C7.5 18.9825 7.54 18.8237 7.58 18.6637C7.69917 18.2301 7.87396 17.8138 8.1 17.425C8.32 17.045 8.58 16.705 8.9 16.405C9.2 16.105 9.56 15.8263 9.92 15.6062C10.3 15.3863 10.7 15.2262 11.14 15.1062C11.5834 14.9867 12.0408 14.9266 12.5 14.9275C13.8633 14.9178 15.1765 15.4408 16.16 16.385C16.62 16.845 16.98 17.385 17.24 18.0037C17.38 18.3638 17.48 18.7437 17.54 19.1425C16.064 20.1802 14.3043 20.7384 12.5 20.7413ZM9.44 11.4913C9.26378 11.0878 9.17516 10.6515 9.18 10.2112C9.18 9.7725 9.26 9.3325 9.44 8.9325C9.62 8.5325 9.86 8.17375 10.16 7.87375C10.46 7.57375 10.82 7.335 11.22 7.155C11.62 6.975 12.06 6.895 12.5 6.895C12.96 6.895 13.38 6.975 13.78 7.155C14.18 7.335 14.54 7.575 14.84 7.87375C15.14 8.17375 15.38 8.53375 15.56 8.9325C15.74 9.3325 15.82 9.7725 15.82 10.2112C15.82 10.6712 15.74 11.0912 15.56 11.49C15.3863 11.8841 15.1423 12.2433 14.84 12.55C14.5332 12.8519 14.174 13.0954 13.78 13.2688C12.9535 13.6084 12.0265 13.6084 11.2 13.2688C10.806 13.0954 10.4468 12.8519 10.14 12.55C9.83727 12.2477 9.59912 11.8884 9.44 11.4913ZM18.72 18.1237C18.72 18.0837 18.7 18.0637 18.7 18.0238C18.5033 17.398 18.2134 16.8055 17.84 16.2663C17.4663 15.723 17.007 15.2438 16.48 14.8475C16.0775 14.5447 15.6413 14.2897 15.18 14.0875C15.3899 13.9491 15.5843 13.7886 15.76 13.6087C16.0582 13.3144 16.32 12.9854 16.54 12.6288C16.983 11.901 17.2117 11.0631 17.2 10.2112C17.2062 9.58064 17.0837 8.9554 16.84 8.37375C16.5994 7.8133 16.2531 7.30445 15.82 6.875C15.3876 6.45004 14.8786 6.11074 14.32 5.875C13.7374 5.63174 13.1113 5.50968 12.48 5.51625C11.8486 5.51007 11.2225 5.63256 10.64 5.87625C10.0766 6.11148 9.56639 6.45798 9.14 6.895C8.71505 7.32698 8.37574 7.83552 8.14 8.39375C7.89631 8.9754 7.77381 9.60064 7.78 10.2312C7.78 10.6713 7.84 11.0912 7.96 11.49C8.08 11.91 8.24 12.29 8.46 12.6488C8.66 13.0087 8.94 13.3288 9.24 13.6288C9.42 13.8088 9.62 13.9675 9.84 14.1075C9.37729 14.3151 8.9409 14.5769 8.54 14.8875C8.02 15.2875 7.56 15.7662 7.18 16.2863C6.80282 16.8233 6.5126 17.4164 6.32 18.0438C6.3 18.0838 6.3 18.1237 6.3 18.1437C4.72 16.545 3.74 14.3875 3.74 11.99C3.74 7.175 7.68 3.23875 12.5 3.23875C17.32 3.23875 21.26 7.175 21.26 11.99C21.2574 14.2899 20.3441 16.4953 18.72 18.1237Z' fill='%23202020'/%3E%3Cg stroke-linejoin='round' stroke-linecap='round'%3E%3Cg stroke='%23fff' stroke-width='2.3' fill='%23fff'%3E%3Cpath d='M10 6C11 4.9 12 4.45 12.6 4.4C15 4.3 17.2 5.3 18.6 7.2' fill='none'/%3E%3Ccircle cx='18.85' cy='8.15' r='1' /%3E%3C/g%3E%3Cg stroke='%23202020' stroke-width='1.1'%3E%3Cpath d='M8.3 8.8C8.4 6.2 10.1 4.5 12.6 4.4C15 4.3 17.2 5.3 18.6 7.2L16.7 8.2Z' fill='%23E5484D'/%3E%3Crect x='7.9' y='8.05' width='9.3' height='1.75' rx='.875' transform='rotate%28-5 12.55 8.93%29' fill='%23fff'/%3E%3Ccircle cx='18.85' cy='8.15' r='1' fill='%23fff'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center center / contain no-repeat}
 
 /* ===== Новогодняя модалка розыгрыша: окно формы «Расчёт стоимости» + гирлянда как на плашке калькулятора (фон и цвета формы без изменений) ===== */
 .fpa-ny{--ny-ease:cubic-bezier(.22,1,.36,1);--ny-spring:cubic-bezier(.34,1.56,.64,1)}
@@ -1062,6 +1068,19 @@ body .mobile-bottom-menu .mobile .mobile-cnt.fpa-mb-host{display:block!important
 }
 body.no-scroll .nyt{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.nyt,.nyt *{animation:none!important;transition:none!important}}
+
+/* ===== Кнопка переключения оформления (обычное ⇄ новогоднее) ===== */
+.fpa-mode{position:fixed;left:50%;bottom:26px;z-index:100000001;display:flex;align-items:center;gap:8px;height:44px;margin:0;padding:0 18px 0 6px;border:0;border-radius:100px;background:#fff;box-shadow:0 10px 30px rgba(12,35,120,.18),0 0 0 1px #DFE6F6;transform:translateX(-50%);font:600 14px/18px "Roboto Flex",Arial,sans-serif;color:#202020;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s;animation:fpaModeIn .5s cubic-bezier(.22,1,.36,1) both .5s}
+.fpa-mode:hover{box-shadow:0 12px 34px rgba(12,35,120,.24),0 0 0 1px #DFE6F6}
+.fpa-mode:focus-visible{outline:2px solid #E5484D;outline-offset:3px}
+.fpa-mode__arr{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#E5484D;color:#fff;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.fpa-mode__arr svg{display:block;width:18px;height:18px}
+.fpa-mode:hover .fpa-mode__arr{transform:translateX(3px)}
+html.fpa-ny-on .fpa-mode__arr svg{transform:scaleX(-1)}
+@keyframes fpaModeIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}
+@media (max-width:782px){.fpa-mode{bottom:auto;top:calc(100% - 200px)}}
+body.no-scroll .fpa-mode{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.fpa-mode,.fpa-mode *{animation:none!important;transition:none!important}}
 </style>
 </head>
     <body class="home wp-singular page-template page-template-page-frontpage-v2 page-template-page-frontpage-v2-php page page-id-333385 wp-theme-fpa2026 fpa-frontpage-v2 page-template-page-frontpage page-template-page-frontpage-php">
@@ -13698,7 +13717,47 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
 })();
 </script>
 <script data-src="fpa-fab-ny">
-/* Плавающий калькулятор (fab), новогодний: плашка с гирляндой. Клик по плашке открывает калькулятор сайта, крестик скрывает до конца сессии */
+/* ===== Переключатель оформления: обычное ⇄ новогоднее =====
+   Внизу страницы кнопка с красной стрелкой: «Новогодний вариант» / «Обычный вариант». Выбор запоминается до конца сессии.
+   Оформление по умолчанию — FPA_NEW_YEAR (false — обычное). Ссылка сразу на вариант: ?ny=1 (новогодний) или ?ny=0 (обычный). */
+window.FPA_NEW_YEAR = false;
+(function () {
+    var q = null, s = null;
+    try { q = new URLSearchParams(window.location.search).get('ny'); } catch (e) { }
+    try { if (q === '0' || q === '1') window.sessionStorage.setItem('fpaNyMode', q); s = window.sessionStorage.getItem('fpaNyMode'); } catch (e) { }
+    var v = q || s;
+    var on = v === '1' ? true : v === '0' ? false : window.FPA_NEW_YEAR === true;
+    window.fpaNY = on;
+    document.documentElement.classList.add(on ? 'fpa-ny-on' : 'fpa-ny-off');
+
+    // кнопка-переключатель
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fpa-mode';
+    b.setAttribute('aria-label', on ? 'Переключить на обычное оформление' : 'Переключить на новогоднее оформление');
+    b.innerHTML = '<span class="fpa-mode__arr" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '<span class="fpa-mode__t">' + (on ? 'Обычный вариант' : 'Новогодний вариант') + '</span>';
+    b.addEventListener('click', function () {
+        var u; try { u = new URL(window.location.href); u.searchParams.set('ny', on ? '0' : '1'); window.location.href = u.toString(); }
+        catch (e) { window.location.search = '?ny=' + (on ? '0' : '1'); }
+    });
+    document.body.appendChild(b);
+    // на мобилке — над нижним меню
+    function place() {
+        if (!window.matchMedia('(max-width:782px)').matches) { b.style.top = ''; return; }
+        var mb = document.querySelector('.mobile-bottom-menu'), r = mb && mb.getBoundingClientRect();
+        var top = (r && r.height && getComputedStyle(mb).opacity !== '0' ? r.top : window.innerHeight) - b.offsetHeight - 10;
+        b.style.top = Math.round(top) + 'px';
+    }
+    place();
+    window.addEventListener('load', place); window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, { passive: true });
+    var mbm = document.querySelector('.mobile-bottom-menu');
+    if (mbm && window.ResizeObserver) new ResizeObserver(place).observe(mbm);
+    var t0 = Date.now(), tick = function () { place(); if (Date.now() - t0 < 4000) requestAnimationFrame(tick); }; tick();
+})();
+
+/* Плавающий калькулятор (fab): новогодний — плашка с гирляндой, обычный — «04 / Кобальт + акцент». Клик по плашке открывает калькулятор сайта, крестик скрывает до конца сессии */
 (function () {
     'use strict';
     var host = document.querySelector('.calc-modal');
@@ -13728,15 +13787,16 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
 
     var fab = document.createElement('div');
     fab.className = 'fpa-fab';
-    fab.innerHTML = '<div class="fpa-fab__card is-on" role="button" tabindex="0" aria-label="Выиграй бесплатное банкротство">' +
-        '<i class="fpa-fab__accent" aria-hidden="true"></i>' + garland +
-        '<p class="fpa-fab__title">Выиграй<br>бесплатное<br>банкротство¹</p>' +
+    var NY = window.fpaNY !== false; // переключатель оформления (mode.src.js)
+    fab.innerHTML = '<div class="fpa-fab__card is-on" role="button" tabindex="0" aria-label="' + (NY ? 'Выиграй бесплатное банкротство' : 'Онлайн-калькулятор банкротства') + '">' +
+        '<i class="fpa-fab__accent" aria-hidden="true"></i>' + (NY ? garland : '') +
+        (NY ? '<p class="fpa-fab__title">Выиграй<br>бесплатное<br>банкротство¹</p>' : '<p class="fpa-fab__title">Онлайн-<br>калькулятор<br>банкротства</p>') +
         '<img class="fpa-fab__img" src="' + IMG + '" width="78" height="88" alt="" decoding="async">' +
         '<button type="button" class="fpa-fab__close" aria-label="Скрыть калькулятор">' + X + '</button></div>';
     desk.appendChild(fab);
 
     // новогодняя модалка розыгрыша (modal.src.js); если её нет — старый обработчик калькулятора
-    function open() { if (window.fpaNyOpen) window.fpaNyOpen(); else if (window.jQuery) window.jQuery('.calc-modal .box').trigger('click'); }
+    function open() { var fn = NY ? window.fpaNyOpen : window.fpaCalcOpen; if (fn) fn(); else if (window.jQuery) window.jQuery('.calc-modal .box').trigger('click'); }
     function sess(get, k, v) { try { return get ? window.sessionStorage.getItem(k) : window.sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
     fab.addEventListener('click', function (e) {
@@ -13751,7 +13811,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     if (sess(true, 'fpaFabClosed') === '1') host.classList.add('fpa-fab-closed');
 })();
 
-/* Мобильная плашка калькулятора в нижнем меню, новогодняя: макет «menu» + гирлянда по верхнему краю.
+/* Мобильная плашка калькулятора в нижнем меню: макет «menu»; в новогоднем оформлении + гирлянда по верхнему краю.
    Нажатие открывает калькулятор (обработчик сайта на .mobile-cnt) */
 (function () {
     'use strict';
@@ -13779,15 +13839,17 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
     }
     g += '</g>';
 
+    var NY = window.fpaNY !== false; // переключатель оформления (mode.src.js)
+    var TXT = NY ? 'Выиграй бесплатное банкротство¹' : 'Калькулятор стоимости банкротства';
     cnt.innerHTML = '<div class="fpa-mb is-on">' +
-        '<svg class="fpa-mb__deco" viewBox="0 0 420 50" width="420" height="50" aria-hidden="true">' + g + '</svg>' +
+        (NY ? '<svg class="fpa-mb__deco" viewBox="0 0 420 50" width="420" height="50" aria-hidden="true">' + g + '</svg>' : '') +
         '<img class="fpa-mb__img" src="' + IMG + '" width="49" height="56" alt="" decoding="async">' +
-        '<span class="fpa-mb__title">Выиграй бесплатное банкротство¹</span></div>';
+        '<span class="fpa-mb__title">' + TXT + '</span></div>';
     cnt.setAttribute('role', 'button');
-    cnt.setAttribute('aria-label', 'Выиграй бесплатное банкротство');
+    cnt.setAttribute('aria-label', TXT.replace('¹', ''));
     cnt.classList.add('fpa-mb-host');
-    // нажатие открывает новогоднюю модалку розыгрыша (modal.src.js)
-    cnt.addEventListener('click', function () { if (window.fpaNyOpen) window.fpaNyOpen(); });
+    // нажатие: новогодняя модалка розыгрыша или обычная форма расчёта (modal.src.js)
+    cnt.addEventListener('click', function () { var fn = NY ? window.fpaNyOpen : window.fpaCalcOpen; if (fn) fn(); });
 })();
 
 /* Новогодняя модалка розыгрыша: открывается по плашке калькулятора (десктоп и мобилка).
@@ -13882,12 +13944,14 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
         saved = null;
     }
 
+    var plain = false; // обычное открытие формы — без новогоднего оформления
     function show(p) {
         var modal = p.closest('.left--modal') || document.querySelector('.left--modal');
         if (!modal) return;
         modal.querySelectorAll('.left--modal__wrap.active').forEach(function (a) { if (a !== p) a.classList.remove('active'); });
         modal.classList.remove('fpa-motion-closing');
         p.classList.remove('fpa-motion-closing');
+        if (plain) { undecorate(p); modal.classList.add('active'); p.classList.add('active'); document.body.classList.add('main-content-fixed'); return; }
         decorate(p);
         modal.classList.add('active');
         p.classList.add('active');
@@ -13924,7 +13988,8 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
             else if (Date.now() - t0 > 8000) clearInterval(waitT);
         }, 60);
     }
-    window.fpaNyOpen = open;
+    window.fpaNyOpen = function () { plain = false; open(); };
+    window.fpaCalcOpen = function () { plain = true; open(); }; // обычная форма «Расчёт стоимости»
 
     // мышь над гирляндой — огни мигают быстрее, как при наведении на плашку калькулятора
     document.addEventListener('mousemove', function (e) {
@@ -13941,7 +14006,7 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
    (как плашка калькулятора), крестик скрывает полосу до конца сессии. */
 (function () {
     'use strict';
-    if (document.querySelector('.nyt')) return;
+    if (window.fpaNY === false || document.querySelector('.nyt')) return; // только в новогоднем оформлении (mode.src.js)
     var COLS = ['#FFD25E', '#9AD8FF', '#7DF0C8', '#FF9EC4', '#FFFFFF'];
     var X = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="12" fill="#fff" fill-opacity=".9"/><path d="M12.27 12.27L9.07 9.07M12.27 12.27L15.47 15.47M12.27 12.27L15.47 9.07M12.27 12.27L9.07 15.47" stroke="#295AD9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
     var ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
