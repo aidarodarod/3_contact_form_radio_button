@@ -13719,8 +13719,12 @@ $(window).off('resize.fpaResponsiveLayout').on('resize.fpaResponsiveLayout', fun
 <script data-src="fpa-fab-ny">
 /* ===== Переключатель оформления: обычное ⇄ новогоднее =====
    Внизу страницы кнопка с красной стрелкой: «Новогодний вариант» / «Обычный вариант». Выбор запоминается до конца сессии.
-   Оформление по умолчанию — FPA_NEW_YEAR (false — обычное). Ссылка сразу на вариант: ?ny=1 (новогодний) или ?ny=0 (обычный). */
+   НАСТРОЙКИ:
+   FPA_NEW_YEAR    — оформление на сайте: true — новогоднее, false — обычное.
+   FPA_MODE_SWITCH — кнопка-переключатель внизу страницы (только для просмотра макета): true — показать, false — не показывать.
+   Ссылка сразу на вариант для проверки: ?ny=1 (новогодний) или ?ny=0 (обычный). */
 window.FPA_NEW_YEAR = false;
+window.FPA_MODE_SWITCH = true;
 (function () {
     var q = null, s = null;
     try { q = new URLSearchParams(window.location.search).get('ny'); } catch (e) { }
@@ -13731,6 +13735,7 @@ window.FPA_NEW_YEAR = false;
     document.documentElement.classList.add(on ? 'fpa-ny-on' : 'fpa-ny-off');
 
     // кнопка-переключатель
+    if (window.FPA_MODE_SWITCH !== true) return;
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'fpa-mode';
@@ -13797,18 +13802,18 @@ window.FPA_NEW_YEAR = false;
 
     // новогодняя модалка розыгрыша (modal.src.js); если её нет — старый обработчик калькулятора
     function open() { var fn = NY ? window.fpaNyOpen : window.fpaCalcOpen; if (fn) fn(); else if (window.jQuery) window.jQuery('.calc-modal .box').trigger('click'); }
-    function sess(get, k, v) { try { return get ? window.sessionStorage.getItem(k) : window.sessionStorage.setItem(k, v); } catch (e) { return null; } }
+    // закрытие не запоминается: после перезагрузки страницы карточка снова на месте
+    try { window.sessionStorage.removeItem('fpaFabClosed'); } catch (e) { }
 
     fab.addEventListener('click', function (e) {
         if (e.target.closest('.fpa-fab__close')) {
-            e.stopPropagation(); host.classList.add('fpa-fab-closed'); sess(false, 'fpaFabClosed', '1'); return;
+            e.stopPropagation(); host.classList.add('fpa-fab-closed'); return;
         }
         if (e.target.closest('.fpa-fab__card')) open();
     });
     fab.addEventListener('keydown', function (e) {
         if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('fpa-fab__card')) { e.preventDefault(); open(); }
     });
-    if (sess(true, 'fpaFabClosed') === '1') host.classList.add('fpa-fab-closed');
 })();
 
 /* Мобильная плашка калькулятора в нижнем меню: макет «menu»; в новогоднем оформлении + гирлянда по верхнему краю.
@@ -14069,11 +14074,11 @@ window.FPA_NEW_YEAR = false;
                 setTimeout(fin, 1200);
             }); });
         } else place();
-        el.querySelector('.nyt__x').addEventListener('click', function (e) { e.stopPropagation(); ss('nytClosed', '1'); remove(); });
+        el.querySelector('.nyt__x').addEventListener('click', function (e) { e.stopPropagation(); remove(); }); // закрытие не запоминается: после перезагрузки плашка снова на месте
         el.querySelector('.nyt__hit').addEventListener('click', function () { if (window.fpaNyOpen) window.fpaNyOpen(); });
     }
 
-    if (ss('nytClosed') === '1') return;
+    try { window.sessionStorage.removeItem('nytClosed'); } catch (e) { }
     // выезжает, когда страница загрузилась и не занята своими скриптами (максимум через 2.5 с)
     var started = false;
     function start() { if (started) return; started = true; render(true); }
